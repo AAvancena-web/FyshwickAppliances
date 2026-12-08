@@ -391,6 +391,11 @@ html,body{overflow-x:clip}
 .rv-cta b{font:800 1.3rem/1.2 var(--head);color:#fff}
 .rv-cta p{color:#b5c3d1;font-size:.95rem}
 .rv-cta .btn{margin-top:6px;padding:14px 18px;font-size:.92rem}
+.rv-src svg{width:13px!important;height:13px!important}
+.rv-stars{display:flex;gap:2px;color:#f5b301;margin:-4px 0 12px}
+.rv-stars svg{width:17px;height:17px}
+.rv-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font:700 .88rem var(--head);color:var(--orange-d);text-decoration:none}
+.rv-link svg{width:14px;height:14px}
 @media (max-width:1100px){.rv-stage{grid-template-columns:1fr 1fr}.rv-card:nth-child(n){margin-top:0}.rv-card:nth-child(even){margin-top:60px}}
 @media (max-width:640px){.rv-show{padding:64px 0 72px}.rv-head{margin-bottom:36px}.rv-stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -22px;padding:6px 22px 24px}.rv-card{flex:0 0 84%;scroll-snap-align:center}.rv-card:nth-child(n){margin-top:0}}
 @media (max-width:640px){.logo-img{height:44px}}
