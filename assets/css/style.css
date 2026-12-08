@@ -580,3 +580,7 @@ img.rq-av{object-fit:cover;display:block;background:var(--line)}
 .btn-white:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-2px)}
 .btn-navy,.btn-navy:hover{color:#fff}
 .fq-call{padding:12px 20px;box-shadow:0 10px 24px -10px rgba(242,140,40,.8)}
+
+/* footer: white text */
+.footer,.footer p,.footer a,.foot-bottom{color:#fff}
+.footer a:hover{color:var(--orange)}
