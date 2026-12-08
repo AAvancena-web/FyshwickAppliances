@@ -241,7 +241,7 @@ def why_section():
              ('tag','Honest, upfront quotes','You\'ll know the cost before we start. No hidden fees, no surprises, and no pressure to go ahead.'),
              ('shield','Reliable workmanship','Quality parts, careful work and a service warranty on our repairs, so your appliance keeps running.')]
     cards = ''.join(f'<div class="why reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in items)
-    return f'''<section class="section dark"><div class="wrap">
+    return f'''<section class="section dark" id="why-us"><div class="wrap">
 <div class="sec-head reveal"><span class="eyebrow">Why choose us</span><h2>The repairer you can confidently invite into your home</h2></div>
 <div class="grid-4">{cards}</div></div></section>'''
 
@@ -264,7 +264,7 @@ def gallery_section():
     def figs(hidden):
         alt = lambda t: '' if hidden else f'{t} completed by Fyshwick Appliances Repair'
         return ''.join(f'<figure><img src="{s}" alt="{alt(t)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for s, t in g)
-    return f'''<section class="gal-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
+    return f'''<section class="gal-sec" id="gallery"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
 <div class="marquee"><div class="marquee-track"><div class="marquee-set">{figs(False)}</div><div class="marquee-set" aria-hidden="true">{figs(True)}</div></div></div></section>'''
 
 def reviews_block(cta=True):
@@ -506,26 +506,22 @@ def home_v2():
     steps_html = ''.join(f'<div class="stp" data-n="{i + 1}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps))
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="#problems">Problems we fix</a></li><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#areas">Areas</a></li><li><a href="#reviews">Reviews</a></li></ul>
+<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="about.html#why-us">Why Us?</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
-<div><span class="tag rv"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
-<h1>{words("Broken appliance?")}<br><em>{words("We fix it at your place.")}</em></h1>
-<p class="lead rv">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience.</p>
-<div class="acts rv"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn g mag" href="#hero-quote">Request a quote {ic("arrow")}</a></div>
-<ul class="ticks rv"><li>{ic("check")} All major brands</li><li>{ic("check")} Upfront quotes</li><li>{ic("check")} Service warranty</li></ul></div>
-<div class="v-art hf-wrap">
-<div data-depth="26"><span class="chip c1"><i>{ic("washer")}</i>Washer won't spin</span></div>
-<div data-depth="-22"><span class="chip c2"><span class="dot"></span>&nbsp;Technician on the way</span></div>
-<div data-depth="34"><span class="chip c3"><i>{ic("fridge")}</i>Fridge not cooling</span></div>
-<div data-depth="-30"><span class="chip c4"><i>{ic("shield")}</i>Fixed &amp; warrantied</span></div>
-<div class="v-form v-hform rv" id="hero-quote">
-<div class="hf-head"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg><span>Book a Repair</span></div>
-<p class="hf-sub">Tell us what's wrong. We'll get back to you within one business day.</p>
+<div class="hx-l"><span class="tag"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
+<h1>Broken appliance?<br><em>We fix it at your place.</em></h1>
+<p class="lead">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience. Upfront quotes and a service warranty on every job.</p>
+<div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn g" href="#hero-quote">Book a repair {ic("arrow")}</a></div>
+<div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track">{"".join(f'<div class="hb-set"{" aria-hidden=true" if k else ""}>' + "".join(f"<span>{b}</span>" for b in BRANDS) + "</div>" for k in range(2))}</div></div></div>
+</div>
+<div class="hf-wrap">
+<span class="hf-deco" aria-hidden="true"></span><span class="hf-dots" aria-hidden="true"></span>
+<div class="v-form v-hform" id="hero-quote">
+<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book a Repair</span><small>We'll get back to you within one business day</small></div></div>
 <form class="v-q" novalidate>
 <fieldset class="hf-apps full"><legend>Which appliance?</legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}</div></fieldset>
-<div class="hf-perf full" aria-hidden="true"></div>
 <div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
 <div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
