@@ -664,7 +664,7 @@ def home_v2():
 <div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn n" href="#quote">Get a quote</a></div>
 <script>window.FY_SUBURBS={json.dumps(suburbs)};window.FY_GEO={json.dumps(GEO)};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="assets/js/v2.js"></script>'''
+<script src="assets/js/v2.js?v={ASSET_V}"></script>'''
     ld = json.dumps(business_schema(), ensure_ascii=False)
     doc = f'''<!DOCTYPE html>
 <html lang="en-AU">
@@ -679,7 +679,7 @@ def home_v2():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/v2.css?v={ASSET_V}">
 <link rel="stylesheet" href="assets/css/brands.css">
 <script type="application/ld+json">{ld}</script>
 </head>
