@@ -180,7 +180,7 @@
   var mapEl = $('#ar-map'), geo = window.FY_GEO || {}, pins = {}, map = null, activePin = null;
   function initMap(){
     if (map || !mapEl || !window.L) return;
-    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([-35.30, 149.10], 11);
+    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomSnap: 0.25 }).setView([-35.30, 149.10], 11);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     var bounds = [];
