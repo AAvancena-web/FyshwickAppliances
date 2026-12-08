@@ -557,3 +557,20 @@ img.rq-av{object-fit:cover;display:block;background:var(--line)}
 .fq-a p+p{margin-top:10px}
 @media (max-width:900px){.fq-grid{grid-template-columns:1fr}.fq-l{position:static}.fq-sec{padding:64px 0}}
 @media (max-width:640px){.fq-cta{flex-wrap:wrap;border-radius:22px}}
+
+/* body CTAs, about image, services background (Dec 2026) */
+.btn-outline{background:#fff}
+.btn-outline-light{border-color:rgba(255,255,255,.75);color:#fff}
+.btn-outline-light:hover{background:#fff;color:var(--navy);transform:translateY(-2px)}
+.sec-cta{text-align:center;margin-top:48px}
+.svc-tiles-sec{background:var(--off);padding-bottom:88px}
+.gal-sec .sec-cta{margin-top:56px}
+.about-media{padding:0 0 56px 0}
+.about-media .main{position:relative;z-index:1;aspect-ratio:4/5;margin-right:48px;box-shadow:0 30px 60px -30px rgba(20,45,70,.55)}
+.am-dots{position:absolute;top:-22px;right:12px;width:150px;height:150px;background-image:radial-gradient(var(--orange) 2px,transparent 2.5px);background-size:16px 16px;opacity:.55}
+.am-inset{position:absolute;z-index:2;left:-22px;bottom:0;width:52%;margin:0;background:#fff;padding:8px;border-radius:20px;box-shadow:0 24px 48px -20px rgba(20,45,70,.5)}
+.am-inset img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+.am-inset figcaption{display:flex;align-items:center;gap:8px;padding:10px 8px 4px;font:700 .88rem var(--head);color:var(--navy)}
+.am-inset figcaption svg{width:18px;height:18px;color:var(--orange)}
+.about-media .years{z-index:3;right:0;bottom:110px}
+@media (max-width:640px){.about-media .main{margin-right:0}.am-inset{left:12px;width:62%}.about-media .years{right:12px;bottom:auto;top:16px;padding:16px 18px}.years b{font-size:2.2rem}}
