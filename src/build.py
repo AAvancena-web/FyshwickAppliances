@@ -589,9 +589,10 @@ def home_v2():
 </section>
 
 <section class="v-areas" id="areas">
-<div class="px"><span class="kick rv">Service areas</span><h2 class="mid rv">Do we come to you?<br>Almost certainly.</h2>
+<div class="px ar-grid"><div class="ar-l"><span class="kick rv">Service areas</span><h2 class="mid rv">Do we come to you? Almost certainly.</h2>
+<p class="lead rv">We're based in Fyshwick and visit homes in every Canberra district. Type your suburb below or tap a pin on the map.</p>
 <form class="ar-check rv" role="search"><label for="ar-in" class="sr" style="position:absolute;left:-9999px">Your suburb</label><input id="ar-in" list="ar-list" placeholder="Type your suburb, e.g. Belconnen" autocomplete="address-level2"><datalist id="ar-list">{"".join(f"<option value='{x}'>" for x in suburbs)}</datalist><button class="pill-btn n" type="submit">Check</button></form>
-<div class="ar-out" role="status" aria-live="polite"></div>
+<div class="ar-out" role="status" aria-live="polite"></div></div>
 <div class="ar-map-wrap rv"><div id="ar-map" class="ar-map" role="region" aria-label="Map of Canberra suburbs we service"></div><div class="ar-legend"><span><i class="lg-hq"></i>Our base, Fyshwick</span><span><i class="lg-pin"></i>Suburbs we visit · tap a pin</span></div></div></div>
 <div class="ar-rows"><div class="ar-row">{row(suburbs[:half])}</div><div class="ar-row rev">{row(suburbs[half:])}</div></div>
 </section>
@@ -626,12 +627,12 @@ def home_v2():
 <div class="full"><button class="pill-btn o" type="submit">Send my request {ic("arrow")}</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form></div>
-<div class="ct-man" aria-hidden="true"><img src="{IMG}2024/08/man_shape_2.png" alt="" loading="lazy" width="390" height="622"></div>
 </div>
 </section>
 </main>
 <footer class="cf"><div class="cf-wrap px"><div class="cf-grid">
-<div><a class="logo" href="home-v2.html"><img class="cf-logo" src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a></div>
+<div><a class="logo" href="home-v2.html"><img class="cf-logo" src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<p class="cf-about">Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p></div>
 <div><h4>Services</h4><ul>{"".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h4>Get in touch</h4><ul class="cf-contact">
