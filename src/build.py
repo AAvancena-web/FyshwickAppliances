@@ -267,12 +267,16 @@ def reviews_block(cta=True):
     c = f'<div class="reviews-cta reveal"><span class="g-logo">{g} See what Canberra customers say about us on Google</span><a class="btn btn-navy" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></div>' if cta else ''
     return f'<div class="grid-3">{cards}</div>{c}'
 
+GREVIEWS = [('Anne', 'Local Guide', 5, 'Amazing service. Our dryer, which has been out of commission for a month, was repaired within 2 hours of my filling out the short form on the website. Brilliant service, would contact again, and would highly recommend.')]
+
 GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 
 def reviews_section():
     cols = ['var(--orange)', 'var(--navy)', '#3a7d5c']
     cards = ''.join(f'''<article class="rv-card reveal"><header><span class="rv-av" style="background:{cols[i % 3]}">{n[0]}</span><div><b>{n}</b><small>{ic("pin")}{s}, ACT</small></div></header><blockquote>{html.escape(t)}</blockquote></article>''' for i, (n, s, t) in enumerate(REVIEWS))
-    cards += f'''<article class="rv-card rv-cta reveal"><span class="rv-g">{GLOGO}</span><b>More reviews on Google</b><p>Read what other Canberra customers say, or leave a review of your own.</p><a class="btn btn-primary" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></article>'''
+    for n, meta, stars, t in GREVIEWS:
+        g = f'''<article class="rv-card rv-google reveal"><header><span class="rv-av" style="background:#4f6fa8">{n[0]}</span><div><b>{n}</b><small class="rv-src">{GLOGO}Google review · {meta}</small></div></header><div class="rv-stars" role="img" aria-label="{stars} out of 5 stars">{ic("star") * stars}</div><blockquote>{html.escape(t)}</blockquote><a class="rv-link" href="{GOOGLE}" target="_blank" rel="noopener">View on Google {ic("arrow")}</a></article>'''
+        cards = cards.replace('</article>', '</article>' + g, 1)
     return f'''<section class="rv-show"><div class="rv-bg" style="background-image:url('{IMG}2025/08/service-3.jpg')" aria-hidden="true"></div><div class="wrap">
 <div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick client</span><h2>Trusted by thousands of Canberra homeowners, tenants &amp; landlords</h2></div>
 <div class="rv-stage">{cards}</div></div></section>'''
