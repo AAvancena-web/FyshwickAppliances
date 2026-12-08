@@ -216,7 +216,7 @@ def service_cards(exclude=None):
 
 def services_section():
     return f'''<section class="svc-tiles-sec" id="services"><div class="wrap">
-<div class="sec-head center reveal"><span class="eyebrow">Our services</span><h2>Repairs for the appliances you rely on every day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div></div>
+<div class="sec-head center reveal"><span class="eyebrow">Our Services</span><h2>Repairs for the Appliances You Rely on Every Day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div></div>
 {service_cards()}
 </section>'''
 
