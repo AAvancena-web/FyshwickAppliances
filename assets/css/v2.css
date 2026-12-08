@@ -803,3 +803,6 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
 
 /* service areas: align with other full-width sections */
 .ar-grid{max-width:none}
+
+/* hero intro + brands label in black */
+.v-hero .lead,.v-hero .hb small{color:#111}
