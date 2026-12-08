@@ -206,6 +206,48 @@ svg{flex:none}
 .hf-foot{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.92rem;color:var(--muted)}
 .hf-foot svg{width:16px;height:16px;color:var(--orange)}
 .hf-foot a{color:var(--navy);font-weight:700}
+/* hero: repair ticket + floating chips */
+.v-art.hf-wrap{aspect-ratio:auto;max-height:none;justify-self:end;width:100%;max-width:540px}
+.hf-wrap .v-hform{max-width:none;position:relative;z-index:1;--hp:clamp(24px,2.4vw,34px);padding:var(--hp);border-top:0}
+.hf-wrap>div[data-depth]{position:absolute;inset:0;pointer-events:none;z-index:3;transition:transform .2s ease-out}
+.hf-wrap .chip{pointer-events:auto}
+.hf-wrap .chip.c1{top:-26px;left:-120px;right:auto;bottom:auto}
+.hf-wrap .chip.c2{top:-24px;right:20px;left:auto;bottom:auto}
+.hf-wrap .chip.c3{bottom:26%;left:-196px;top:auto;right:auto}
+.hf-wrap .chip.c4{bottom:-26px;right:30px;top:auto;left:auto}
+.hf-head{position:relative;display:flex;align-items:center;gap:12px;padding:12px 0;margin-bottom:10px;font:800 clamp(1.4rem,1.8vw,1.7rem)/1 var(--head);color:var(--orange);letter-spacing:-.01em}
+.hf-head svg{width:32px;height:32px;color:var(--navy);flex:none}
+.hf-head::before{content:"";position:absolute;top:0;left:-6px;right:calc(var(--hp) * -1);border-top:2px solid var(--navy)}
+.hf-head::after{content:"";position:absolute;bottom:0;left:44px;right:calc(var(--hp) * -1);border-top:2px solid var(--navy)}
+.hf-sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.hf-apps{border:0;margin:0;padding:0;min-width:0}
+.hf-apps legend{font:600 .8rem var(--head);color:var(--navy);margin-bottom:6px;padding:0}
+.hf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hf-app{position:relative;display:block}
+.hf-app input{position:absolute;opacity:0;width:1px;height:1px}
+.hf-app span{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--cream);cursor:pointer;font:700 .88rem var(--head);color:var(--navy);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.hf-app span:hover{border-color:var(--orange);transform:translateY(-1px)}
+.hf-app span svg{width:22px;height:22px;color:var(--orange);flex:none}
+.hf-app input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.hf-app input:focus-visible+span{outline:2px solid var(--orange);outline-offset:2px}
+.hf-perf{position:relative;height:0;border-top:2px dashed var(--line);margin:8px calc(var(--hp) * -1)}
+.hf-perf::before,.hf-perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--cream)}
+.hf-perf::before{left:-12px}.hf-perf::after{right:-12px}
+.hf-wrap .pill-btn svg{width:20px;height:20px}
+@media (max-width:1200px){.hf-wrap .chip.c1{left:-80px}.hf-wrap .chip.c3{left:-150px;bottom:30%}}
+@media (max-width:900px){.v-art.hf-wrap{justify-self:stretch;max-width:none}.hf-wrap>div[data-depth]{display:none}}
+@media (max-width:640px){.hf-app span{flex-direction:column;gap:4px;padding:10px 4px;font-size:.8rem;text-align:center}}
+/* stats: centred + animated connectors */
+.st{text-align:center}
+.st-grid{z-index:1}
+.st-net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-net .nb{fill:none;stroke:rgba(255,255,255,.07);stroke-width:2}
+.st-net .nf{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:70 1000;stroke-dashoffset:1070;opacity:.75;animation:flow 6s linear infinite}
+.st-net .nc{fill:var(--orange)}
+.st-net .nd{fill:none;stroke:var(--orange);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:0}}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
+@media (max-height:820px) and (min-width:901px){.v-hero{padding-top:94px;padding-bottom:34px}.hf-sub{display:none}.hf-head{margin-bottom:10px}.hf-app span{padding:8px 10px}.v-hform .v-q{gap:10px}.v-hero h1{margin-bottom:18px}.v-hero .lead{margin-bottom:22px}}
 /* review marquee */
 .v-rev{background:#fff;padding-top:110px;padding-bottom:120px}
 .rv-head2{text-align:center;margin-bottom:56px}
