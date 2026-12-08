@@ -195,6 +195,9 @@
       pins[name.toLowerCase()] = m;
     });
     map.fitBounds(bounds, { padding: [30, 30] });
+    var refit = function(){ map.invalidateSize(); map.fitBounds(bounds, { padding: [24, 24] }); };
+    setTimeout(refit, 400); setTimeout(refit, 1200);
+    window.addEventListener('resize', function(){ clearTimeout(window._fyRf); window._fyRf = setTimeout(refit, 250); });
   }
   function setActive(name){
     if (activePin && activePin._icon) { var d = activePin._icon.querySelector('.mp-pin'); if (d) d.classList.remove('on'); }
