@@ -515,16 +515,25 @@ def home_v2():
 <p class="lead rv">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience.</p>
 <div class="acts rv"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn g mag" href="#hero-quote">Request a quote {ic("arrow")}</a></div>
 <ul class="ticks rv"><li>{ic("check")} All major brands</li><li>{ic("check")} Upfront quotes</li><li>{ic("check")} Service warranty</li></ul></div>
-<div class="v-form v-hform rv" id="hero-quote"><h2>Get a free quote</h2><p>Tell us what's wrong. We'll get back to you within one business day.</p>
+<div class="v-art hf-wrap">
+<div data-depth="26"><span class="chip c1"><i>{ic("washer")}</i>Washer won't spin</span></div>
+<div data-depth="-22"><span class="chip c2"><span class="dot"></span>&nbsp;Technician on the way</span></div>
+<div data-depth="34"><span class="chip c3"><i>{ic("fridge")}</i>Fridge not cooling</span></div>
+<div data-depth="-30"><span class="chip c4"><i>{ic("shield")}</i>Fixed &amp; warrantied</span></div>
+<div class="v-form v-hform rv" id="hero-quote">
+<div class="hf-head"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg><span>Book a Repair</span></div>
+<p class="hf-sub">Tell us what's wrong. We'll get back to you within one business day.</p>
 <form class="v-q" novalidate>
+<fieldset class="hf-apps full"><legend>Which appliance?</legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}</div></fieldset>
+<div class="hf-perf full" aria-hidden="true"></div>
 <div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
 <div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
-<div><label for="hq-app">Appliance</label><select id="hq-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
-<div class="full"><label for="hq-msg">What's the problem?</label><textarea id="hq-msg" name="message" placeholder="e.g. Fridge not cooling"></textarea></div>
-<div class="full"><button class="pill-btn o" type="submit">Get my quote {ic("arrow")}</button></div>
+<div><label for="hq-msg">What's it doing?</label><input id="hq-msg" name="message" placeholder="e.g. Not cooling"></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
+</div>
 </section>
 
 <section class="v-rev" id="reviews">
@@ -542,7 +551,7 @@ def home_v2():
 <div class="pb-col r">{"".join(pills_r)}</div>
 </div></section>
 
-<section class="v-stats px"><div class="ghost" aria-hidden="true">Canberra · since day one · Canberra</div>
+<section class="v-stats px"><svg class="st-net" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="nb" d="M0 70 H300 L340 110 H600"/><path class="nf" d="M0 70 H300 L340 110 H600" style="animation-delay:-0.0s;animation-duration:5s"/><path class="nb" d="M1440 90 H1130 L1090 130 H880"/><path class="nf" d="M1440 90 H1130 L1090 130 H880" style="animation-delay:-0.9s;animation-duration:6s"/><path class="nb" d="M0 350 H230 L270 310 H520 L560 350 H690"/><path class="nf" d="M0 350 H230 L270 310 H520 L560 350 H690" style="animation-delay:-1.8s;animation-duration:7s"/><path class="nb" d="M1440 330 H1210 L1170 290 H950"/><path class="nf" d="M1440 330 H1210 L1170 290 H950" style="animation-delay:-2.7s;animation-duration:8s"/><path class="nb" d="M170 0 V40 L210 80 V170"/><path class="nf" d="M170 0 V40 L210 80 V170" style="animation-delay:-3.6s;animation-duration:5s"/><path class="nb" d="M1270 420 V380 L1230 340 V250"/><path class="nf" d="M1270 420 V380 L1230 340 V250" style="animation-delay:-4.5s;animation-duration:6s"/><path class="nb" d="M640 0 V30 L680 70 H800"/><path class="nf" d="M640 0 V30 L680 70 H800" style="animation-delay:-5.4s;animation-duration:7s"/><path class="nb" d="M820 420 V390 L780 350 H660"/><path class="nf" d="M820 420 V390 L780 350 H660" style="animation-delay:-6.3s;animation-duration:8s"/><path class="nb" d="M0 210 H120 L150 180 H260"/><path class="nf" d="M0 210 H120 L150 180 H260" style="animation-delay:-7.2s;animation-duration:5s"/><path class="nb" d="M1440 200 H1330 L1300 230 H1190"/><path class="nf" d="M1440 200 H1330 L1300 230 H1190" style="animation-delay:-8.1s;animation-duration:6s"/><circle class="nd" cx="600" cy="110" r="5" style="animation-delay:-0.0s"/><circle class="nc" cx="600" cy="110" r="4"/><circle class="nd" cx="880" cy="130" r="5" style="animation-delay:-0.5s"/><circle class="nc" cx="880" cy="130" r="4"/><circle class="nd" cx="690" cy="350" r="5" style="animation-delay:-1.0s"/><circle class="nc" cx="690" cy="350" r="4"/><circle class="nd" cx="950" cy="290" r="5" style="animation-delay:-1.5s"/><circle class="nc" cx="950" cy="290" r="4"/><circle class="nd" cx="210" cy="170" r="5" style="animation-delay:-2.0s"/><circle class="nc" cx="210" cy="170" r="4"/><circle class="nd" cx="1230" cy="250" r="5" style="animation-delay:-2.5s"/><circle class="nc" cx="1230" cy="250" r="4"/><circle class="nd" cx="800" cy="70" r="5" style="animation-delay:-3.0s"/><circle class="nc" cx="800" cy="70" r="4"/><circle class="nd" cx="660" cy="350" r="5" style="animation-delay:-3.5s"/><circle class="nc" cx="660" cy="350" r="4"/><circle class="nd" cx="260" cy="180" r="5" style="animation-delay:-4.0s"/><circle class="nc" cx="260" cy="180" r="4"/><circle class="nd" cx="1190" cy="230" r="5" style="animation-delay:-4.5s"/><circle class="nc" cx="1190" cy="230" r="4"/></svg>
 <div class="st-grid">
 <div class="st rv"><b><span data-count="1250">1,250</span><em>+</em></b><span>Completed projects</span></div>
 <div class="st rv"><b><span data-count="8000">8,000</span><em>+</em></b><span>Happy clients</span></div>
