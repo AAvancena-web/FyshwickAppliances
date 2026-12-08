@@ -764,3 +764,8 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 .page-hero .hb{background:#fff;border-radius:18px;padding:14px 18px 16px}
 .page-hero .hb small{color:var(--navy);margin-bottom:10px}
 .page-hero .hb-vp{background:none;border-radius:0;padding:0}
+
+/* brands slider in inner-page banners: same open design as the homepage (no card); logos in white so they read on the navy banner */
+.page-hero .hb{background:none;border-radius:0;padding:0;margin-top:34px}
+.page-hero .hb small{color:#fff;margin-bottom:22px}
+.page-hero .hb .bl{filter:brightness(0) invert(1);opacity:.9}
