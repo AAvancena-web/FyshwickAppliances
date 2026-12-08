@@ -486,7 +486,7 @@ def home_v2():
     suburbs = sorted({x for d in DISTRICTS for x in d[2]} | {'Canberra'})
     half = len(suburbs) // 2
     row = lambda xs: ''.join(f'<button type="button">{x}</button>' for x in xs) * 2
-    hs_cards = ''.join(f'<a class="sv-card" href="{s["slug"]}.html"><div class="sv-img"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair" loading="lazy"><span class="sv-n">0{i + 1}</span></div><div class="sv-b"><span class="sv-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="sv-go">Learn more {ic("arrow")}</span></div></a>' for i, s in enumerate(SERVICES))
+    hs_cards = ''.join(f'<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn more {ic("arrow")}</span></div></a>' for s in SERVICES)
     allrev = [(n, f'{s}, ACT', 0, t, False) for n, s, t in REVIEWS]
     for n, meta, st, t in GREVIEWS:
         allrev.insert(1, (n, f'Google review · {meta}', st, t, True))
@@ -575,8 +575,8 @@ def home_v2():
 </div></section>
 
 <section class="v-hs" id="services"><div class="hs-sticky">
-<div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances. One phone call.</h2></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
-<div class="hs-track">{hs_cards}</div>
+<div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances. One phone call.</h2><p class="hs-lead">From the fridge in your kitchen to the dryer in your laundry, our technicians come to you with the tools and parts to fix it on the spot. Upfront quotes, all major brands, and a service warranty on every repair.</p></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
+<div class="hs-track mo-g">{hs_cards}</div>
 </div></section>
 
 <section class="v-steps px" id="how">
