@@ -142,17 +142,12 @@ def header(active):
 
 def footer():
     svcs = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
-    return f'''<footer class="footer"><div class="wrap"><div class="foot-grid">
+    return f'''<footer class="footer"><div class="wrap"><div class="foot-cbar"><a class="fcb" href="{TEL}"><span class="ic">{ic("phone")}</span><span><small>Call us</small><b>{PHONE}</b></span></a><a class="fcb" href="mailto:{EMAIL}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{EMAIL}</b></span></a><div class="fcb"><span class="ic">{ic("clock")}</span><span><small>Hours</small><b>{HOURS}</b></span></div><div class="fcb"><span class="ic">{ic("pin")}</span><span><small>Service area</small><b>All Canberra districts, ACT</b></span></div></div><div class="foot-grid">
 <div><a class="logo" href="index.html"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <p>Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p>
 </div>
 <div><h4>Services</h4><ul>{svcs}</ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>Get in touch</h4><ul class="foot-contact">
-<li>{ic("phone")}<a href="{TEL}">{PHONE}</a></li>
-<li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li>{ic("clock")}<span>{HOURS}</span></li>
-<li>{ic("pin")}<span>Mobile service across all Canberra districts, ACT</span></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
@@ -377,11 +372,11 @@ def quote_section(preselect=None, sid='quote'):
 def cta_band(text='Need an appliance repaired today?', sub='Same-day and next-day bookings are often available across Canberra.'):
     return f'<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>{text}</h2><p>{sub}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" style="border-color:#fff" href="contact.html#quote">Request a Quote</a></div></div></div></section>'
 
-def page_hero(h1, p, crumbs, bg=None, ctas=True):
+def page_hero(h1, p, crumbs, bg=None, ctas=True, reviews=True):
     cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
     bgd = f'<div class="bg" style="background-image:url(\'{bg}\')"></div>' if bg else ''
-    ct = f'<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-ghost" href="contact.html#quote">Request a Quote</a></div>' if ctas else ''
-    return f'<section class="page-hero">{bgd}<div class="wrap">{cr}<h1>{h1}</h1><p>{p}</p>{ct}</div></section>'
+    ct = f'<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-white" href="#hero-quote">Request a Quote {ic("arrow")}</a></div>' if ctas else ''
+    return f'<section class="page-hero">{bgd}<div class="wrap{" ph-grid" if ctas else ""}"><div class="ph-copy">{cr}<h1>{h1}</h1><p>{p}</p>{ct}</div>{hero_form() if ctas else ""}</div></section>' + (rq_section() if reviews else '')
 
 def crumb_schema(trail):
     items = [{"@type":"ListItem","position":1,"name":"Home","item":BASE_URL}]
@@ -414,7 +409,7 @@ def about():
 <p style="margin-top:14px">Because we\'re mobile, our vans are set up as workshops on wheels. We carry tools and commonly needed parts for all major brands so most jobs are diagnosed and repaired in a single visit, with no need to take your appliance anywhere.</p>
 <p style="margin-top:14px">If a repair doesn\'t make financial sense, we\'ll say so. We\'d rather give you honest advice than sell you a repair you don\'t need.</p></div>
 <div class="reveal"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Range of household appliances repaired by Fyshwick Appliances Repair" style="border-radius:22px;width:100%" loading="lazy"></div>
-</div></section>''' + stats_section() + why_section() + steps_section() + reviews_section() + cta_band()
+</div></section>''' + stats_section() + why_section() + steps_section() + cta_band()
     page('about.html','About Us | 30+ Years of Appliance Repairs in Canberra | Fyshwick Appliances Repair',
          'Meet Bill and the team at Fyshwick Appliances Repair: experienced, mobile appliance technicians serving Canberra homes and businesses for over 30 years.',
          body,'about.html',[crumb_schema([('About Us','about.html')])])
@@ -444,7 +439,7 @@ def service_page(s):
     side = f'''<aside class="side-card"><h3>Need a {s["short"].lower()} repair?</h3><p>Talk to an experienced technician now. We\'ll give you an honest assessment and an upfront quote.</p><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" href="#quote">Request a Quote</a><p style="margin:18px 0 0;font-size:.85rem">{HOURS}</p><ul class="other-svcs">{others}</ul></aside>'''
     body = page_hero(s['h1'], s['blurb'], [('Our Services','services.html'),(s['name'],None)], s['img'])
     body += f'<section class="section"><div class="wrap svc-layout">{main}{side}</div></section>'
-    body += f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Reviews</span><h2>Trusted by Canberra households</h2></div>{reviews_block()}</div></section>'
+    
     body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>{s["short"]} repair questions</h2></div>{faq_html(faqs)}</div></section>'
     body += quote_section(s['name'])
     svc_schema = {"@context":"https://schema.org","@type":"Service","serviceType":s['name'],"name":s['h1'],"description":s['intro'],
@@ -466,7 +461,7 @@ def areas():
 
 def reviews():
     body = page_hero('What our customers say','Canberra households have trusted us with their appliances for over 30 years. Here\'s what some of them have to say.',[('Reviews',None)])
-    body += f'<section class="section alt"><div class="wrap">{reviews_block()}</div></section>' + cta_band('Ready to join our happy customers?')
+    body += cta_band('Ready to join our happy customers?')
     page('reviews.html','Customer Reviews | Fyshwick Appliances Repair Canberra',
          'Read reviews from Canberra customers of Fyshwick Appliances Repair: reliable, honest, in-home appliance repairs.',
          body,'reviews.html',[crumb_schema([('Reviews','reviews.html')])])
@@ -486,7 +481,7 @@ def contact():
          body,'contact.html',[crumb_schema([('Contact','contact.html')])])
 
 def notfound():
-    body = page_hero('Page not found','Sorry, we couldn\'t find that page. Try one of our services below or give us a call.',[('404',None)])
+    body = page_hero('Page not found','Sorry, we couldn\'t find that page. Try one of our services below or give us a call.',[('404',None)], reviews=False)
     body += f'<section class="section alt"><div class="wrap">{service_cards()}</div></section>'
     page('404.html','Page not found | Fyshwick Appliances Repair', 'Page not found.', body)
 
