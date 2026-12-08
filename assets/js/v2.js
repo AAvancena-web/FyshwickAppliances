@@ -181,8 +181,8 @@
   function initMap(){
     if (map || !mapEl || !window.L) return;
     map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([-35.30, 149.10], 11);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     var bounds = [];
     Object.keys(geo).forEach(function(name){
       var ll = geo[name]; bounds.push(ll);
