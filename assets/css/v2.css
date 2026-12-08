@@ -664,6 +664,7 @@ main h2,main h3,.v-form h3,.wy-item b{text-transform:capitalize}
 @media (max-width:1180px){.ct-grid{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}.ct-man{display:none}.ct-info,.v-ct .ct-form{margin-bottom:0}.v-ct{padding-bottom:clamp(60px,7vw,100px)}}
 @media (max-width:800px){.ct-grid{grid-template-columns:1fr}.ct-deco{display:none}}
 @media (min-width:901px){.cf-bottom{padding-left:84px}}
+.ar-map .leaflet-tile-pane{filter:saturate(.35) brightness(1.03) contrast(.98)}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
