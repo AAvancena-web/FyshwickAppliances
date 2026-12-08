@@ -134,7 +134,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></div>
 <header class="header"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><span class="logo-mark">{LOGO_SVG}</span><span class="logo-text">Fyshwick Appliances<small>Repair · Canberra</small></span></a>
+<a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
 <div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="contact.html#quote">Request a Quote</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 </div></header>'''
@@ -142,7 +142,7 @@ def header(active):
 def footer():
     svcs = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<footer class="footer"><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="index.html"><span class="logo-mark">{LOGO_SVG}</span><span class="logo-text">Fyshwick Appliances<small>Repair · Canberra</small></span></a>
+<div><a class="logo" href="index.html"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <p>Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p>
 <a class="btn btn-primary" href="{TEL}">{ic("phone")} {PHONE}</a></div>
 <div><h4>Services</h4><ul>{svcs}</ul></div>
