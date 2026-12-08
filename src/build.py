@@ -298,6 +298,19 @@ def quote_form(preselect=None):
 <p class="form-ok full" role="status">Thanks! Your email app should open with your details ready to send. Prefer to talk? Call {PHONE}.</p>
 </form>'''
 
+def hero_form():
+    opts = ''.join(f'<option>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
+    return f'''<div class="hero-card" id="hero-quote"><h2>Request a free quote</h2><p>Tell us what\'s wrong and we\'ll get back to you within one business day.</p>
+<form class="form form-compact" novalidate>
+<div><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required></div>
+<div><label for="h-phone">Phone</label><input id="h-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div><label for="h-suburb">Suburb</label><input id="h-suburb" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="h-app">Appliance</label><select id="h-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
+<div class="full"><label for="h-msg">What\'s the problem?</label><textarea id="h-msg" name="message" rows="2" placeholder="e.g. Fridge not cooling"></textarea></div>
+<div class="full"><button class="btn btn-primary" type="submit">Get my quote {ic("arrow")}</button></div>
+<p class="form-ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
+</form><p class="hero-card-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>'''
+
 def quote_section(preselect=None, sid='quote'):
     return f'''<section class="section" id="{sid}"><div class="wrap"><div class="quote-wrap reveal">
 <div class="quote-info"><span class="eyebrow">Get a quote</span><h2>Appliance playing up? Let\'s get it fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
@@ -321,13 +334,13 @@ def crumb_schema(trail):
 
 # ---------- pages ----------
 def home():
-    hero = f'''<section class="hero"><div class="hero-bg" style="background-image:url('{IMG}2025/08/service-maintenance-worker-repairing-v1.webp')"></div><div class="wrap">
+    hero = f'''<section class="hero"><div class="hero-bg" style="background-image:url('assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif')" role="img" aria-label="Fyshwick Appliances Repair technician repairing a washing machine in a Canberra kitchen"></div><div class="wrap">
 <div><span class="badge-pill"><b>30+ YEARS</b> Canberra\'s mobile appliance specialists</span>
 <h1>Reliable Appliance Repairs <em>Across Canberra</em></h1>
 <p class="lead">Over 30 years of experience fixing fridges, washing machines, dryers, dishwashers and ovens, repaired in your home by technicians you can trust.</p>
-<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now · {PHONE}</a><a class="btn btn-ghost" href="#quote">Request a Quote</a></div>
+<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now · {PHONE}</a><a class="btn btn-ghost" href="#hero-quote">Request a Quote</a></div>
 <ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
-<div class="hero-photo"><img src="{IMG}2025/08/washing-machine-repairs-mobile.webp" alt="Technician carrying out an in-home washing machine repair in Canberra" fetchpriority="high"><div class="float"><span class="num">30+</span><p>Years of trusted, in-home appliance repairs across Canberra</p></div></div>
+{hero_form()}
 </div></section>'''
     body = hero + trustbar() + services_section() + about_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
         f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
