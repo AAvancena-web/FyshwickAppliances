@@ -223,11 +223,11 @@ def services_section():
 def about_section():
     return f'''<section class="section" id="about"><div class="wrap grid-2">
 <div class="about-media reveal"><div class="main"><img src="{IMG}2025/08/washing-machine-repair-Fyshwick.webp" alt="Fyshwick Appliances Repair technician repairing a washing machine in a Canberra home" loading="lazy"></div><div class="years"><b>30+</b><span>years repairing<br>Canberra appliances</span></div></div>
-<div class="about-copy reveal"><span class="eyebrow">About us</span><h2>A local repair business Canberra has trusted for decades</h2>
+<div class="about-copy reveal"><span class="eyebrow">About Us</span><h2>A Local Repair Business Canberra Has Trusted for Decades</h2>
 <p style="margin-top:18px">Fyshwick Appliances Repair is led by Bill, who has been fixing household appliances for more than 30 years. Together with our small team of experienced technicians, we look after homes, rentals and businesses right across Canberra.</p>
 <p>We\'re a mobile service, so there\'s no lugging a washing machine to a workshop. We arrive fully equipped, explain the fault in plain language, give you an honest quote and get the job done properly.</p>
 <ul class="checks"><li>{tick()}Experienced, professional technicians</li><li>{tick()}Honest advice: repair or replace</li><li>{tick()}Respect for your home</li><li>{tick()}Work backed by a service warranty</li></ul>
-<div class="signoff"><span class="av">B</span><div><b>Bill</b><small>Owner &amp; lead technician, Fyshwick Appliances Repair</small></div><a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a></div>
+<a class="btn btn-outline" style="margin-top:28px" href="about.html">Our Story</a>
 </div></div></section>'''
 
 STATS = [('1,250', '+', 'Completed projects'), ('8,000', '+', 'Happy clients'), ('3', '+', 'Expert team'), ('1,958', '+', 'Dryers fixed')]
@@ -243,7 +243,7 @@ def why_section():
              ('shield','Reliable workmanship','Quality parts, careful work and a service warranty on our repairs, so your appliance keeps running.')]
     cards = ''.join(f'<div class="why reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in items)
     return f'''<section class="section dark" id="why-us"><div class="wrap">
-<div class="sec-head reveal"><span class="eyebrow">Why choose us</span><h2>The repairer you can confidently invite into your home</h2></div>
+<div class="sec-head reveal"><span class="eyebrow">Why Choose Us</span><h2>The Repairer You Can Confidently Invite Into Your Home</h2></div>
 <div class="grid-4">{cards}</div></div></section>'''
 
 def steps_section():
@@ -251,7 +251,7 @@ def steps_section():
           ('Diagnosis & quote','We find the fault and give you a clear, upfront price before any work starts.'),
           ('Schedule the repair','Pick a time that suits. Same-day and next-day visits are often available.'),
           ('Repair complete','We fix and test your appliance on-site, clean up, and back the work with a warranty.')]
-    return '<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How it works</span><h2>Getting your appliance fixed is simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
+    return '<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How It Works</span><h2>Getting Your Appliance Fixed Is Simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
 
 def gallery_section():
     g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair'),
@@ -265,7 +265,7 @@ def gallery_section():
     def figs(hidden):
         alt = lambda t: '' if hidden else f'{t} completed by Fyshwick Appliances Repair'
         return ''.join(f'<figure><img src="{s}" alt="{alt(t)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for s, t in g)
-    return f'''<section class="gal-sec" id="gallery"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
+    return f'''<section class="gal-sec" id="gallery"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent Repair Work</span><h2>Real Repairs in Real Canberra Homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
 <div class="marquee"><div class="marquee-track"><div class="marquee-set">{figs(False)}</div><div class="marquee-set" aria-hidden="true">{figs(True)}</div></div></div></section>'''
 
 def reviews_block(cta=True):
@@ -292,7 +292,7 @@ def reviews_section():
         g = f'''<article class="rv-card rv-google reveal"><header>{avatar(n, "rv-av", "#4f6fa8")}<div><b>{n}</b><small class="rv-src">{GLOGO}Google review · {meta}</small></div></header><div class="rv-stars" role="img" aria-label="{stars} out of 5 stars">{ic("star") * stars}</div><blockquote>{html.escape(t)}</blockquote><a class="rv-link" href="{GOOGLE}" target="_blank" rel="noopener">View on Google {ic("arrow")}</a></article>'''
         cards = cards.replace('</article>', '</article>' + g, 1)
     return f'''<section class="rv-show"><div class="rv-bg" style="background-image:url('{IMG}2025/08/service-3.jpg')" aria-hidden="true"></div><div class="wrap">
-<div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick client</span><h2>Trusted by thousands of Canberra homeowners, tenants &amp; landlords</h2></div>
+<div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick Client</span><h2>Trusted by Thousands of Canberra Homeowners, Tenants &amp; Landlords</h2></div>
 <div class="rv-stage">{cards}</div></div></section>'''
 
 def areas_section():
@@ -300,7 +300,7 @@ def areas_section():
     for d in DISTRICTS: sub += d[2][:4]
     lis = ''.join(f'<li>{ic("pin")}{s}</li>' for s in sub)
     return f'''<section class="section"><div class="wrap grid-2">
-<div class="reveal"><span class="eyebrow">Service areas</span><h2>Mobile appliance repairs right across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
+<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
 <div class="map-card reveal"><iframe title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
 </div></section>'''
 
@@ -331,7 +331,7 @@ def quote_form(preselect=None):
 
 def hero_form():
     opts = ''.join(f'<option>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
-    return f'''<div class="hero-card" id="hero-quote"><h2>Request a free quote</h2><p>Tell us what\'s wrong and we\'ll get back to you within one business day.</p>
+    return f'''<div class="hero-card" id="hero-quote"><h2>Request a Free Quote</h2><p>Tell us what\'s wrong and we\'ll get back to you within one business day.</p>
 <form class="form form-compact" novalidate>
 <div><label for="h-name">Your name</label><input id="h-name" name="name" autocomplete="name" required></div>
 <div><label for="h-phone">Phone</label><input id="h-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
@@ -344,7 +344,7 @@ def hero_form():
 
 def quote_section(preselect=None, sid='quote'):
     return f'''<section class="section" id="{sid}"><div class="wrap"><div class="quote-wrap reveal">
-<div class="quote-info"><span class="eyebrow">Get a quote</span><h2>Appliance playing up? Let\'s get it fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
+<div class="quote-info"><span class="eyebrow">Get a Quote</span><h2>Appliance Playing Up? Let\'s Get It Fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
 <ul class="contact-list"><li><span class="ic">{ic("phone")}</span><div><small>Call us</small><a href="{TEL}">{PHONE}</a></div></li><li><span class="ic">{ic("mail")}</span><div><small>Email</small><a href="mailto:{EMAIL}" style="font-size:.92rem">{EMAIL}</a></div></li><li><span class="ic">{ic("clock")}</span><div><small>Hours</small><span>{HOURS}</span></div></li></ul></div>
 <div class="quote-form"><h3 style="margin-bottom:20px">Request a quote</h3>{quote_form(preselect)}</div>
 </div></div></section>'''
@@ -374,7 +374,7 @@ def home():
 {hero_form()}
 </div></section>'''
     body = hero + trustbar() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
-        f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
+        f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common Questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
         quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
     page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
          'Reliable in-home appliance repairs across Canberra. 30+ years experience repairing fridges, freezers, washing machines, dryers, dishwashers & ovens. Upfront quotes. Call 0401 756 670.',
