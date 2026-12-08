@@ -325,7 +325,7 @@ def areas_section():
     for d in DISTRICTS: sub += d[2][:4]
     lis = ''.join(f'<li><button class="area-btn" type="button" data-q="{html.escape(s)}" aria-pressed="false">{ic("pin")}{s}</button></li>' for s in sub)
     return f'''<section class="section"><div class="wrap grid-2">
-<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week. Tap a suburb to see it on the map.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
+<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week. Tap a suburb to see it on the map.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View All Service Areas</a></div>
 <div class="map-card reveal"><iframe id="area-map" title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
 </div></section>'''
 
