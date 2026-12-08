@@ -107,6 +107,7 @@ DISTRICTS = [
  ('Tuggeranong & Molonglo','Southern suburbs and the new Molonglo Valley.',['Tuggeranong','Wanniassa','Kambah','Kaleen','Greenway','Calwell','Gordon','Coombs','Wright','Denman Prospect']),
 ]
 # fix duplicate in Tuggeranong list
+GEO = {"Fyshwick": [-35.3217, 149.1709], "Kingston": [-35.3152, 149.1466], "Barton": [-35.3073, 149.1405], "Griffith": [-35.3253, 149.1371], "Narrabundah": [-35.3357, 149.1492], "Red Hill": [-35.3334, 149.1206], "Forrest": [-35.3172, 149.1249], "Deakin": [-35.3193, 149.1031], "Yarralumla": [-35.304, 149.0986], "Symonston": [-35.3488, 149.1601], "Braddon": [-35.2708, 149.1357], "Turner": [-35.2689, 149.1246], "O'Connor": [-35.2566, 149.1156], "Dickson": [-35.2528, 149.1417], "Ainslie": [-35.2622, 149.1479], "Lyneham": [-35.2398, 149.1307], "Watson": [-35.2348, 149.1594], "Hackett": [-35.2495, 149.1635], "Downer": [-35.2438, 149.1435], "Campbell": [-35.2913, 149.1582], "Belconnen": [-35.2274, 149.0431], "Bruce": [-35.2454, 149.0916], "Aranda": [-35.2581, 149.0804], "Cook": [-35.2601, 149.0664], "Kaleen": [-35.2278, 149.1091], "Giralang": [-35.2109, 149.096], "Page": [-35.2385, 149.0499], "Scullin": [-35.2345, 149.0391], "Macquarie": [-35.2511, 149.0633], "Holt": [-35.2244, 149.0119], "Gungahlin": [-35.1789, 149.1237], "Franklin": [-35.1995, 149.1433], "Harrison": [-35.1991, 149.1561], "Ngunnawal": [-35.1728, 149.1115], "Nicholls": [-35.1872, 149.0965], "Amaroo": [-35.1696, 149.128], "Forde": [-35.1682, 149.1461], "Bonner": [-35.156, 149.143], "Casey": [-35.167, 149.0947], "Crace": [-35.2029, 149.1075], "Woden": [-35.3499, 149.094], "Phillip": [-35.347, 149.091], "Curtin": [-35.3246, 149.0774], "Garran": [-35.3414, 149.1085], "Hughes": [-35.3326, 149.0949], "Mawson": [-35.3634, 149.0989], "Pearce": [-35.3622, 149.0836], "Weston": [-35.3325, 149.0587], "Holder": [-35.3345, 149.0462], "Duffy": [-35.3346, 149.0319], "Tuggeranong": [-35.421, 149.079], "Wanniassa": [-35.3977, 149.0908], "Kambah": [-35.3862, 149.058], "Greenway": [-35.4158, 149.0648], "Calwell": [-35.4404, 149.1071], "Gordon": [-35.4567, 149.0851], "Isabella Plains": [-35.428, 149.094], "Coombs": [-35.3167, 149.0425], "Wright": [-35.3193, 149.0336], "Denman Prospect": [-35.2946, 149.027]}
 DISTRICTS[5] = ('Tuggeranong & Molonglo','Southern suburbs and the new Molonglo Valley.',['Tuggeranong','Wanniassa','Kambah','Greenway','Calwell','Gordon','Isabella Plains','Coombs','Wright','Denman Prospect'])
 
 GENERAL_FAQS = [
@@ -499,11 +500,14 @@ def home_v2():
         return ''.join(out)
     slides = f'<div class="rq-set">{rq()}</div><div class="rq-set" aria-hidden="true">{rq()}</div>'
     opts = ''.join(f'<option>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
+    fq_items = ''.join(f'<details class="fq" name="fq"{" open" if i == 0 else ""}><summary>{q}<span class="fq-x" aria-hidden="true"></span></summary><div class="fq-a">{"".join(f"<p>{x}</p>" for x in (a if isinstance(a, list) else [a]))}</div></details>' for i, (q, a) in enumerate(GENERAL_FAQS[:6]))
     steps = [('Tell us what\'s wrong', 'Call or send a quick quote request with the appliance, brand and what it\'s doing. Photos help.'),
              ('Get an honest quote', 'We diagnose the fault and give you a clear, upfront price before any work starts. No hidden fees.'),
              ('We come to you', 'Pick a time that suits. Same-day and next-day visits are often available across Canberra.'),
              ('Fixed, tested, warrantied', 'We repair and test your appliance on-site, clean up after ourselves and back the work with a service warranty.')]
-    steps_html = ''.join(f'<div class="stp" data-n="{i + 1}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps))
+    hammer = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="29" y="22" width="6" height="38" rx="3" fill="#8a5a33"/><rect x="29" y="44" width="6" height="16" rx="3" fill="#142D46"/><path d="M14 10h30l8 6v8H14a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z" fill="#F28C28"/><path d="M44 10l8 6v8h-8z" fill="#d9761a"/></svg>'
+    step_ic = ['phone', 'tag', 'van', 'check']
+    steps_html = ''.join(f'<div class="hw-c hw-c{i + 1}"><span class="hw-n">{i + 1}</span><div class="hw-b"><span class="hw-ic">{ic(step_ic[i])}</span><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(steps))
     why = [('wrench', 'Professional Technicians', 'Our experienced, certified technicians deliver expert repairs with attention to detail.'),
            ('award', 'Competitive Services', 'High-quality repairs at fair prices, with no hidden fees and no surprises.'),
            ('clock', 'Fast Turnaround', 'We aim to complete most repairs on the spot, minimising downtime for your appliances.'),
@@ -517,7 +521,7 @@ def home_v2():
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
@@ -580,21 +584,39 @@ def home_v2():
 </div></section>
 
 <section class="v-steps px" id="how">
-<div class="stp-l"><span class="kick">How it works</span><h2 class="mid">From broken to fixed in four steps.</h2><p class="lead">No hauling appliances anywhere. We bring the workshop to your kitchen or laundry.</p></div>
-<div class="stp-r"><div class="stp-line" aria-hidden="true"><span></span></div>{steps_html}</div>
+<div class="hw-head"><span class="kick">How it works</span><h2 class="mid">From broken to fixed in four steps.</h2><p class="lead">No hauling appliances anywhere. We bring the workshop to your kitchen or laundry.</p></div>
+<div class="hw-wrap"><div class="hw-track" aria-hidden="true"><span class="hw-fill"></span><span class="hw-tool">{hammer}<i class="hw-spark"></i></span></div><div class="hw-grid">{steps_html}</div></div>
 </section>
 
 <section class="v-areas" id="areas">
 <div class="px"><span class="kick rv">Service areas</span><h2 class="mid rv">Do we come to you?<br>Almost certainly.</h2>
 <form class="ar-check rv" role="search"><label for="ar-in" class="sr" style="position:absolute;left:-9999px">Your suburb</label><input id="ar-in" list="ar-list" placeholder="Type your suburb, e.g. Belconnen" autocomplete="address-level2"><datalist id="ar-list">{"".join(f"<option value='{x}'>" for x in suburbs)}</datalist><button class="pill-btn n" type="submit">Check</button></form>
-<div class="ar-out" role="status" aria-live="polite"></div></div>
+<div class="ar-out" role="status" aria-live="polite"></div>
+<div class="ar-map-wrap rv"><div id="ar-map" class="ar-map" role="region" aria-label="Map of Canberra suburbs we service"></div><div class="ar-legend"><span><i class="lg-hq"></i>Our base, Fyshwick</span><span><i class="lg-pin"></i>Suburbs we visit · tap a pin</span></div></div></div>
 <div class="ar-rows"><div class="ar-row">{row(suburbs[:half])}</div><div class="ar-row rev">{row(suburbs[half:])}</div></div>
 </section>
 
-<section class="v-cta px" id="quote">
-<span class="floaty" style="top:12%;left:46%" aria-hidden="true">{ic("wrench")}</span><span class="floaty" style="bottom:10%;left:6%;animation-delay:-3s" aria-hidden="true">{ic("oven")}</span><span class="floaty" style="top:8%;left:4%;animation-delay:-5s;width:64px;height:64px;border-radius:20px" aria-hidden="true">{ic("dish")}</span>
-<div><h2>Let's get it fixed.</h2><p class="lead">Call for the fastest response, or send a few details and we'll come back to you within one business day.</p><div class="acts"><a class="pill-btn n mag" href="{TEL}">{ic("phone")} {PHONE}</a><a class="pill-btn w mag" href="mailto:{EMAIL}">{ic("mail")} Email us</a></div></div>
-<div class="v-form"><h3>Request a quote</h3><p>Takes less than a minute.</p>
+<section class="v-faq px" id="faq">
+<div class="fq-l rv"><span class="kick">FAQs</span><h2 class="mid">Questions before you book.</h2><p class="lead">Short answers to what Canberra homeowners usually ask first. Anything else, just give us a call.</p>
+<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="pill-btn o" href="{TEL}">Call us {ic("arrow")}</a></div></div>
+<div class="fq-r">{fq_items}</div>
+</section>
+
+{gallery_section()}
+
+<section class="v-ct px" id="quote">
+<span class="ct-deco" style="top:10%;left:3%" aria-hidden="true">{ic("wrench")}</span><span class="ct-deco" style="bottom:8%;left:30%;animation-delay:-3s" aria-hidden="true">{ic("oven")}</span><span class="ct-deco" style="top:6%;left:58%;animation-delay:-5s" aria-hidden="true">{ic("dish")}</span>
+<div class="ct-grid">
+<aside class="ct-info rv">
+<h4>Our Location</h4>
+<div class="ct-row"><span class="ct-ic">{ic("pin")}</span><div><b>Canberra ACT</b><small>Mobile service across every district</small></div></div>
+<h4>Quick Contact</h4>
+<div class="ct-row"><span class="ct-ic">{ic("phone")}</span><div><small>Call Us:</small><a href="{TEL}">{PHONE}</a></div></div>
+<div class="ct-row"><span class="ct-ic">{ic("mail")}</span><div><small>Email Us:</small><a href="mailto:{EMAIL}">Write to us</a></div></div>
+<div class="ct-row"><span class="ct-ic">{ic("clock")}</span><div><small>Opening Hours:</small><span>{HOURS}</span></div></div>
+<p class="ct-note">We'll get back to you within 24 hours, or call us during opening hours.</p>
+</aside>
+<div class="v-form ct-form rv"><span class="ct-tag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/></svg>Book An Appointment</span><h3>Request A Quote</h3><p>Takes less than a minute. We'll reply within one business day.</p>
 <form class="v-q" novalidate>
 <div><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" required></div>
 <div><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -604,19 +626,25 @@ def home_v2():
 <div class="full"><button class="pill-btn o" type="submit">Send my request {ic("arrow")}</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form></div>
+<div class="ct-man" aria-hidden="true"><img src="{IMG}2024/08/man_shape_2.png" alt="" loading="lazy" width="390" height="622"></div>
+</div>
 </section>
 </main>
-<footer class="v-foot px">
-<div class="vf-top"><div><a class="logo" href="home-v2.html"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a><p style="margin-top:16px;max-width:420px">Mobile appliance repairs across Canberra, backed by over 30 years of experience.</p></div><a class="tel" href="{TEL}">{PHONE}</a></div>
-<div class="vf-cols">
+<footer class="cf"><div class="cf-wrap px"><div class="cf-grid">
+<div><a class="logo" href="home-v2.html"><img class="cf-logo" src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a></div>
 <div><h4>Services</h4><ul>{"".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
-<div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="service-areas.html">Service areas</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>Get in touch</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li><li>Mobile service, Canberra-wide</li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Get in touch</h4><ul class="cf-contact">
+<li>{ic("phone")}<a href="{TEL}">{PHONE}</a></li>
+<li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li>{ic("clock")}<span>{HOURS}</span></li>
+<li>{ic("pin")}<span>Mobile service across all Canberra districts, ACT</span></li></ul></div>
 </div>
-<div class="vf-bot"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair</span><a href="index.html">View the classic homepage →</a></div>
-</footer>
+<div class="cf-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="tt-prog" cx="32" cy="32" r="29"/></svg><span class="tt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="tt-tip">Back to top</span></button>
 <div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn n" href="#quote">Get a quote</a></div>
-<script>window.FY_SUBURBS={json.dumps(suburbs)};</script>
+<script>window.FY_SUBURBS={json.dumps(suburbs)};window.FY_GEO={json.dumps(GEO)};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="assets/js/v2.js"></script>'''
     ld = json.dumps(business_schema(), ensure_ascii=False)
     doc = f'''<!DOCTYPE html>
@@ -631,6 +659,7 @@ def home_v2():
 <meta name="theme-color" content="#F4F2EE">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="assets/css/v2.css">
 <link rel="stylesheet" href="assets/css/brands.css">
 <script type="application/ld+json">{ld}</script>
