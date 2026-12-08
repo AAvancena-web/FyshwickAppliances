@@ -24,5 +24,16 @@
       var ok=f.querySelector('.form-ok');if(ok)ok.style.display='block';
     });
   });
+  // service areas: tap a suburb to show it on the map
+  var map=document.getElementById('area-map');
+  document.querySelectorAll('.area-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!map)return;
+      document.querySelectorAll('.area-btn').forEach(function(b){b.setAttribute('aria-pressed','false');b.parentNode.classList.remove('on');});
+      btn.setAttribute('aria-pressed','true');btn.parentNode.classList.add('on');
+      map.src='https://maps.google.com/maps?q='+encodeURIComponent(btn.getAttribute('data-q')+', ACT, Australia')+'&z=13&output=embed';
+      map.title='Map of '+btn.getAttribute('data-q')+', Canberra';
+    });
+  });
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
