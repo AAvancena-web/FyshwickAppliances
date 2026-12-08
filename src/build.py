@@ -516,13 +516,13 @@ def home_v2():
 <div class="hx-l"><span class="tag"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
 <h1><span class="l1">Broken Appliance?</span><br><em>We Fix It At Your Place.</em></h1>
 <p class="lead">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience. Upfront quotes and a service warranty on every job.</p>
-<div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn g" href="#hero-quote">Book a repair {ic("arrow")}</a></div>
+<div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div>
 <div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track">{brands_html}</div></div></div>
 </div>
 <div class="hf-wrap">
 <span class="hf-dots" aria-hidden="true"></span>
 <div class="v-form v-hform" id="hero-quote">
-<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book a Repair</span><small>We'll get back to you within one business day</small></div></div>
+<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book A Repair</span><small>We'll get back to you within one business day</small></div></div>
 <form class="v-q" novalidate>
 <fieldset class="hf-apps full"><legend>Which appliance? <span class="hf-hint">Tap one to start</span></legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}<span class="hf-pointer" aria-hidden="true"><span class="hf-tap"></span><svg viewBox="0 0 32 32"><path d="M12 3.5a2.5 2.5 0 0 1 5 0V13l1.2-.3a2.4 2.4 0 0 1 2.9 1.6l.1.4 1-.2a2.4 2.4 0 0 1 2.9 2v.3l.6-.1a2.3 2.3 0 0 1 2.7 2.3v4.8a8.5 8.5 0 0 1-8.5 8.2h-2.2a8.5 8.5 0 0 1-6.9-3.6l-5.1-7.2a2.4 2.4 0 0 1 3.6-3.1L12 21z" fill="#fff" stroke="#142D46" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></fieldset>
 <div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
