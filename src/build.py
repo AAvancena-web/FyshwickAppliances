@@ -504,6 +504,9 @@ def home_v2():
              ('We come to you', 'Pick a time that suits. Same-day and next-day visits are often available across Canberra.'),
              ('Fixed, tested, warrantied', 'We repair and test your appliance on-site, clean up after ourselves and back the work with a service warranty.')]
     steps_html = ''.join(f'<div class="stp" data-n="{i + 1}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps))
+    logos = [('fisher-paykel', 'Fisher & Paykel'), ('westinghouse', 'Westinghouse'), ('electrolux', 'Electrolux'), ('samsung', 'Samsung'), ('bosch', 'Bosch'), ('lg', 'LG'), ('miele', 'Miele'), ('siemens', 'Siemens'), ('asko', 'Asko'), ('whirlpool', 'Whirlpool'), ('panasonic', 'Panasonic'), ('technika', 'Technika')]
+    logo_set = ''.join(f'<span class="bl bl-{k}" role="img" aria-label="{n}"></span>' for k, n in logos)
+    brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="about.html#why-us">Why Us?</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
@@ -511,17 +514,17 @@ def home_v2():
 <main>
 <section class="v-hero px">
 <div class="hx-l"><span class="tag"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
-<h1>Broken appliance?<br><em>We fix it at your place.</em></h1>
+<h1>Broken Appliance?<br><em>We Fix It At Your Place.</em></h1>
 <p class="lead">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience. Upfront quotes and a service warranty on every job.</p>
 <div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn g" href="#hero-quote">Book a repair {ic("arrow")}</a></div>
-<div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track">{"".join(f'<div class="hb-set"{" aria-hidden=true" if k else ""}>' + "".join(f"<span>{b}</span>" for b in BRANDS) + "</div>" for k in range(2))}</div></div></div>
+<div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track">{brands_html}</div></div></div>
 </div>
 <div class="hf-wrap">
-<span class="hf-deco" aria-hidden="true"></span><span class="hf-dots" aria-hidden="true"></span>
+<span class="hf-dots" aria-hidden="true"></span>
 <div class="v-form v-hform" id="hero-quote">
 <div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book a Repair</span><small>We'll get back to you within one business day</small></div></div>
 <form class="v-q" novalidate>
-<fieldset class="hf-apps full"><legend>Which appliance?</legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}</div></fieldset>
+<fieldset class="hf-apps full"><legend>Which appliance? <span class="hf-hint">Tap one to start</span></legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}<span class="hf-pointer" aria-hidden="true"><span class="hf-tap"></span><svg viewBox="0 0 32 32"><path d="M12 3.5a2.5 2.5 0 0 1 5 0V13l1.2-.3a2.4 2.4 0 0 1 2.9 1.6l.1.4 1-.2a2.4 2.4 0 0 1 2.9 2v.3l.6-.1a2.3 2.3 0 0 1 2.7 2.3v4.8a8.5 8.5 0 0 1-8.5 8.2h-2.2a8.5 8.5 0 0 1-6.9-3.6l-5.1-7.2a2.4 2.4 0 0 1 3.6-3.1L12 21z" fill="#fff" stroke="#142D46" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></fieldset>
 <div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
 <div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
@@ -613,6 +616,7 @@ def home_v2():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v2.css">
+<link rel="stylesheet" href="assets/css/brands.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
