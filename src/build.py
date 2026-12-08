@@ -464,9 +464,147 @@ def extras():
     open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n')
     open(os.path.join(OUT,'.nojekyll'),'w').write('')
 
+def home_v2():
+    """Interactive homepage, published at /home-v2 (home-v2.html)."""
+    hero_img = 'assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif'
+    logo = IMG + '2024/07/logo-v1-removebg-preview.png'
+    words = lambda t: ' '.join(f'<span class="w"><span style="transition-delay:{i * 70}ms">{w}</span></span>' for i, w in enumerate(t.split()))
+    # problem picker: two problems per service
+    pills_l, pills_r, cards = [], [], []
+    for k, s in enumerate(SERVICES):
+        cards.append(f'<div class="pb-card" data-card="{s["slug"]}"><div class="im"><img src="{s["img"]}" alt="{s["short"]} repair in a Canberra home" loading="lazy"></div><div class="tx"><small></small><h3>{s["name"]}</h3><p class="pd"></p><a href="{s["slug"]}.html">How we fix it {ic("arrow")}</a></div></div>')
+        for j, (t, d) in enumerate(s['problems'][:2]):
+            pill = f'<button class="pb-pill" type="button" data-card="{s["slug"]}" data-title="{html.escape(t)}" data-desc="{html.escape(d)}" aria-pressed="false"><i>{ic(s["icon"])}</i>{html.escape(t)}</button>'
+            (pills_l if k < 3 else pills_r).append(pill)
+    suburbs = sorted({x for d in DISTRICTS for x in d[2]} | {'Canberra'})
+    half = len(suburbs) // 2
+    row = lambda xs: ''.join(f'<button type="button">{x}</button>' for x in xs) * 2
+    hs_cards = ''.join(f'<a class="hs-card" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair" loading="lazy"><span class="n">0{i + 1}</span><div class="b"><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="go">Learn more {ic("arrow")}</span></div></a>' for i, s in enumerate(SERVICES))
+    allrev = [(n, f'{s}, ACT', 0, t, False) for n, s, t in REVIEWS]
+    for n, meta, st, t in GREVIEWS:
+        allrev.insert(1, (n, f'Google review · {meta}', st, t, True))
+    cols = ['var(--orange)', '#4f6fa8', 'var(--navy)', '#3a7d5c']
+    slides = ''.join(f'<article class="rv-slide"><div><h3>{n}</h3><small>{m}</small><div class="stars" role="img" aria-label="{st} out of 5 stars">{ic("star") * st}</div><blockquote>{html.escape(t)}</blockquote>{f"<span class=src>{GLOGO} Posted on Google</span>" if g else ""}</div><div class="rv-av" style="background:{cols[i % 4]}" aria-hidden="true">{n[0]}</div></article>' for i, (n, m, st, t, g) in enumerate(allrev))
+    opts = ''.join(f'<option>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
+    steps = [('Tell us what\'s wrong', 'Call or send a quick quote request with the appliance, brand and what it\'s doing. Photos help.'),
+             ('Get an honest quote', 'We diagnose the fault and give you a clear, upfront price before any work starts. No hidden fees.'),
+             ('We come to you', 'Pick a time that suits. Same-day and next-day visits are often available across Canberra.'),
+             ('Fixed, tested, warrantied', 'We repair and test your appliance on-site, clean up after ourselves and back the work with a service warranty.')]
+    steps_html = ''.join(f'<div class="stp" data-n="{i + 1}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps))
+    body = f'''<div class="v-progress" aria-hidden="true"></div>
+<header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<ul class="v-links"><li><a href="#problems">Problems we fix</a></li><li><a href="#services">Services</a></li><li><a href="#how">How it works</a></li><li><a href="#areas">Areas</a></li><li><a href="#reviews">Reviews</a></li></ul>
+<div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
+<main>
+<section class="v-hero px">
+<div><span class="tag rv"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
+<h1>{words("Broken appliance?")}<br><em>{words("We fix it at your place.")}</em></h1>
+<p class="lead rv">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience.</p>
+<div class="acts rv"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn g mag" href="#quote">Request a quote {ic("arrow")}</a></div>
+<ul class="ticks rv"><li>{ic("check")} All major brands</li><li>{ic("check")} Upfront quotes</li><li>{ic("check")} Service warranty</li></ul></div>
+<div class="v-art" aria-hidden="true">
+<div class="v-blob" data-depth="-14"><img src="{hero_img}" alt=""></div>
+<div data-depth="26"><span class="chip c1"><i>{ic("washer")}</i>Washer won't spin</span></div>
+<div data-depth="-22"><span class="chip c2"><span class="dot"></span>&nbsp;Technician on the way</span></div>
+<div data-depth="34"><span class="chip c3"><i>{ic("fridge")}</i>Fridge not cooling</span></div>
+<div data-depth="-30"><span class="chip c4"><i>{ic("shield")}</i>Fixed &amp; warrantied</span></div>
+</div>
+<div class="v-scroll" aria-hidden="true">Scroll<span></span></div>
+</section>
+
+<section class="v-problems px" id="problems">
+<span class="kick rv">Problems we fix</span>
+<h2 class="mid rv">Whatever it's doing,<br>we've seen it before.</h2>
+<p class="lead rv">Tap a problem to see how we sort it out.</p>
+<div class="pb-stage">
+<div class="pb-col l">{"".join(pills_l)}</div>
+<div class="pb-device rv"><div class="pb-screen">{"".join(cards)}</div></div>
+<div class="pb-col r">{"".join(pills_r)}</div>
+</div></section>
+
+<section class="v-stats px"><div class="ghost" aria-hidden="true">Canberra · since day one · Canberra</div>
+<div class="st-grid">
+<div class="st rv"><b><span data-count="30">30</span><em>+</em></b><span>Years repairing Canberra appliances</span></div>
+<div class="st rv"><b><span data-count="8000">8,000</span><em>+</em></b><span>Happy customers across the ACT</span></div>
+<div class="st rv"><b><span data-count="6">6</span></b><span>Appliance types, all major brands</span></div>
+</div></section>
+
+<section class="v-hs" id="services"><div class="hs-sticky">
+<div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances.<br>One phone call.</h2></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
+<div class="hs-track">{hs_cards}<div class="hs-end"><h3>Not sure what's wrong?</h3><p>Describe the problem and we'll tell you what it's likely to be, and what it should cost.</p><a class="pill-btn w mag" href="{TEL}">{ic("phone")} {PHONE}</a></div></div>
+</div></section>
+
+<section class="v-steps px" id="how">
+<div class="stp-l"><span class="kick">How it works</span><h2 class="mid">From broken to fixed in four steps.</h2><p class="lead">No hauling appliances anywhere. We bring the workshop to your kitchen or laundry.</p></div>
+<div class="stp-r"><div class="stp-line" aria-hidden="true"><span></span></div>{steps_html}</div>
+</section>
+
+<section class="v-areas" id="areas">
+<div class="px"><span class="kick rv">Service areas</span><h2 class="mid rv">Do we come to you?<br>Almost certainly.</h2>
+<form class="ar-check rv" role="search"><label for="ar-in" class="sr" style="position:absolute;left:-9999px">Your suburb</label><input id="ar-in" list="ar-list" placeholder="Type your suburb, e.g. Belconnen" autocomplete="address-level2"><datalist id="ar-list">{"".join(f"<option value='{x}'>" for x in suburbs)}</datalist><button class="pill-btn n" type="submit">Check</button></form>
+<div class="ar-out" role="status" aria-live="polite"></div></div>
+<div class="ar-rows"><div class="ar-row">{row(suburbs[:half])}</div><div class="ar-row rev">{row(suburbs[half:])}</div></div>
+</section>
+
+<section class="v-rev" id="reviews">
+<div class="rv-top px"><div><span class="kick">Customer reviews</span><h2 class="mid">Stories from<br>Canberra homes.</h2></div><div class="rv-arrows"><button class="rv-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg></button><button class="rv-next" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div></div>
+<div class="rv-vp"><div class="rv-trk">{slides}</div></div><div class="rv-dots"></div>
+</section>
+
+<section class="v-cta px" id="quote">
+<span class="floaty" style="top:12%;left:46%" aria-hidden="true">{ic("wrench")}</span><span class="floaty" style="bottom:10%;left:6%;animation-delay:-3s" aria-hidden="true">{ic("oven")}</span><span class="floaty" style="top:8%;left:4%;animation-delay:-5s;width:64px;height:64px;border-radius:20px" aria-hidden="true">{ic("dish")}</span>
+<div><h2>Let's get it fixed.</h2><p class="lead">Call for the fastest response, or send a few details and we'll come back to you within one business day.</p><div class="acts"><a class="pill-btn n mag" href="{TEL}">{ic("phone")} {PHONE}</a><a class="pill-btn w mag" href="mailto:{EMAIL}">{ic("mail")} Email us</a></div></div>
+<div class="v-form"><h3>Request a quote</h3><p>Takes less than a minute.</p>
+<form class="v-q" novalidate>
+<div><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" required></div>
+<div><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="v-sub">Suburb</label><input id="v-sub" name="suburb" autocomplete="address-level2" required></div>
+<div><label for="v-app">Appliance</label><select id="v-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
+<div class="full"><label for="v-msg">What's the problem?</label><textarea id="v-msg" name="message" placeholder="e.g. Dryer runs but doesn't heat"></textarea></div>
+<div class="full"><button class="pill-btn o" type="submit">Send my request {ic("arrow")}</button></div>
+<p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
+</form></div>
+</section>
+</main>
+<footer class="v-foot px">
+<div class="vf-top"><div><a class="logo" href="home-v2.html"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a><p style="margin-top:16px;max-width:420px">Mobile appliance repairs across Canberra, backed by over 30 years of experience.</p></div><a class="tel" href="{TEL}">{PHONE}</a></div>
+<div class="vf-cols">
+<div><h4>Services</h4><ul>{"".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="service-areas.html">Service areas</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Get in touch</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li><li>Mobile service, Canberra-wide</li></ul></div>
+</div>
+<div class="vf-bot"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair</span><a href="index.html">View the classic homepage →</a></div>
+</footer>
+<div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn n" href="#quote">Get a quote</a></div>
+<script>window.FY_SUBURBS={json.dumps(suburbs)};</script>
+<script src="assets/js/v2.js"></script>'''
+    ld = json.dumps(business_schema(), ensure_ascii=False)
+    doc = f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Repairs Canberra | We Fix It At Your Place | Fyshwick Appliances Repair</title>
+<meta name="description" content="Broken appliance? Fyshwick Appliances Repair fixes fridges, washing machines, dryers, dishwashers and ovens in your Canberra home. 30+ years experience. Call 0401 756 670.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{BASE_URL}">
+<meta name="theme-color" content="#F4F2EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v2.css">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+{body}
+</body>
+</html>
+'''
+    with open(os.path.join(OUT, 'home-v2.html'), 'w', encoding='utf-8') as f:
+        f.write(doc)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    home(); about(); services()
+    home(); home_v2(); about(); services()
     for s in SERVICES: service_page(s)
     areas(); reviews(); faqs(); contact(); notfound(); extras()
     print('built', sorted(os.listdir(OUT)))
