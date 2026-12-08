@@ -514,7 +514,7 @@ def home_v2():
 <main>
 <section class="v-hero px">
 <div class="hx-l"><span class="tag"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
-<h1>Broken Appliance?<br><em>We Fix It At Your Place.</em></h1>
+<h1><span class="l1">Broken Appliance?</span><br><em>We Fix It At Your Place.</em></h1>
 <p class="lead">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience. Upfront quotes and a service warranty on every job.</p>
 <div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn g" href="#hero-quote">Book a repair {ic("arrow")}</a></div>
 <div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track">{brands_html}</div></div></div>
