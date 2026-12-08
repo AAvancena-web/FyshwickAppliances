@@ -155,5 +155,16 @@
       var ok = $('.ok', f); if (ok) ok.style.display = 'block';
     });
   });
+  // why choose us: auto-cycle + click/hover
+  var wy = $$('.wy-item'), wyi = 0, wyT = null;
+  function wyPick(i){ wyi = i; wy.forEach(function(b, k){ var on = k === i; b.classList.toggle('on', on); b.setAttribute('aria-expanded', on); }); }
+  if (wy.length){
+    wy.forEach(function(b, i){
+      b.addEventListener('click', function(){ clearInterval(wyT); wyPick(i); });
+      b.addEventListener('mouseenter', function(){ clearInterval(wyT); wyPick(i); });
+    });
+    wyPick(0);
+    if (!reduce) wyT = setInterval(function(){ wyPick((wyi + 1) % wy.length); }, 3400);
+  }
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
