@@ -211,7 +211,7 @@ def service_cards(exclude=None):
     tiles = []
     for s in SERVICES:
         if s['slug'] == exclude: continue
-        tiles.append(f'''<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn more {ic("arrow")}</span></div></a>''')
+        tiles.append(f'''<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn More {ic("arrow")}</span></div></a>''')
     return '<div class="tiles">' + ''.join(tiles) + '</div>'
 
 def services_section():
@@ -241,9 +241,9 @@ def why_section():
              ('home','Convenient in-home service','We come to you anywhere in Canberra, with tools and common parts on board, so most repairs are finished in one visit.'),
              ('tag','Honest, upfront quotes','You\'ll know the cost before we start. No hidden fees, no surprises, and no pressure to go ahead.'),
              ('shield','Reliable workmanship','Quality parts, careful work and a service warranty on our repairs, so your appliance keeps running.')]
-    cards = ''.join(f'<div class="why reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in items)
-    return f'''<section class="section dark" id="why-us"><div class="wrap">
-<div class="sec-head reveal"><span class="eyebrow">Why Choose Us</span><h2>The Repairer You Can Confidently Invite Into Your Home</h2></div>
+    cards = ''.join(f'<div class="why reveal" style="transition-delay:{k * 90}ms"><span class="why-n" aria-hidden="true">0{k + 1}</span><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for k,(i,t,d) in enumerate(items))
+    return f'''<section class="section dark why-sec" id="why-us"><div class="wrap">
+<div class="sec-head center reveal"><span class="eyebrow">Why Choose Us</span><h2>The Repairer You Can Confidently Invite Into Your Home</h2></div>
 <div class="grid-4">{cards}</div></div></section>'''
 
 def steps_section():
@@ -251,12 +251,12 @@ def steps_section():
           ('Diagnosis & quote','We find the fault and give you a clear, upfront price before any work starts.'),
           ('Schedule the repair','Pick a time that suits. Same-day and next-day visits are often available.'),
           ('Repair complete','We fix and test your appliance on-site, clean up, and back the work with a warranty.')]
-    return '<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How It Works</span><h2>Getting Your Appliance Fixed Is Simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
+    return '<section class="section alt steps-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How It Works</span><h2>Getting Your Appliance Fixed Is Simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
 
 def gallery_section():
     g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair'),
          (IMG+'2025/08/service-1.jpg','Dishwasher repair'),
-         ('assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif','Front loader repair'),
+         
          (IMG+'2025/08/oven-repair.jpg','Oven repair'),
          (IMG+'2025/08/fridge-repair51.webp','Freezer repair'),
          (IMG+'2025/08/service-3.jpg','Fridge repair'),
@@ -271,7 +271,7 @@ def gallery_section():
 def reviews_block(cta=True):
     cards = ''.join(f'<div class="review reveal"><span class="stars" style="color:var(--orange)">{ic("quote")}</span><blockquote>{html.escape(t)}</blockquote><div class="who"><span class="av">{n[0]}</span><div><b>{n}</b><small>{s}, ACT</small></div></div></div>' for n,s,t in REVIEWS)
     g = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
-    c = f'<div class="reviews-cta reveal"><span class="g-logo">{g} See what Canberra customers say about us on Google</span><a class="btn btn-navy" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></div>' if cta else ''
+    c = f'<div class="reviews-cta reveal"><span class="g-logo">{g} See what Canberra customers say about us on Google</span><a class="btn btn-navy" href="{GOOGLE}" target="_blank" rel="noopener">Read Our Google Reviews {ic("arrow")}</a></div>' if cta else ''
     return f'<div class="grid-3">{cards}</div>{c}'
 
 GREVIEWS = [('Anne', 'Local Guide', 5, 'Amazing service. Our dryer, which has been out of commission for a month, was repaired within 2 hours of my filling out the short form on the website. Brilliant service, would contact again, and would highly recommend.')]
@@ -295,13 +295,38 @@ def reviews_section():
 <div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick Client</span><h2>Trusted by Thousands of Canberra Homeowners, Tenants &amp; Landlords</h2></div>
 <div class="rv-stage">{cards}</div></div></section>'''
 
+def rq_section():
+    """Home-v2 style review marquee, used on the classic homepage."""
+    allrev = [(n, f'{s}, ACT', t, False) for n, s, t in REVIEWS]
+    for n, meta, st, t in GREVIEWS:
+        allrev.insert(1, (n, f'Google review · {meta}', t, True))
+    cols = ['var(--orange)', '#4f6fa8', 'var(--navy)', '#3a7d5c']
+    def rq():
+        out = []
+        for i, (n, m, t, g) in enumerate(allrev):
+            gmark = f'<span class="rq-g" title="Google review">{GLOGO}</span>' if g else ''
+            out.append(f'<article class="rq"><div class="rq-stars" role="img" aria-label="5 out of 5 stars">{ic("star") * 5}</div><blockquote>&ldquo;{html.escape(t)}&rdquo;</blockquote><footer>{avatar(n, "rq-av", cols[i % 4])}<span><b>{n}</b><small>{m}</small></span>{gmark}</footer></article>')
+        return ''.join(out)
+    return f'''<section class="rq-sec" id="reviews"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Customer Reviews</span><h2>Stories from Canberra Homes</h2></div></div>
+<div class="rq-marquee reveal"><div class="rq-track"><div class="rq-set">{rq()}</div><div class="rq-set" aria-hidden="true">{rq()}</div></div></div>
+<p class="rq-more reveal"><a class="btn btn-outline" href="{GOOGLE}" target="_blank" rel="noopener">Read Our Google Reviews {ic("arrow")}</a></p></section>'''
+
+def fq_section(items):
+    """Home-v2 style FAQ accordion, used on the classic homepage."""
+    qs = ''.join(f'<details class="fq" name="fq"{" open" if i == 0 else ""}><summary>{q}<span class="fq-x" aria-hidden="true"></span></summary><div class="fq-a">{"".join(f"<p>{x}</p>" for x in (a if isinstance(a, list) else [a]))}</div></details>' for i, (q, a) in enumerate(items))
+    return f'''<section class="fq-sec" id="faq"><div class="wrap fq-grid">
+<div class="fq-l reveal"><span class="eyebrow">FAQs</span><h2>Questions Before You Book</h2><p>Short answers to what Canberra homeowners usually ask first. Anything else, just give us a call.</p>
+<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="btn btn-primary" href="{TEL}">Call Us {ic("arrow")}</a></div>
+<a class="more" href="faqs.html" style="margin-top:22px">See All FAQs {ic("arrow")}</a></div>
+<div class="fq-r reveal">{qs}</div></div></section>'''
+
 def areas_section():
     sub = []
     for d in DISTRICTS: sub += d[2][:4]
-    lis = ''.join(f'<li>{ic("pin")}{s}</li>' for s in sub)
+    lis = ''.join(f'<li><button class="area-btn" type="button" data-q="{html.escape(s)}" aria-pressed="false">{ic("pin")}{s}</button></li>' for s in sub)
     return f'''<section class="section"><div class="wrap grid-2">
-<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
-<div class="map-card reveal"><iframe title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
+<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week. Tap a suburb to see it on the map.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
+<div class="map-card reveal"><iframe id="area-map" title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
 </div></section>'''
 
 def faq_html(items):
@@ -325,7 +350,7 @@ def quote_form(preselect=None):
 <div><label for="q-brand">Brand (if known)</label><input id="q-brand" name="brand" placeholder="e.g. Fisher &amp; Paykel"></div>
 <div class="full"><label for="q-msg">What\'s the problem?</label><textarea id="q-msg" name="message" placeholder="e.g. Washing machine won\'t drain and shows error E21"></textarea></div>
 <p class="note full">Have photos of the appliance or error code? Attach them to the email that opens, or text them to <a href="sms:+61401756670">{PHONE}</a>.</p>
-<div class="full"><button class="btn btn-primary" type="submit">Request my quote {ic("arrow")}</button></div>
+<div class="full"><button class="btn btn-primary" type="submit">Request My Quote {ic("arrow")}</button></div>
 <p class="form-ok full" role="status">Thanks! Your email app should open with your details ready to send. Prefer to talk? Call {PHONE}.</p>
 </form>'''
 
@@ -338,7 +363,7 @@ def hero_form():
 <div><label for="h-suburb">Suburb</label><input id="h-suburb" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
 <div><label for="h-app">Appliance</label><select id="h-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
 <div class="full"><label for="h-msg">What\'s the problem?</label><textarea id="h-msg" name="message" rows="2" placeholder="e.g. Fridge not cooling"></textarea></div>
-<div class="full"><button class="btn btn-primary" type="submit">Get my quote {ic("arrow")}</button></div>
+<div class="full"><button class="btn btn-primary" type="submit">Get My Quote {ic("arrow")}</button></div>
 <p class="form-ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hero-card-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>'''
 
@@ -346,7 +371,7 @@ def quote_section(preselect=None, sid='quote'):
     return f'''<section class="section" id="{sid}"><div class="wrap"><div class="quote-wrap reveal">
 <div class="quote-info"><span class="eyebrow">Get a Quote</span><h2>Appliance Playing Up? Let\'s Get It Fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
 <ul class="contact-list"><li><span class="ic">{ic("phone")}</span><div><small>Call us</small><a href="{TEL}">{PHONE}</a></div></li><li><span class="ic">{ic("mail")}</span><div><small>Email</small><a href="mailto:{EMAIL}" style="font-size:.92rem">{EMAIL}</a></div></li><li><span class="ic">{ic("clock")}</span><div><small>Hours</small><span>{HOURS}</span></div></li></ul></div>
-<div class="quote-form"><h3 style="margin-bottom:20px">Request a quote</h3>{quote_form(preselect)}</div>
+<div class="quote-form"><h3 style="margin-bottom:20px">Request a Quote</h3>{quote_form(preselect)}</div>
 </div></div></section>'''
 
 def cta_band(text='Need an appliance repaired today?', sub='Same-day and next-day bookings are often available across Canberra.'):
@@ -373,8 +398,8 @@ def home():
 <ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
 {hero_form()}
 </div></section>'''
-    body = hero + trustbar() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
-        f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common Questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
+    body = hero + rq_section() + trustbar() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + areas_section() + \
+        fq_section(GENERAL_FAQS[:6]) + \
         quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
     page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
          'Reliable in-home appliance repairs across Canberra. 30+ years experience repairing fridges, freezers, washing machines, dryers, dishwashers & ovens. Upfront quotes. Call 0401 756 670.',
