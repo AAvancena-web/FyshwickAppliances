@@ -566,8 +566,8 @@ def home_v2():
 
 <section class="v-why px" id="why-us">
 <span class="kick rv">Why choose us</span>
-<h2 class="mid rv">Great reasons<br>to hire us.</h2>
-<p class="lead rv">Tap a reason to see what it means for you.</p>
+<h2 class="mid rv">Great reasons to hire us.</h2>
+<p class="lead rv">Here's what you can expect every time we come to your door.</p>
 <div class="wy-stage">
 <div class="wy-col l">{why_l}</div>
 <div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/08/man_shape_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully equipped service vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
@@ -576,7 +576,7 @@ def home_v2():
 
 <section class="v-hs" id="services"><div class="hs-sticky">
 <div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances.<br>One phone call.</h2></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
-<div class="hs-track">{hs_cards}<div class="hs-end"><h3>Not sure what's wrong?</h3><p>Describe the problem and we'll tell you what it's likely to be, and what it should cost.</p><a class="pill-btn w mag" href="{TEL}">{ic("phone")} {PHONE}</a></div></div>
+<div class="hs-track">{hs_cards}<div class="hs-end"><div><h3>Not sure what's wrong?</h3><p>Describe the problem and we'll tell you what it's likely to be, and what it should cost.</p></div><a class="pill-btn w mag" href="{TEL}">{ic("phone")} {PHONE}</a></div></div>
 </div></section>
 
 <section class="v-steps px" id="how">
