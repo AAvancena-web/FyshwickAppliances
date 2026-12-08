@@ -484,6 +484,27 @@ main h2,main h3,.v-form h3,.wy-item b{text-transform:capitalize}
 .v-hs .sv-card{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
 .v-hs .sv-card:hover{box-shadow:0 30px 60px -26px rgba(0,0,0,.7)}
 .wy-van figcaption{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;justify-content:center;text-align:center}
+/* services: full-bleed mosaic */
+.hs-lead{color:#b5c3d1;font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.65;max-width:760px;margin:18px auto 0;text-transform:none}
+.v-hs .hs-sticky{padding-bottom:0}
+.v-hs .mo-g{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0;overflow:visible;transform:none!important;scroll-snap-type:none}
+.mo-t{position:relative;aspect-ratio:4/3.4;overflow:hidden;color:#fff}
+.mo-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.mo-t:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,54,.05) 25%,rgba(14,34,54,.92) 100%);transition:background .4s}
+.mo-t:hover:after{background:linear-gradient(180deg,rgba(14,34,54,.35) 0%,rgba(14,34,54,.95) 100%)}
+.mo-t:hover img{transform:scale(1.07)}
+.mo-o{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;gap:10px;text-align:left}
+.mo-ic{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}
+.mo-ic svg{width:24px;height:24px}
+.mo-o h3{font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.02em;color:#fff}
+.mo-o p{color:#d5dee7;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s;line-height:1.55}
+.mo-t:hover .mo-o p,.mo-t:focus-visible .mo-o p{max-height:120px;opacity:1}
+.mo-go{display:inline-flex;align-items:center;gap:8px;font:700 .95rem var(--head);color:var(--orange);transition:gap .25s}
+.mo-go svg{width:16px;height:16px}
+.mo-t:hover .mo-go{gap:13px}
+.mo-t+.mo-t{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+@media (max-width:1000px){.v-hs .mo-g{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.v-hs .mo-g{grid-template-columns:1fr}.mo-o p{max-height:none;opacity:1}}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
