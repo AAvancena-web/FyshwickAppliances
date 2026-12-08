@@ -401,7 +401,7 @@ def home():
     body = hero + trustbar() + rq_section() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + areas_section() + \
         fq_section(GENERAL_FAQS[:6]) + \
         quote_section()
-    page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
+    page('home-classic.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
          'Reliable in-home appliance repairs across Canberra. 30+ years experience repairing fridges, freezers, washing machines, dryers, dishwashers & ovens. Upfront quotes. Call 0401 756 670.',
          body, 'index.html', [faq_schema(GENERAL_FAQS[:6])])
 
@@ -545,8 +545,8 @@ def home_v2():
     logo_set = ''.join(f'<span class="bl bl-{k}" role="img" aria-label="{n}"></span>' for k, n in logos)
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
-<header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+<header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
@@ -649,7 +649,7 @@ def home_v2():
 </section>
 </main>
 <footer class="cf"><div class="cf-wrap px"><div class="cf-grid">
-<div><a class="logo" href="home-v2.html"><img class="cf-logo" src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<div><a class="logo" href="index.html"><img class="cf-logo" src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <p class="cf-about">Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p></div>
 <div><h4>Services</h4><ul>{"".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
@@ -688,12 +688,12 @@ def home_v2():
 </body>
 </html>
 '''
-    with open(os.path.join(OUT, 'home-v2.html'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(doc)
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     home(); home_v2(); about(); services()
     for s in SERVICES: service_page(s)
-    areas(); reviews(); faqs(); contact(); notfound(); extras()
+    areas(); reviews(); faqs(); contact(); notfound(); extras(); open(os.path.join(OUT, 'home-v2.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="{BASE_URL}"><title>Fyshwick Appliances Repair</title></head><body><a href="index.html">Go to the homepage</a></body></html>')
     print('built', sorted(os.listdir(OUT)))
