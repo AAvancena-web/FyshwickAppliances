@@ -574,3 +574,9 @@ img.rq-av{object-fit:cover;display:block;background:var(--line)}
 .am-inset figcaption svg{width:18px;height:18px;color:var(--orange)}
 .about-media .years{z-index:3;right:0;bottom:110px}
 @media (max-width:640px){.about-media .main{margin-right:0}.am-inset{left:12px;width:62%}.about-media .years{right:12px;bottom:auto;top:16px;padding:16px 18px}.years b{font-size:2.2rem}}
+
+/* CTA colours (Dec 2026) */
+.btn-white{background:#fff;color:var(--navy);border-color:#fff}
+.btn-white:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-2px)}
+.btn-navy,.btn-navy:hover{color:#fff}
+.fq-call{padding:12px 20px;box-shadow:0 10px 24px -10px rgba(242,140,40,.8)}
