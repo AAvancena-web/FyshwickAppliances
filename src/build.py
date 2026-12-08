@@ -217,17 +217,17 @@ def service_cards(exclude=None):
 def services_section():
     return f'''<section class="svc-tiles-sec" id="services"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow">Our Services</span><h2>Repairs for the Appliances You Rely on Every Day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div></div>
-{service_cards()}
+{service_cards()}<div class="wrap sec-cta reveal"><a class="btn btn-outline" href="services.html">View All Services {ic("arrow")}</a></div>
 </section>'''
 
 def about_section():
     return f'''<section class="section" id="about"><div class="wrap grid-2">
-<div class="about-media reveal"><div class="main"><img src="{IMG}2025/08/washing-machine-repair-Fyshwick.webp" alt="Fyshwick Appliances Repair technician repairing a washing machine in a Canberra home" loading="lazy"></div><div class="years"><b>30+</b><span>years repairing<br>Canberra appliances</span></div></div>
+<div class="about-media reveal"><span class="am-dots" aria-hidden="true"></span><div class="main"><img src="{IMG}2025/08/service-1.jpg" alt="Fyshwick Appliances Repair technician repairing a dishwasher in a Canberra home" loading="lazy"></div><figure class="am-inset"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Vans</figcaption></figure><div class="years"><b>30+</b><span>years repairing<br>Canberra appliances</span></div></div>
 <div class="about-copy reveal"><span class="eyebrow">About Us</span><h2>A Local Repair Business Canberra Has Trusted for Decades</h2>
 <p style="margin-top:18px">Fyshwick Appliances Repair is led by Bill, who has been fixing household appliances for more than 30 years. Together with our small team of experienced technicians, we look after homes, rentals and businesses right across Canberra.</p>
 <p>We\'re a mobile service, so there\'s no lugging a washing machine to a workshop. We arrive fully equipped, explain the fault in plain language, give you an honest quote and get the job done properly.</p>
 <ul class="checks"><li>{tick()}Experienced, professional technicians</li><li>{tick()}Honest advice: repair or replace</li><li>{tick()}Respect for your home</li><li>{tick()}Work backed by a service warranty</li></ul>
-<a class="btn btn-outline" style="margin-top:28px" href="about.html">Our Story</a>
+<a class="btn btn-outline" style="margin-top:28px" href="about.html">Our Story {ic("arrow")}</a>
 </div></div></section>'''
 
 STATS = [('1,250', '+', 'Completed projects'), ('8,000', '+', 'Happy clients'), ('3', '+', 'Expert team'), ('1,958', '+', 'Dryers fixed')]
@@ -244,14 +244,14 @@ def why_section():
     cards = ''.join(f'<div class="why reveal" style="transition-delay:{k * 90}ms"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for k,(i,t,d) in enumerate(items))
     return f'''<section class="section dark why-sec" id="why-us"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow">Why Choose Us</span><h2>The Repairer You Can Confidently Invite Into Your Home</h2></div>
-<div class="grid-4">{cards}</div></div></section>'''
+<div class="grid-4">{cards}</div><p class="sec-cta reveal"><a class="btn btn-outline-light" href="about.html">Learn More About Us {ic("arrow")}</a></p></div></section>'''
 
 def steps_section():
     st = [('Contact us','Call or send a quote request with your appliance, brand and the problem. Photos help.'),
           ('Diagnosis & quote','We find the fault and give you a clear, upfront price before any work starts.'),
           ('Schedule the repair','Pick a time that suits. Same-day and next-day visits are often available.'),
           ('Repair complete','We fix and test your appliance on-site, clean up, and back the work with a warranty.')]
-    return '<section class="section alt steps-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How It Works</span><h2>Getting Your Appliance Fixed Is Simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
+    return '<section class="section alt steps-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How It Works</span><h2>Getting Your Appliance Fixed Is Simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div><p class="sec-cta reveal"><a class="btn btn-outline" href="contact.html#quote">Get Started ' + ic("arrow") + '</a></p></div></section>'
 
 def gallery_section():
     g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair'),
@@ -266,7 +266,7 @@ def gallery_section():
         alt = lambda t: '' if hidden else f'{t} completed by Fyshwick Appliances Repair'
         return ''.join(f'<figure><img src="{s}" alt="{alt(t)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for s, t in g)
     return f'''<section class="gal-sec" id="gallery"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent Repair Work</span><h2>Real Repairs in Real Canberra Homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
-<div class="marquee"><div class="marquee-track"><div class="marquee-set">{figs(False)}</div><div class="marquee-set" aria-hidden="true">{figs(True)}</div></div></div></section>'''
+<div class="marquee"><div class="marquee-track"><div class="marquee-set">{figs(False)}</div><div class="marquee-set" aria-hidden="true">{figs(True)}</div></div></div><p class="sec-cta reveal"><a class="btn btn-outline" href="contact.html#quote">Book a Repair {ic("arrow")}</a></p></section>'''
 
 def reviews_block(cta=True):
     cards = ''.join(f'<div class="review reveal"><span class="stars" style="color:var(--orange)">{ic("quote")}</span><blockquote>{html.escape(t)}</blockquote><div class="who"><span class="av">{n[0]}</span><div><b>{n}</b><small>{s}, ACT</small></div></div></div>' for n,s,t in REVIEWS)
@@ -316,8 +316,8 @@ def fq_section(items):
     qs = ''.join(f'<details class="fq" name="fq"{" open" if i == 0 else ""}><summary>{q}<span class="fq-x" aria-hidden="true"></span></summary><div class="fq-a">{"".join(f"<p>{x}</p>" for x in (a if isinstance(a, list) else [a]))}</div></details>' for i, (q, a) in enumerate(items))
     return f'''<section class="fq-sec" id="faq"><div class="wrap fq-grid">
 <div class="fq-l reveal"><span class="eyebrow">FAQs</span><h2>Questions Before You Book</h2><p>Short answers to what Canberra homeowners usually ask first. Anything else, just give us a call.</p>
-<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="btn btn-primary" href="{TEL}">Call Us {ic("arrow")}</a></div>
-<a class="more" href="faqs.html" style="margin-top:22px">See All FAQs {ic("arrow")}</a></div>
+<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="btn btn-outline" href="{TEL}">Call Us {ic("arrow")}</a></div>
+<a class="btn btn-outline" href="faqs.html" style="margin-top:26px">See All FAQs {ic("arrow")}</a></div>
 <div class="fq-r reveal">{qs}</div></div></section>'''
 
 def areas_section():
@@ -325,7 +325,7 @@ def areas_section():
     for d in DISTRICTS: sub += d[2][:4]
     lis = ''.join(f'<li><button class="area-btn" type="button" data-q="{html.escape(s)}" aria-pressed="false">{ic("pin")}{s}</button></li>' for s in sub)
     return f'''<section class="section"><div class="wrap grid-2">
-<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week. Tap a suburb to see it on the map.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View All Service Areas</a></div>
+<div class="reveal"><span class="eyebrow">Service Areas</span><h2>Mobile Appliance Repairs Right Across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week. Tap a suburb to see it on the map.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View All Service Areas {ic("arrow")}</a></div>
 <div class="map-card reveal"><iframe id="area-map" title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
 </div></section>'''
 
@@ -395,12 +395,12 @@ def home():
 <h1>Reliable Appliance Repairs <em>Across Canberra</em></h1>
 <p class="lead">Over 30 years of experience fixing fridges, washing machines, dryers, dishwashers and ovens, repaired in your home by technicians you can trust.</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now · {PHONE}</a><a class="btn btn-ghost" href="#hero-quote">Request a Quote</a></div>
-<ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
+<ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; Next-Day Bookings</li></ul></div>
 {hero_form()}
 </div></section>'''
     body = hero + trustbar() + rq_section() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + areas_section() + \
         fq_section(GENERAL_FAQS[:6]) + \
-        quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
+        quote_section()
     page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
          'Reliable in-home appliance repairs across Canberra. 30+ years experience repairing fridges, freezers, washing machines, dryers, dishwashers & ovens. Upfront quotes. Call 0401 756 670.',
          body, 'index.html', [faq_schema(GENERAL_FAQS[:6])])
