@@ -464,6 +464,18 @@ main h2,main h3,.v-form h3,.wy-item b{text-transform:capitalize}
 .sv-card:hover .sv-go{gap:12px}
 .hs-end{background:var(--navy);border-radius:28px}
 .hs-end p{color:#b5c3d1}
+/* why: person 20% smaller, floating van caption */
+@media (min-width:1101px){.wy-stage{grid-template-columns:1fr minmax(300px,400px) 1fr}}
+.wy-van{width:92%;padding:6px;margin-top:-40px}
+.wy-van figcaption{position:absolute;left:18px;bottom:16px;padding:8px 14px;border-radius:999px;background:rgba(20,45,70,.86);backdrop-filter:blur(6px);color:#fff;font:700 .8rem var(--head);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.wy-van figcaption svg{color:var(--orange)}
+/* hero title bigger: sized to its column so line 2 always fits */
+@media (min-width:901px){.v-hero{grid-template-columns:minmax(0,1fr) minmax(430px,480px)}.v-hero>.hx-l{container-type:inline-size}.v-hero h1{font-size:clamp(2rem,min(9.1cqi,9.6vh),6.6rem)}}
+/* why: tighter top spacing */
+.v-why{padding-top:clamp(56px,6vw,90px);padding-bottom:clamp(70px,8vw,120px)}
+.wy-stage{margin-top:28px}
+.hs-head h2{white-space:nowrap}
+@media (max-width:640px){.hs-head h2{white-space:normal}}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
