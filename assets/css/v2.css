@@ -813,3 +813,6 @@ main p,main .lead{color:#111 !important}
 /* footer: white text and links */
 .cf,.cf p,.cf a,.cf span,.cf li,.cf small,.cf-about{color:#fff}
 .cf a:hover{color:var(--orange)}
+
+/* How it works: white paragraph when the card turns navy */
+.hw-c.on .hw-b p{color:#fff !important}
