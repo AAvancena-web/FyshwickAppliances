@@ -207,17 +207,17 @@ def trustbar():
     return '<div class="trustbar"><div class="wrap"><div class="trust-grid reveal">' + ''.join(f'<div class="trust-item"><span class="ic">{ic(i)}</span><div><b>{t}</b><span>{s}</span></div></div>' for i,t,s in items) + '</div></div></div>'
 
 def service_cards(exclude=None):
-    cards = []
+    tiles = []
     for s in SERVICES:
         if s['slug'] == exclude: continue
-        cards.append(f'''<a class="svc reveal" href="{s["slug"]}.html"><div class="svc-img"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy" width="600" height="375"><span class="chip">{ic(s["icon"])}</span></div><div class="svc-body"><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="more">Learn more {ic("arrow")}</span></div></a>''')
-    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+        tiles.append(f'''<a class="tile" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy"><div class="tile-in"><h3>{s["name"]}</h3><div class="tile-reveal"><div><p>{s["blurb"]}</p><span class="tile-more">Learn more</span></div></div></div></a>''')
+    return '<div class="tiles">' + ''.join(tiles) + '</div>'
 
 def services_section():
-    return f'''<section class="section alt" id="services"><div class="wrap">
-<div class="sec-head center reveal"><span class="eyebrow">Our services</span><h2>Repairs for the appliances you rely on every day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div>
+    return f'''<section class="svc-tiles-sec" id="services"><div class="wrap">
+<div class="sec-head center reveal"><span class="eyebrow">Our services</span><h2>Repairs for the appliances you rely on every day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div></div>
 {service_cards()}
-</div></section>'''
+</section>'''
 
 def about_section():
     return f'''<section class="section" id="about"><div class="wrap grid-2">
@@ -253,13 +253,19 @@ def steps_section():
     return '<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How it works</span><h2>Getting your appliance fixed is simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
 
 def gallery_section():
-    g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair','On-site, Canberra'),
-         (IMG+'2025/08/service-1.jpg','Dishwasher repair','In-home service'),
-         (IMG+'2025/08/oven-repair.jpg','Oven repair','Electric oven'),
-         (IMG+'2025/08/fridge-repair51.webp','Freezer repair','Temperature fault'),
-         (IMG+'2025/08/marchwood_washingmachine.jpg','Laundry appliances','Washer & dryer')]
-    figs = ''.join(f'<figure class="reveal"><img src="{s}" alt="{t} completed by Fyshwick Appliances Repair" loading="lazy"><figcaption>{t}<small>{c}</small></figcaption></figure>' for s,t,c in g)
-    return f'<section class="section"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div><div class="gallery">{figs}</div></div></section>'
+    g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair'),
+         (IMG+'2025/08/service-1.jpg','Dishwasher repair'),
+         ('assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif','Front loader repair'),
+         (IMG+'2025/08/oven-repair.jpg','Oven repair'),
+         (IMG+'2025/08/fridge-repair51.webp','Freezer repair'),
+         (IMG+'2025/08/service-3.jpg','Fridge repair'),
+         (IMG+'2025/08/marchwood_washingmachine.jpg','Laundry appliances'),
+         (IMG+'2025/08/washing-machine-repair-Fyshwick.webp','Washing machine service')]
+    def figs(hidden):
+        alt = lambda t: '' if hidden else f'{t} completed by Fyshwick Appliances Repair'
+        return ''.join(f'<figure><img src="{s}" alt="{alt(t)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for s, t in g)
+    return f'''<section class="gal-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div></div>
+<div class="marquee"><div class="marquee-track"><div class="marquee-set">{figs(False)}</div><div class="marquee-set" aria-hidden="true">{figs(True)}</div></div></div></section>'''
 
 def reviews_block(cta=True):
     cards = ''.join(f'<div class="review reveal"><span class="stars" style="color:var(--orange)">{ic("quote")}</span><blockquote>{html.escape(t)}</blockquote><div class="who"><span class="av">{n[0]}</span><div><b>{n}</b><small>{s}, ACT</small></div></div></div>' for n,s,t in REVIEWS)
@@ -382,7 +388,7 @@ def about():
 
 def services():
     body = page_hero('Appliance repair services in Canberra','In-home repairs for all major household appliances and brands, with upfront quotes and a service warranty.',[('Our Services',None)], IMG+'2025/08/service-3.jpg')
-    body += f'<section class="section alt"><div class="wrap">{service_cards()}</div></section>'
+    body += f'<section class="svc-tiles-sec svc-tiles-page">{service_cards()}</section>'
     body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div></div></section>'
     body += steps_section() + cta_band()
     page('services.html','Appliance Repair Services Canberra | Fridge, Washer, Dryer, Oven | Fyshwick Appliances Repair',
