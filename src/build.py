@@ -151,7 +151,7 @@ def footer():
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
-<script src="assets/js/main.js?v={ASSET_V}"></script>'''
+<script src="assets/js/main.js?v={ASSET_V}"></script><script src="assets/js/v2.js?v={ASSET_V}"></script>'''
 
 def business_schema():
     return {
@@ -165,7 +165,7 @@ def business_schema():
     }
 
 def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
-    body = title_case_headings(body); schemas = [business_schema()] + (extra_schema or [])
+    body = title_case_headings(body + (v2_contact() if 'class="page-hero"' in body else '')); schemas = [business_schema()] + (extra_schema or [])
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     canon = BASE_URL + ('' if fname == 'index.html' else fname)
     og = og_img or IMG+'2025/08/washing-machine-repairs-mobile.webp'
@@ -409,6 +409,70 @@ def title_case_headings(body):
     body = re.sub(r'(<h[12][^>]*>)([^<]+)(</h[12]>)', lambda m: m[1] + title_case(m[2]) + m[3], body)
     return re.sub(r'(<span class="eyebrow">)([^<]+)(</span>)', lambda m: m[1] + title_case(m[2]) + m[3], body)
 
+def v2_stats():
+    """Homepage (v2) stats section, reused on inner pages."""
+    return f'''<section class="v-stats px"><div class="st-bg" aria-hidden="true"><svg class="st-net st-cl" viewBox="0 0 300 160"><path class="nb" d="M0 40 H130 L170 80 H260"/><path class="nf" d="M0 40 H130 L170 80 H260"/><circle class="nd" cx="260" cy="80" r="5"/><circle class="nc" cx="260" cy="80" r="4"/></svg><svg class="st-net st-cr" viewBox="0 0 300 160"><path class="nb" d="M300 120 H170 L130 80 H40"/><path class="nf" d="M300 120 H170 L130 80 H40" style="animation-delay:-3s"/><circle class="nd" cx="40" cy="80" r="5" style="animation-delay:-1.3s"/><circle class="nc" cx="40" cy="80" r="4"/></svg><svg class="st-t t1" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.4 8.4a1.5 1.5 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.9-1.9a2 2 0 0 1-.6-1.4V7l-2.3-2.3a6 6 0 0 0-4.2-1.7L9 3l.9.8A6.2 6.2 0 0 1 12 8.4V10l2 2h1.2a2 2 0 0 1 1.4.6l1.9 1.9"/></g></svg><svg class="st-t t2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="7.5" y="4.5" width="9" height="5" rx="1"/><circle cx="12" cy="15" r="3.2"/><path d="M12 15l1.8-1.8M8 20h.01M16 20h.01"/></g></svg><svg class="st-t t3" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-2.5 2.5-6-6z"/><path d="M12 6l-6.5 6.5 6 6L18 12"/><path d="M5.5 12.5 2 21l8.5-3.5"/></g></svg><svg class="st-t t4" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg><svg class="st-t t5" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c-2 3-2 6 0 8l2 2"/><path d="M15 3c2 3 2 6 0 8l-2 2"/><path d="M11 13l-5 8M13 13l5 8"/><circle cx="12" cy="12.5" r="1.2"/></g></svg><svg class="st-t t6" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.0 12.0 L21.9 13.6 L21.5 15.1 L19.1 15.6 L18.5 16.7 L19.1 19.1 L17.9 20.1 L15.6 19.1 L14.5 19.6 L13.6 21.9 L12.0 22.0 L10.7 19.9 L9.5 19.6 L7.5 20.9 L6.1 20.1 L6.3 17.7 L5.5 16.7 L3.1 16.5 L2.5 15.1 L4.1 13.3 L4.0 12.0 L2.1 10.4 L2.5 8.9 L4.9 8.4 L5.5 7.3 L4.9 4.9 L6.1 3.9 L8.4 4.9 L9.5 4.4 L10.4 2.1 L12.0 2.0 L13.3 4.1 L14.5 4.4 L16.5 3.1 L17.9 3.9 L17.7 6.3 L18.5 7.3 L20.9 7.5 L21.5 8.9 L19.9 10.7Z"/><circle cx="12" cy="12" r="3.5"/></g></svg><svg class="st-t t7" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></g></svg><svg class="st-t t8" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><circle cx="12" cy="12" r="3.5"/></g></svg></div>
+<div class="st-grid">
+<div class="st rv"><b><span>1,250</span><em>+</em></b><span>Completed projects</span></div>
+<div class="st rv"><b><span>8,000</span><em>+</em></b><span>Happy clients</span></div>
+<div class="st rv"><b><span>3</span><em>+</em></b><span>Expert team</span></div>
+<div class="st rv"><b><span>1,958</span><em>+</em></b><span>Dryers fixed</span></div>
+</div></section>'''
+
+def v2_why():
+    """Homepage (v2) Why Choose Us section, reused on inner pages."""
+    why = [('wrench', 'Professional Technicians', 'Our experienced, certified technicians deliver expert repairs with attention to detail.'),
+           ('award', 'Competitive Services', 'High-quality repairs at fair prices, with no hidden fees and no surprises.'),
+           ('clock', 'Fast Turnaround', 'We aim to complete most repairs on the spot, minimising downtime for your appliances.'),
+           ('home', 'Trustworthy', 'We show up on time, communicate clearly, and treat your home with respect.'),
+           ('shield', 'Warranty on Repairs', 'All work is backed by a service warranty for your peace of mind.'),
+           ('tag', 'Flexible Pricing', 'We offer transparent, flexible pricing options to suit your needs and budget.')]
+    why_items = [f'<button class="wy-item" type="button" aria-expanded="false"><i>{ic(k)}</i><span><b>{t}</b><small>{d}</small></span></button>' for k, t, d in why]
+    why_l, why_r = ''.join(why_items[:3]), ''.join(why_items[3:])
+    return f'''<section class="v-why px" id="why-us">
+<span class="kick rv">Why choose us</span>
+<h2 class="mid rv">Great reasons to hire us.</h2>
+<p class="lead rv">Here's what you can expect every time we come to your door.</p>
+<div class="wy-stage">
+<div class="wy-col l">{why_l}</div>
+<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Service Vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
+<div class="wy-col r">{why_r}</div>
+</div></section>'''
+
+def v2_steps():
+    """Homepage (v2) How It Works section, reused on inner pages."""
+    steps = [('Tell us what\'s wrong', 'Call or send a quick quote request with the appliance, brand and what it\'s doing. Photos help.'),
+             ('Get an honest quote', 'We diagnose the fault and give you a clear, upfront price before any work starts. No hidden fees.'),
+             ('We come to you', 'Pick a time that suits. Same-day and next-day visits are often available across Canberra.'),
+             ('Fixed, tested, warrantied', 'We repair and test your appliance on-site, clean up after ourselves and back the work with a service warranty.')]
+    hammer = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="29" y="22" width="6" height="38" rx="3" fill="#8a5a33"/><rect x="29" y="44" width="6" height="16" rx="3" fill="#142D46"/><path d="M14 10h30l8 6v8H14a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z" fill="#F28C28"/><path d="M44 10l8 6v8h-8z" fill="#d9761a"/></svg>'
+    step_ic = ['phone', 'tag', 'van', 'check']
+    steps_html = ''.join(f'<div class="hw-c hw-c{i + 1}"><span class="hw-n">{i + 1}</span><div class="hw-b"><span class="hw-ic">{ic(step_ic[i])}</span><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(steps))
+    return f'''<section class="v-steps px" id="how">
+<div class="hw-head"><span class="kick">How it works</span><h2 class="mid">From broken to fixed in four steps.</h2><p class="lead">No hauling appliances anywhere. We bring the workshop to your kitchen or laundry.</p></div>
+<div class="hw-wrap"><div class="hw-track" aria-hidden="true"><span class="hw-fill"></span><span class="hw-tool">{hammer}<i class="hw-spark"></i></span></div><div class="hw-grid">{steps_html}</div></div>
+</section>'''
+
+def v2_contact():
+    """Homepage (v2) 'Get a quote' contact panel, shown above the footer on inner pages."""
+    return f'''<section class="v-ct px" id="quote">
+<div class="ct-card rv">
+<div class="ct-l"><span class="kick">Get a quote</span><h2>Appliance playing up? Let\'s get it fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
+<ul class="ct-list"><li><span class="ct-li-ic">{ic("phone")}</span><div><small>Call us</small><a href="{TEL}">{PHONE}</a></div></li><li><span class="ct-li-ic">{ic("mail")}</span><div><small>Email</small><a href="mailto:{EMAIL}" class="ct-em">{EMAIL}</a></div></li><li><span class="ct-li-ic">{ic("clock")}</span><div><small>Hours</small><span>{HOURS}</span></div></li></ul></div>
+<div class="ct-r"><div class="v-form v-hform ct-f" id="contact-quote">
+<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book A Repair</span><small>We'll get back to you within one business day</small></div></div>
+<form class="v-q" novalidate>
+<fieldset class="hf-apps full"><legend>Which appliance? <span class="hf-hint">Tap one to start</span></legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}<span class="hf-pointer" aria-hidden="true"><span class="hf-tap"></span><svg viewBox="0 0 32 32"><path d="M12 3.5a2.5 2.5 0 0 1 5 0V13l1.2-.3a2.4 2.4 0 0 1 2.9 1.6l.1.4 1-.2a2.4 2.4 0 0 1 2.9 2v.3l.6-.1a2.3 2.3 0 0 1 2.7 2.3v4.8a8.5 8.5 0 0 1-8.5 8.2h-2.2a8.5 8.5 0 0 1-6.9-3.6l-5.1-7.2a2.4 2.4 0 0 1 3.6-3.1L12 21z" fill="#fff" stroke="#142D46" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></fieldset>
+<div><label for="cq-name">Your name</label><input id="cq-name" name="name" autocomplete="name" required></div>
+<div><label for="cq-phone">Phone</label><input id="cq-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="cq-sub">Suburb</label><input id="cq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="cq-msg">What's it doing?</label><input id="cq-msg" name="message" placeholder="e.g. Not cooling"></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
+</form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div></div>
+</div>
+</section>'''
+
 def page_hero(h1, p, crumbs, bg=None, ctas=True, reviews=True):
     bg = bg or HERO_IMG; cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
     bgd = f'<div class="bg" style="background-image:url(\'{bg}\')"></div>' if bg else ''
@@ -446,7 +510,7 @@ def about():
 <p style="margin-top:14px">Because we\'re mobile, our vans are set up as workshops on wheels. We carry tools and commonly needed parts for all major brands so most jobs are diagnosed and repaired in a single visit, with no need to take your appliance anywhere.</p>
 <p style="margin-top:14px">If a repair doesn\'t make financial sense, we\'ll say so. We\'d rather give you honest advice than sell you a repair you don\'t need.</p></div>
 <div class="reveal"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Range of household appliances repaired by Fyshwick Appliances Repair" style="border-radius:22px;width:100%" loading="lazy"></div>
-</div></section>''' + stats_section() + why_section() + steps_section() + cta_band()
+</div></section>''' + v2_stats() + v2_why() + v2_steps() + cta_band()
     page('about.html','About Us | 30+ Years of Appliance Repairs in Canberra | Fyshwick Appliances Repair',
          'Meet Bill and the team at Fyshwick Appliances Repair: experienced, mobile appliance technicians serving Canberra homes and businesses for over 30 years.',
          body,'about.html',[crumb_schema([('About Us','about.html')])])
@@ -455,7 +519,7 @@ def services():
     body = page_hero('Appliance repair services in Canberra','In-home repairs for all major household appliances and brands, with upfront quotes and a service warranty.',[('Our Services',None)], IMG+'2025/08/service-3.jpg')
     body += f'<section class="svc-tiles-sec svc-tiles-page">{service_cards()}</section>'
     body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div></div></section>'
-    body += steps_section() + cta_band()
+    body += v2_steps() + cta_band()
     page('services.html','Appliance Repair Services Canberra | Fridge, Washer, Dryer, Oven | Fyshwick Appliances Repair',
          'Mobile repairs for fridges, freezers, washing machines, dryers, dishwashers and ovens across Canberra. All major brands. Upfront quotes. Call 0401 756 670.',
          body,'services.html',[crumb_schema([('Our Services','services.html')])])
@@ -477,8 +541,8 @@ def service_page(s):
     body = page_hero(s['h1'], s['blurb'], [('Our Services','services.html'),(s['name'],None)], s['img'])
     body += f'<section class="section"><div class="wrap svc-layout">{main}{side}</div></section>'
     
-    body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>{s["short"]} repair questions</h2></div>{faq_html(faqs)}</div></section>'
-    body += quote_section(s['name'])
+    body += fq_section(faqs)
+    
     svc_schema = {"@context":"https://schema.org","@type":"Service","serviceType":s['name'],"name":s['h1'],"description":s['intro'],
                   "provider":{"@type":"LocalBusiness","name":"Fyshwick Appliances Repair","telephone":"+61401756670","url":BASE_URL},
                   "areaServed":{"@type":"City","name":"Canberra"}}
@@ -505,14 +569,14 @@ def reviews():
 
 def faqs():
     body = page_hero('Frequently asked questions','Everything you need to know about booking an appliance repair with us.',[('FAQs',None)])
-    body += f'<section class="section alt"><div class="wrap">{faq_html(GENERAL_FAQS)}</div></section>' + cta_band('Still have a question?','Give us a call. We\'re happy to help.')
+    body += fq_section(GENERAL_FAQS) + cta_band('Still have a question?','Give us a call. We\'re happy to help.')
     page('faqs.html','FAQs | Appliance Repair Costs, Warranty & Booking | Fyshwick Appliances Repair',
          'Answers to common questions about appliance repair costs, availability, warranty, brands serviced, areas covered and booking with Fyshwick Appliances Repair in Canberra.',
          body,'faqs.html',[faq_schema(GENERAL_FAQS), crumb_schema([('FAQs','faqs.html')])])
 
 def contact():
     body = page_hero('Contact us','Call for the fastest response, or request a quote online. We\'ll get back to you within one business day.',[('Contact',None)], ctas=False)
-    body += quote_section() + areas_section()
+    body += areas_section()
     page('contact.html','Contact Us | Request an Appliance Repair Quote | Fyshwick Appliances Repair',
          'Contact Fyshwick Appliances Repair on 0401 756 670 or request a quote online for mobile appliance repairs anywhere in Canberra.',
          body,'contact.html',[crumb_schema([('Contact','contact.html')])])
