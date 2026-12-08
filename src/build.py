@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static Fyshwick Appliances Repair site into ../site"""
-import json, os, html
+import json, os, html, time; ASSET_V = str(int(time.time()))
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 BASE_URL = 'https://aavancena-web.github.io/FyshwickAppliances/'
@@ -156,7 +156,7 @@ def footer():
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
-<script src="assets/js/main.js"></script>'''
+<script src="assets/js/main.js?v={ASSET_V}"></script>'''
 
 def business_schema():
     return {
@@ -187,7 +187,7 @@ def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142D46'/%3E%3Cpath d='M20.5 5.5a7 7 0 0 0-8.6 8.9L4.6 21.7a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a7 7 0 0 0 8.9-8.6l-4 4-3.4-.6-.6-3.4z' fill='%23F28C28'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
 {ld}
 </head>
 <body>
