@@ -121,7 +121,7 @@ GENERAL_FAQS = [
  ('Do you work for landlords and property managers?', ['Yes. We regularly help landlords, tenants and property managers. We can liaise directly with tenants for access and send the invoice to the owner or agency.']),
 ]
 
-NAV = [('index.html','Home'),('about.html','About Us'),('services.html','Our Services'),('service-areas.html','Service Areas'),('reviews.html','Reviews'),('faqs.html','FAQs'),('contact.html','Contact')]
+NAV = [('index.html','Home'),('about.html','About'),('services.html','Services'),('index.html#why-us','Why Us?'),('index.html#gallery','Gallery'),('https://fyshwickappliancesrepair.com.au/blog/','Blog'),('contact.html','Contact')]
 
 def header(active):
     items = []
@@ -165,7 +165,7 @@ def business_schema():
     }
 
 def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
-    schemas = [business_schema()] + (extra_schema or [])
+    body = title_case_headings(body); schemas = [business_schema()] + (extra_schema or [])
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     canon = BASE_URL + ('' if fname == 'index.html' else fname)
     og = og_img or IMG+'2025/08/washing-machine-repairs-mobile.webp'
@@ -182,7 +182,7 @@ def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142D46'/%3E%3Cpath d='M20.5 5.5a7 7 0 0 0-8.6 8.9L4.6 21.7a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a7 7 0 0 0 8.9-8.6l-4 4-3.4-.6-.6-3.4z' fill='%23F28C28'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}"><link rel="stylesheet" href="assets/css/brands.css">
 {ld}
 </head>
 <body>
@@ -372,11 +372,48 @@ def quote_section(preselect=None, sid='quote'):
 def cta_band(text='Need an appliance repaired today?', sub='Same-day and next-day bookings are often available across Canberra.'):
     return f'<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>{text}</h2><p>{sub}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" style="border-color:#fff" href="contact.html#quote">Request a Quote</a></div></div></div></section>'
 
+HERO_IMG = 'assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif'
+
+def v2_form():
+    """Homepage (v2) 'Book A Repair' form, reused in inner-page banners."""
+    return f'''<div class="hf-wrap">
+<span class="hf-dots" aria-hidden="true"></span>
+<div class="v-form v-hform" id="hero-quote">
+<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book A Repair</span><small>We'll get back to you within one business day</small></div></div>
+<form class="v-q" novalidate>
+<fieldset class="hf-apps full"><legend>Which appliance? <span class="hf-hint">Tap one to start</span></legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}<span class="hf-pointer" aria-hidden="true"><span class="hf-tap"></span><svg viewBox="0 0 32 32"><path d="M12 3.5a2.5 2.5 0 0 1 5 0V13l1.2-.3a2.4 2.4 0 0 1 2.9 1.6l.1.4 1-.2a2.4 2.4 0 0 1 2.9 2v.3l.6-.1a2.3 2.3 0 0 1 2.7 2.3v4.8a8.5 8.5 0 0 1-8.5 8.2h-2.2a8.5 8.5 0 0 1-6.9-3.6l-5.1-7.2a2.4 2.4 0 0 1 3.6-3.1L12 21z" fill="#fff" stroke="#142D46" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></fieldset>
+<div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
+<div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="hq-msg">What's it doing?</label><input id="hq-msg" name="message" placeholder="e.g. Not cooling"></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
+</form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
+</div>'''
+
+def brands_strip():
+    """'We repair all major brands' logo slider from the homepage banner."""
+    logos = [('fisher-paykel', 'Fisher & Paykel'), ('westinghouse', 'Westinghouse'), ('electrolux', 'Electrolux'), ('samsung', 'Samsung'), ('bosch', 'Bosch'), ('lg', 'LG'), ('miele', 'Miele'), ('siemens', 'Siemens'), ('asko', 'Asko'), ('whirlpool', 'Whirlpool'), ('panasonic', 'Panasonic'), ('technika', 'Technika')]
+    logo_set = ''.join(f'<span class="bl bl-{k}" role="img" aria-label="{n}"></span>' for k, n in logos)
+    return f'<div class="hb"><small>We repair all major brands</small><div class="hb-vp"><div class="hb-track"><div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div></div></div></div>'
+
+SMALL_WORDS = {'a', 'an', 'the', 'and', 'or', 'but', 'nor', 'for', 'of', 'in', 'on', 'to', 'at', 'by', 'as', 'vs'}
+
+def title_case(t):
+    ws = t.split(' ')
+    return ' '.join(w if (0 < k < len(ws) - 1 and w.lower() in SMALL_WORDS) else (w[:1].upper() + w[1:]) for k, w in enumerate(ws))
+
+def title_case_headings(body):
+    """Title-case h1/h2 headings and eyebrow labels on the classic-template pages."""
+    import re
+    body = re.sub(r'(<h[12][^>]*>)([^<]+)(</h[12]>)', lambda m: m[1] + title_case(m[2]) + m[3], body)
+    return re.sub(r'(<span class="eyebrow">)([^<]+)(</span>)', lambda m: m[1] + title_case(m[2]) + m[3], body)
+
 def page_hero(h1, p, crumbs, bg=None, ctas=True, reviews=True):
-    cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
+    bg = bg or HERO_IMG; cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
     bgd = f'<div class="bg" style="background-image:url(\'{bg}\')"></div>' if bg else ''
     ct = f'<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-white" href="#hero-quote">Request a Quote {ic("arrow")}</a></div>' if ctas else ''
-    return f'<section class="page-hero">{bgd}<div class="wrap{" ph-grid" if ctas else ""}"><div class="ph-copy">{cr}<h1>{h1}</h1><p>{p}</p>{ct}</div>{hero_form() if ctas else ""}</div></section>' + (rq_section() if reviews else '')
+    return f'<section class="page-hero">{bgd}<div class="wrap{" ph-grid" if ctas else ""}"><div class="ph-copy">{cr}<h1>{h1}</h1><p>{p}</p>{ct}{brands_strip() if ctas else ""}</div>{v2_form() if ctas else ""}</div></section>' + (rq_section() if reviews else '')
 
 def crumb_schema(trail):
     items = [{"@type":"ListItem","position":1,"name":"Home","item":BASE_URL}]
