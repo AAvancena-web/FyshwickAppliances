@@ -617,16 +617,19 @@ def home_v2():
 <div class="ct-row"><span class="ct-ic">{ic("clock")}</span><div><small>Opening Hours:</small><span>{HOURS}</span></div></div>
 <p class="ct-note">We'll get back to you within 24 hours, or call us during opening hours.</p>
 </aside>
-<div class="v-form ct-form rv"><span class="ct-tag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/></svg>Book An Appointment</span><h3>Request A Quote</h3><p>Takes less than a minute. We'll reply within one business day.</p>
+<div class="hf-wrap ct-hf rv">
+<div class="v-form v-hform" id="contact-quote">
+<div class="hf-head"><span class="hf-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 5.5a6 6 0 0 0-7.6 7.7L4.6 20.5a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a6 6 0 0 0 7.7-7.6l-3.6 3.6-3.1-.6-.6-3.1z"/><path d="m6 4 3.5 3.5-1.5 1.5L4.5 5.5z"/><path d="m9 8.5 8 8"/><path d="m18.5 18 5.5 5.5a2 2 0 0 1-2.8 2.8L15.7 20.8"/></svg></span><div><span class="hf-t">Book A Repair</span><small>We'll get back to you within one business day</small></div></div>
 <form class="v-q" novalidate>
-<div><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" required></div>
-<div><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" required></div>
-<div><label for="v-sub">Suburb</label><input id="v-sub" name="suburb" autocomplete="address-level2" required></div>
-<div><label for="v-app">Appliance</label><select id="v-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
-<div class="full"><label for="v-msg">What's the problem?</label><textarea id="v-msg" name="message" placeholder="e.g. Dryer runs but doesn't heat"></textarea></div>
-<div class="full"><button class="pill-btn o" type="submit">Send my request {ic("arrow")}</button></div>
+<fieldset class="hf-apps full"><legend>Which appliance? <span class="hf-hint">Tap one to start</span></legend><div class="hf-grid">{"".join(f'<label class="hf-app"><input type="radio" name="appliance" value="{x["name"]}" required><span>{ic(x["icon"])}<b>{x["short"].replace("Washing machine", "Washer")}</b></span></label>' for x in SERVICES)}<span class="hf-pointer" aria-hidden="true"><span class="hf-tap"></span><svg viewBox="0 0 32 32"><path d="M12 3.5a2.5 2.5 0 0 1 5 0V13l1.2-.3a2.4 2.4 0 0 1 2.9 1.6l.1.4 1-.2a2.4 2.4 0 0 1 2.9 2v.3l.6-.1a2.3 2.3 0 0 1 2.7 2.3v4.8a8.5 8.5 0 0 1-8.5 8.2h-2.2a8.5 8.5 0 0 1-6.9-3.6l-5.1-7.2a2.4 2.4 0 0 1 3.6-3.1L12 21z" fill="#fff" stroke="#142D46" stroke-width="1.8" stroke-linejoin="round"/></svg></span></div></fieldset>
+<div><label for="cq-name">Your name</label><input id="cq-name" name="name" autocomplete="name" required></div>
+<div><label for="cq-phone">Phone</label><input id="cq-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="cq-sub">Suburb</label><input id="cq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="cq-msg">What's it doing?</label><input id="cq-msg" name="message" placeholder="e.g. Not cooling"></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
-</form></div>
+</form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
+</div>
 </div>
 </section>
 </main>
