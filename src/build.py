@@ -575,7 +575,7 @@ def home_v2():
 </div></section>
 
 <section class="v-hs" id="services"><div class="hs-sticky">
-<div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances.<br>One phone call.</h2></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
+<div class="hs-head px"><div><span class="kick">Our services</span><h2 class="mid">Six appliances. One phone call.</h2></div><div class="hs-bar" aria-hidden="true"><span></span></div></div>
 <div class="hs-track">{hs_cards}<div class="hs-end"><div><h3>Not sure what's wrong?</h3><p>Describe the problem and we'll tell you what it's likely to be, and what it should cost.</p></div><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a></div></div>
 </div></section>
 
