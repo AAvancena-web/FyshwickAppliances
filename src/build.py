@@ -1,0 +1,436 @@
+#!/usr/bin/env python3
+"""Generates the static Fyshwick Appliances Repair site into ../site"""
+import json, os, html
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+BASE_URL = 'https://aavancena-web.github.io/FyshwickAppliances/'
+PHONE = '0401 756 670'
+TEL = 'tel:+61401756670'
+EMAIL = 'bill@fyshwickappliancesrepair.com.au'
+HOURS = 'Mon–Sat, 8:00am – 5:00pm'
+IMG = 'https://fyshwickappliancesrepair.com.au/wp-content/uploads/'
+GOOGLE = 'https://www.google.com/maps/search/?api=1&query=Fyshwick+Appliances+Repair+Canberra'
+
+def ic(name):
+    p = {
+     'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+     'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+     'pin':'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+     'clock':'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+     'check':'<path d="M20 6 9 17l-5-5"/>',
+     'arrow':'<path d="M5 12h14M13 5l7 7-7 7"/>',
+     'van':'<path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>',
+     'award':'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+     'tag':'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+     'layers':'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+     'shield':'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+     'home':'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+     'wrench':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+     'alert':'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+     'menu':'<path d="M3 6h18M3 12h18M3 18h18"/>',
+     'quote':'<path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 3-1 5-4 5zM14 21c3 0 7-1 7-8V5h-7v7h4c0 3-1 5-4 5z"/>',
+     'fridge':'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/>',
+     'freezer':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 4l4 3 4-3M12 14v3"/>',
+     'washer':'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/>',
+     'dryer':'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M10 12c1-1 3 1 4 0M8 6h4"/>',
+     'dish':'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16M8 4.5h.01M11 4.5h.01M8 12h8M8 16h8"/>',
+     'oven':'<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 7h18M7 4.5h.01M11 4.5h.01M15 4.5h.01"/><rect x="7" y="11" width="10" height="7" rx="1"/>',
+     'star':'<path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/>',
+    }[name]
+    fill = 'currentColor' if name in ('star',) else 'none'
+    return f'<svg viewBox="0 0 24 24" fill="{fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+
+def tick():
+    return f'<span class="tick">{ic("check")}</span>'
+
+LOGO_SVG = '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M20.5 5.5a7 7 0 0 0-8.6 8.9L4.6 21.7a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a7 7 0 0 0 8.9-8.6l-4 4-3.4-.6-.6-3.4z" fill="#F28C28"/></svg>'
+
+SERVICES = [
+ dict(slug='fridge-repairs', name='Fridge Repairs', short='Fridge', icon='fridge', img=IMG+'2025/08/service-3.jpg',
+  blurb='Fridge not cooling, leaking or making strange noises? We diagnose and repair all major brands in your kitchen.',
+  h1='Fridge Repairs Across Canberra',
+  intro='When your fridge stops keeping food cold, it can\'t wait a week. Our mobile technicians come to your home anywhere in Canberra, find the fault and, in most cases, fix it on the spot with parts carried in the van.',
+  problems=[('Fridge not cooling','Warm compartments, failed fans, thermostat or sealed-system faults.'),('Water leaking','Blocked defrost drains, split lines or faulty water inlet valves.'),('Ice build-up','Defrost heater, timer or sensor faults causing frost on the back wall.'),('Noisy operation','Worn evaporator or condenser fan motors and compressor noise.'),('Door seal problems','Torn or loose seals letting warm air in and driving up power bills.'),('Ice maker / dispenser faults','Units that stop making ice or dispensing water.')],
+  offered=['Thermostat and temperature sensor replacement','Fan motor replacement','Defrost system repairs','Door seal (gasket) replacement','Water valve and dispenser repairs','Electrical and control board diagnostics'],
+  faqs=[('Is it worth repairing my fridge?','Often, yes. Many common faults such as fans, thermostats, seals and defrost components are far cheaper to fix than replacing the fridge. We\'ll give you an honest opinion and an upfront quote before any work starts.'),('My fridge is running but not cold. What should I check?','Make sure the vents inside aren\'t blocked by food, the door is sealing properly and the coils at the back aren\'t clogged with dust. If it\'s still warm after that, give us a call.')]),
+ dict(slug='freezer-repairs', name='Freezer Repairs', short='Freezer', icon='freezer', img=IMG+'2025/08/fridge-repair51.webp',
+  blurb='Upright and chest freezers repaired on-site, from temperature faults and frost build-up to leaks and failed seals.',
+  h1='Freezer Repairs Across Canberra',
+  intro='A failed freezer puts a lot of food at risk. We repair upright, chest and fridge-freezer combinations at your home across Canberra, with an upfront quote before we start.',
+  problems=[('Freezer not freezing','Food softening or ice cream not setting.'),('Excess frost or ice','Defrost faults causing ice to build up on walls and vents.'),('Running constantly','The motor never switching off, often a thermostat or airflow fault.'),('Water pooling','Blocked drain lines or defrost issues causing leaks.'),('Door won\'t seal','Damaged gaskets or hinges letting warm air in.'),('Unusual noises','Clicking, buzzing or grinding from fans or the compressor.')],
+  offered=['Thermostat and sensor replacement','Defrost heater and timer repairs','Fan motor replacement','Door seal and hinge repairs','Drain line clearing','Electrical diagnostics'],
+  faqs=[('How long will my food stay frozen if the freezer stops?','A full freezer that stays closed will usually hold for around a day; a half-full one for less. Keep the door shut and call us as early as you can.'),('Do you repair chest freezers?','Yes. We repair chest freezers, upright freezers and the freezer section of combination fridges.')]),
+ dict(slug='washing-machine-repairs', name='Washing Machine Repairs', short='Washing machine', icon='washer', img=IMG+'2025/08/washing-machine-repairs-mobile.webp',
+  blurb='Not spinning, draining or starting? We repair front and top loaders at your home and get your laundry moving again.',
+  h1='Washing Machine Repairs Across Canberra',
+  intro='Front loader or top loader, a broken washing machine quickly turns into a pile of laundry. We come to you, diagnose the fault and carry common parts so most repairs are done in a single visit.',
+  problems=[('Not spinning','Worn belts, motor brushes, faulty lid locks or out-of-balance loads.'),('Not draining','Blocked or failed drain pumps and kinked hoses.'),('Won\'t start','Door lock, control board or power supply faults.'),('Leaking water','Perished door seals, hoses or inlet valves.'),('Loud banging or noise','Worn bearings, shock absorbers or suspension springs.'),('Error codes','We read and fix the fault behind the code.')],
+  offered=['Drain pump replacement','Door lock and seal replacement','Bearing and drum repairs','Motor, belt and brush repairs','Inlet valve and hose replacement','Control board diagnostics'],
+  faqs=[('Do you repair both front and top loaders?','Yes, we repair front loaders, top loaders and washer-dryer combos from all major brands.'),('My washer stopped mid-cycle full of water. What should I do?','Turn it off at the wall, don\'t force the door, and call us. We can drain it safely and find the cause.')]),
+ dict(slug='dryer-repairs', name='Dryer Repairs', short='Dryer', icon='dryer', img=IMG+'2025/08/marchwood_washingmachine.jpg',
+  blurb='Dryers that won\'t heat, tumble or start, repaired fast so your laundry routine is back on track.',
+  h1='Dryer Repairs Across Canberra',
+  intro='Canberra winters make a working dryer essential. We repair vented, condenser and heat-pump dryers in your home, with an upfront quote before any work begins.',
+  problems=[('Dryer not heating','Failed elements, thermal fuses or thermostats.'),('Drum not turning','Broken drive belts, worn rollers or motor faults.'),('Won\'t start','Door switch, timer or control faults.'),('Takes too long to dry','Blocked lint paths, sensors or venting issues.'),('Squeaking or thumping','Worn drum bearings, rollers or idler pulleys.'),('Overheating or burning smell','Stop using it and call us. This needs checking promptly.')],
+  offered=['Heating element replacement','Thermal fuse and thermostat replacement','Drive belt and roller replacement','Door switch and timer repairs','Sensor and control diagnostics','Lint path and airflow servicing'],
+  faqs=[('Is a burning smell from my dryer dangerous?','It can be. Turn the dryer off at the wall, clean the lint filter and don\'t use it until it has been checked.'),('Do you repair heat-pump dryers?','Yes, along with vented and condenser dryers from all major brands.')]),
+ dict(slug='dishwasher-repairs', name='Dishwasher Repairs', short='Dishwasher', icon='dish', img=IMG+'2025/08/service-1.jpg',
+  blurb='Leaking, noisy, not draining or not cleaning properly? We\'ll have your dishwasher running like new.',
+  h1='Dishwasher Repairs Across Canberra',
+  intro='From dishes coming out dirty to water left in the bottom, we repair freestanding, built-in and integrated dishwashers in kitchens across Canberra.',
+  problems=[('Not draining','Blocked filters, drain pumps or hoses.'),('Not cleaning properly','Blocked spray arms, circulation pump or inlet faults.'),('Leaking','Worn door seals, hoses or a faulty float switch.'),('Not filling with water','Inlet valve or pressure switch faults.'),('Won\'t start','Door latch, control board or power faults.'),('Not drying','Heating element or rinse-aid dispenser problems.')],
+  offered=['Drain and circulation pump replacement','Door seal and latch repairs','Inlet valve replacement','Heating element replacement','Spray arm and filter servicing','Control board diagnostics'],
+  faqs=[('Why is there water in the bottom of my dishwasher?','Usually a blocked filter, drain hose or failed drain pump. Clean the filter first; if water still sits there, we can fix it.'),('Can you repair integrated dishwashers?','Yes. We repair built-in and fully integrated models as well as freestanding units.')]),
+ dict(slug='oven-repairs', name='Oven Repairs', short='Oven', icon='oven', img=IMG+'2025/08/oven-repair.jpg',
+  blurb='Gas and electric ovens and stoves repaired for safe, even cooking and reliable performance.',
+  h1='Oven & Stove Repairs Across Canberra',
+  intro='Whether your oven won\'t heat, cooks unevenly or a cooktop element has died, we repair electric and gas ovens and cooktops in your home across Canberra.',
+  problems=[('Oven not heating','Failed elements, thermostats or ignition faults.'),('Uneven cooking','Fan-forced motor, element or temperature sensor issues.'),('Element not working','Burnt-out bake, grill or cooktop elements.'),('Door won\'t close','Worn hinges or door seals letting heat escape.'),('Fan noisy or not spinning','Worn or failed fan motors.'),('Controls or timer faulty','Selector switches, clocks or control boards.')],
+  offered=['Bake, grill and fan element replacement','Thermostat and sensor replacement','Fan motor replacement','Door seal and hinge repairs','Selector switch and timer repairs','Cooktop element repairs'],
+  faqs=[('Do you repair gas ovens?','We repair gas and electric ovens. Any work on gas components is carried out in line with ACT requirements. Please mention it is a gas appliance when you book.'),('My oven takes forever to heat up. Is that a fault?','Often, yes. A slow-heating oven usually points to a failing element or thermostat, both of which are common, affordable repairs.')]),
+]
+
+BRANDS = ['Fisher & Paykel','Westinghouse','Electrolux','LG','Samsung','Bosch','Miele','Haier','Simpson','Hisense','Smeg','Asko']
+
+REVIEWS = [
+ ('Karen T.','Fyshwick','Absolutely fantastic service! My washing machine broke down, and they had it fixed the same day. Professional, friendly, and affordable – highly recommended!'),
+ ('James L.','Narrabundah','I\'ve used Fyshwick Appliances Repair twice now—once for my fridge and once for the oven. Both times, they arrived on time, knew exactly what the problem was, and fixed it quickly.'),
+ ('Melissa R.','Kingston','Reliable and honest service. They explained everything clearly and didn\'t charge a cent more than quoted. Will definitely call them again if anything else breaks!'),
+]
+
+DISTRICTS = [
+ ('Inner South','Our home turf around Fyshwick and the surrounding suburbs.',['Fyshwick','Kingston','Barton','Griffith','Narrabundah','Red Hill','Forrest','Deakin','Yarralumla','Symonston']),
+ ('Inner North','Older homes and apartments across the inner north.',['Braddon','Turner','O\'Connor','Dickson','Ainslie','Lyneham','Watson','Hackett','Downer','Campbell']),
+ ('Belconnen','From Aranda to Macgregor and everywhere between.',['Belconnen','Bruce','Aranda','Cook','Kaleen','Giralang','Page','Scullin','Macquarie','Holt']),
+ ('Gungahlin','Canberra\'s fast-growing northern suburbs.',['Gungahlin','Franklin','Harrison','Ngunnawal','Nicholls','Amaroo','Forde','Bonner','Casey','Crace']),
+ ('Woden & Weston Creek','Established family suburbs in the south-west.',['Woden','Phillip','Curtin','Garran','Hughes','Mawson','Pearce','Weston','Holder','Duffy']),
+ ('Tuggeranong & Molonglo','Southern suburbs and the new Molonglo Valley.',['Tuggeranong','Wanniassa','Kambah','Kaleen','Greenway','Calwell','Gordon','Coombs','Wright','Denman Prospect']),
+]
+# fix duplicate in Tuggeranong list
+DISTRICTS[5] = ('Tuggeranong & Molonglo','Southern suburbs and the new Molonglo Valley.',['Tuggeranong','Wanniassa','Kambah','Greenway','Calwell','Gordon','Isabella Plains','Coombs','Wright','Denman Prospect'])
+
+GENERAL_FAQS = [
+ ('How much does an appliance repair cost?', ['Every job is different, so we diagnose the fault first and give you an upfront quote before any repair work starts. There are no hidden fees, and you decide whether to go ahead.', 'Call us on '+PHONE+' and describe the problem; we can often give you a good idea of likely costs over the phone.']),
+ ('How quickly can you come out?', ['Same-day and next-day bookings are often available, depending on where you are and how busy the day is. Call early in the day for the best chance of a same-day visit.']),
+ ('Do your repairs come with a warranty?', ['Yes. Our repair work is backed by a service warranty for your peace of mind. We\'ll explain exactly what is covered when we quote the job.']),
+ ('Which brands do you repair?', ['We service all major appliance brands sold in Australia, including Fisher & Paykel, Westinghouse, Electrolux, LG, Samsung, Bosch, Miele, Haier, Simpson and more. Not sure about yours? Just ask.']),
+ ('Which areas do you cover?', ['We are a mobile service covering all of Canberra: the Inner North and South, Belconnen, Gungahlin, Woden, Weston Creek, Tuggeranong and Molonglo.']),
+ ('How do I book a repair?', ['Call us on '+PHONE+' ('+HOURS+') or send a quote request through our website. Tell us the appliance, brand and what it\'s doing, and we\'ll arrange a time that suits you.']),
+ ('Do I need to bring my appliance to you?', ['No. We are fully mobile and come to your home or business with tools and common parts, so most repairs are completed on-site in one visit.']),
+ ('Do you work for landlords and property managers?', ['Yes. We regularly help landlords, tenants and property managers. We can liaise directly with tenants for access and send the invoice to the owner or agency.']),
+]
+
+NAV = [('index.html','Home'),('about.html','About Us'),('services.html','Our Services'),('service-areas.html','Service Areas'),('reviews.html','Reviews'),('faqs.html','FAQs'),('contact.html','Contact')]
+
+def header(active):
+    items = []
+    for href, label in NAV:
+        cur = ' aria-current="page"' if href == active else ''
+        if href == 'services.html':
+            sub = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
+            items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label}</a><ul class="sub">{sub}</ul></li>')
+        else:
+            items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></div>
+<header class="header"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><span class="logo-mark">{LOGO_SVG}</span><span class="logo-text">Fyshwick Appliances<small>Repair · Canberra</small></span></a>
+<nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
+<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="contact.html#quote">Request a Quote</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+</div></header>'''
+
+def footer():
+    svcs = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
+    return f'''<footer class="footer"><div class="wrap"><div class="foot-grid">
+<div><a class="logo" href="index.html"><span class="logo-mark">{LOGO_SVG}</span><span class="logo-text">Fyshwick Appliances<small>Repair · Canberra</small></span></a>
+<p>Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p>
+<a class="btn btn-primary" href="{TEL}">{ic("phone")} {PHONE}</a></div>
+<div><h4>Services</h4><ul>{svcs}</ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Get in touch</h4><ul class="foot-contact">
+<li>{ic("phone")}<a href="{TEL}">{PHONE}</a></li>
+<li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li>{ic("clock")}<span>{HOURS}</span></li>
+<li>{ic("pin")}<span>Mobile service across all Canberra districts, ACT</span></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
+<div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
+<script src="assets/js/main.js"></script>'''
+
+def business_schema():
+    return {
+      "@context":"https://schema.org","@type":"HomeAndConstructionBusiness","additionalType":"https://schema.org/LocalBusiness",
+      "name":"Fyshwick Appliances Repair","url":BASE_URL,"telephone":"+61401756670","email":EMAIL,
+      "description":"Mobile appliance repairs across Canberra: fridges, freezers, washing machines, dryers, dishwashers and ovens.",
+      "address":{"@type":"PostalAddress","addressLocality":"Canberra","addressRegion":"ACT","addressCountry":"AU"},
+      "areaServed":[{"@type":"City","name":"Canberra"}]+[{"@type":"Place","name":d[0]+", Canberra"} for d in DISTRICTS],
+      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"17:00"}],
+      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Appliance repair services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s["name"]}} for s in SERVICES]}
+    }
+
+def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
+    schemas = [business_schema()] + (extra_schema or [])
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
+    canon = BASE_URL + ('' if fname == 'index.html' else fname)
+    og = og_img or IMG+'2025/08/washing-machine-repairs-mobile.webp'
+    doc = f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{og}"><meta property="og:locale" content="en_AU">
+<meta name="theme-color" content="#142D46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142D46'/%3E%3Cpath d='M20.5 5.5a7 7 0 0 0-8.6 8.9L4.6 21.7a2.6 2.6 0 0 0 3.7 3.7l7.3-7.3a7 7 0 0 0 8.9-8.6l-4 4-3.4-.6-.6-3.4z' fill='%23F28C28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+{ld}
+</head>
+<body>
+{header(active)}
+<main id="main">
+{body}
+</main>
+{footer()}
+</body>
+</html>
+'''
+    with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
+        f.write(doc)
+
+# ---------- reusable sections ----------
+def trustbar():
+    items = [('award','30+ Years Experience','Decades of hands-on repairs'),('van','Mobile Service','We come to your home'),('layers','All Major Brands','Local & imported models'),('tag','Upfront Quotes','No hidden fees, ever')]
+    return '<div class="trustbar"><div class="wrap"><div class="trust-grid reveal">' + ''.join(f'<div class="trust-item"><span class="ic">{ic(i)}</span><div><b>{t}</b><span>{s}</span></div></div>' for i,t,s in items) + '</div></div></div>'
+
+def service_cards(exclude=None):
+    cards = []
+    for s in SERVICES:
+        if s['slug'] == exclude: continue
+        cards.append(f'''<a class="svc reveal" href="{s["slug"]}.html"><div class="svc-img"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy" width="600" height="375"><span class="chip">{ic(s["icon"])}</span></div><div class="svc-body"><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="more">Learn more {ic("arrow")}</span></div></a>''')
+    return '<div class="grid-3">' + ''.join(cards) + '</div>'
+
+def services_section():
+    return f'''<section class="section alt" id="services"><div class="wrap">
+<div class="sec-head center reveal"><span class="eyebrow">Our services</span><h2>Repairs for the appliances you rely on every day</h2><p>From the fridge to the laundry, our technicians repair all major household appliances in your home, with parts carried in the van for faster fixes.</p></div>
+{service_cards()}
+</div></section>'''
+
+def about_section():
+    return f'''<section class="section" id="about"><div class="wrap grid-2">
+<div class="about-media reveal"><div class="main"><img src="{IMG}2025/08/washing-machine-repair-Fyshwick.webp" alt="Fyshwick Appliances Repair technician repairing a washing machine in a Canberra home" loading="lazy"></div><div class="years"><b>30+</b><span>years repairing<br>Canberra appliances</span></div></div>
+<div class="about-copy reveal"><span class="eyebrow">About us</span><h2>A local repair business Canberra has trusted for decades</h2>
+<p style="margin-top:18px">Fyshwick Appliances Repair is led by Bill, who has been fixing household appliances for more than 30 years. Together with our small team of experienced technicians, we look after homes, rentals and businesses right across Canberra.</p>
+<p>We\'re a mobile service, so there\'s no lugging a washing machine to a workshop. We arrive fully equipped, explain the fault in plain language, give you an honest quote and get the job done properly.</p>
+<ul class="checks"><li>{tick()}Experienced, professional technicians</li><li>{tick()}Honest advice: repair or replace</li><li>{tick()}Respect for your home</li><li>{tick()}Work backed by a service warranty</li></ul>
+<div class="signoff"><span class="av">B</span><div><b>Bill</b><small>Owner &amp; lead technician, Fyshwick Appliances Repair</small></div><a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a></div>
+</div></div></section>'''
+
+def why_section():
+    items = [('award','30+ years experience','Three decades of fixing appliances means we\'ve seen most faults before, and know how to fix them right the first time.'),
+             ('home','Convenient in-home service','We come to you anywhere in Canberra, with tools and common parts on board, so most repairs are finished in one visit.'),
+             ('tag','Honest, upfront quotes','You\'ll know the cost before we start. No hidden fees, no surprises, and no pressure to go ahead.'),
+             ('shield','Reliable workmanship','Quality parts, careful work and a service warranty on our repairs, so your appliance keeps running.')]
+    cards = ''.join(f'<div class="why reveal"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for i,t,d in items)
+    return f'''<section class="section dark"><div class="wrap">
+<div class="sec-head reveal"><span class="eyebrow">Why choose us</span><h2>The repairer you can confidently invite into your home</h2></div>
+<div class="grid-4">{cards}</div></div></section>'''
+
+def steps_section():
+    st = [('Contact us','Call or send a quote request with your appliance, brand and the problem. Photos help.'),
+          ('Diagnosis & quote','We find the fault and give you a clear, upfront price before any work starts.'),
+          ('Schedule the repair','Pick a time that suits. Same-day and next-day visits are often available.'),
+          ('Repair complete','We fix and test your appliance on-site, clean up, and back the work with a warranty.')]
+    return '<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">How it works</span><h2>Getting your appliance fixed is simple</h2></div><div class="steps">' + ''.join(f'<div class="step reveal"><h3>{t}</h3><p>{d}</p></div>' for t,d in st) + '</div></div></section>'
+
+def gallery_section():
+    g = [(IMG+'2025/08/washing-machine-repairs-mobile.webp','Washing machine repair','On-site, Canberra'),
+         (IMG+'2025/08/service-1.jpg','Dishwasher repair','In-home service'),
+         (IMG+'2025/08/oven-repair.jpg','Oven repair','Electric oven'),
+         (IMG+'2025/08/fridge-repair51.webp','Freezer repair','Temperature fault'),
+         (IMG+'2025/08/marchwood_washingmachine.jpg','Laundry appliances','Washer & dryer')]
+    figs = ''.join(f'<figure class="reveal"><img src="{s}" alt="{t} completed by Fyshwick Appliances Repair" loading="lazy"><figcaption>{t}<small>{c}</small></figcaption></figure>' for s,t,c in g)
+    return f'<section class="section"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Recent repair work</span><h2>Real repairs in real Canberra homes</h2><p>A look at some of the appliances we\'ve been working on lately.</p></div><div class="gallery">{figs}</div></div></section>'
+
+def reviews_block(cta=True):
+    cards = ''.join(f'<div class="review reveal"><span class="stars" style="color:var(--orange)">{ic("quote")}</span><blockquote>{html.escape(t)}</blockquote><div class="who"><span class="av">{n[0]}</span><div><b>{n}</b><small>{s}, ACT</small></div></div></div>' for n,s,t in REVIEWS)
+    g = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+    c = f'<div class="reviews-cta reveal"><span class="g-logo">{g} See what Canberra customers say about us on Google</span><a class="btn btn-navy" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></div>' if cta else ''
+    return f'<div class="grid-3">{cards}</div>{c}'
+
+def reviews_section():
+    return f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Customer reviews</span><h2>What our customers say</h2></div>{reviews_block()}</div></section>'
+
+def areas_section():
+    sub = []
+    for d in DISTRICTS: sub += d[2][:4]
+    lis = ''.join(f'<li>{ic("pin")}{s}</li>' for s in sub)
+    return f'''<section class="section"><div class="wrap grid-2">
+<div class="reveal"><span class="eyebrow">Service areas</span><h2>Mobile appliance repairs right across Canberra</h2><p style="margin:16px 0 26px">From Gungahlin to Tuggeranong, we bring the workshop to your door. Here are just some of the suburbs we visit every week.</p><ul class="areas">{lis}</ul><a class="btn btn-outline" style="margin-top:28px" href="service-areas.html">View all service areas</a></div>
+<div class="map-card reveal"><iframe title="Map of Canberra service area" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div>
+</div></section>'''
+
+def faq_html(items):
+    out = []
+    for q, a in items:
+        ans = ''.join(f'<p>{x}</p>' for x in (a if isinstance(a, list) else [a]))
+        out.append(f'<details class="reveal"><summary>{q}</summary><div class="ans">{ans}</div></details>')
+    return '<div class="faq">' + ''.join(out) + '</div>'
+
+def faq_schema(items):
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":' '.join(a if isinstance(a,list) else [a])}} for q,a in items]}
+
+def quote_form(preselect=None):
+    opts = ''.join(f'<option{" selected" if s["name"]==preselect else ""}>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
+    return f'''<form class="form" novalidate>
+<div><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+<div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+<div><label for="q-suburb">Suburb</label><input id="q-suburb" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="q-app">Appliance</label><select id="q-app" name="appliance" required><option value="">Select appliance</option>{opts}</select></div>
+<div><label for="q-brand">Brand (if known)</label><input id="q-brand" name="brand" placeholder="e.g. Fisher &amp; Paykel"></div>
+<div class="full"><label for="q-msg">What\'s the problem?</label><textarea id="q-msg" name="message" placeholder="e.g. Washing machine won\'t drain and shows error E21"></textarea></div>
+<p class="note full">Have photos of the appliance or error code? Attach them to the email that opens, or text them to <a href="sms:+61401756670">{PHONE}</a>.</p>
+<div class="full"><button class="btn btn-primary" type="submit">Request my quote {ic("arrow")}</button></div>
+<p class="form-ok full" role="status">Thanks! Your email app should open with your details ready to send. Prefer to talk? Call {PHONE}.</p>
+</form>'''
+
+def quote_section(preselect=None, sid='quote'):
+    return f'''<section class="section" id="{sid}"><div class="wrap"><div class="quote-wrap reveal">
+<div class="quote-info"><span class="eyebrow">Get a quote</span><h2>Appliance playing up? Let\'s get it fixed.</h2><p>Call for the fastest response, or send a few details and we\'ll get back to you within one business day with a time and an upfront quote.</p>
+<ul class="contact-list"><li><span class="ic">{ic("phone")}</span><div><small>Call us</small><a href="{TEL}">{PHONE}</a></div></li><li><span class="ic">{ic("mail")}</span><div><small>Email</small><a href="mailto:{EMAIL}" style="font-size:.92rem">{EMAIL}</a></div></li><li><span class="ic">{ic("clock")}</span><div><small>Hours</small><span>{HOURS}</span></div></li></ul></div>
+<div class="quote-form"><h3 style="margin-bottom:20px">Request a quote</h3>{quote_form(preselect)}</div>
+</div></div></section>'''
+
+def cta_band(text='Need an appliance repaired today?', sub='Same-day and next-day bookings are often available across Canberra.'):
+    return f'<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>{text}</h2><p>{sub}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" style="border-color:#fff" href="contact.html#quote">Request a Quote</a></div></div></div></section>'
+
+def page_hero(h1, p, crumbs, bg=None, ctas=True):
+    cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
+    bgd = f'<div class="bg" style="background-image:url(\'{bg}\')"></div>' if bg else ''
+    ct = f'<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-ghost" href="contact.html#quote">Request a Quote</a></div>' if ctas else ''
+    return f'<section class="page-hero">{bgd}<div class="wrap">{cr}<h1>{h1}</h1><p>{p}</p>{ct}</div></section>'
+
+def crumb_schema(trail):
+    items = [{"@type":"ListItem","position":1,"name":"Home","item":BASE_URL}]
+    for i,(n,u) in enumerate(trail,2): items.append({"@type":"ListItem","position":i,"name":n,"item":BASE_URL+u})
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":items}
+
+# ---------- pages ----------
+def home():
+    hero = f'''<section class="hero"><div class="hero-bg" style="background-image:url('{IMG}2025/08/service-maintenance-worker-repairing-v1.webp')"></div><div class="wrap">
+<div><span class="badge-pill"><b>30+ YEARS</b> Canberra\'s mobile appliance specialists</span>
+<h1>Reliable Appliance Repairs <em>Across Canberra</em></h1>
+<p class="lead">Over 30 years of experience fixing fridges, washing machines, dryers, dishwashers and ovens, repaired in your home by technicians you can trust.</p>
+<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now · {PHONE}</a><a class="btn btn-ghost" href="#quote">Request a Quote</a></div>
+<ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
+<div class="hero-photo"><img src="{IMG}2025/08/washing-machine-repairs-mobile.webp" alt="Technician carrying out an in-home washing machine repair in Canberra" fetchpriority="high"><div class="float"><span class="num">30+</span><p>Years of trusted, in-home appliance repairs across Canberra</p></div></div>
+</div></section>'''
+    body = hero + trustbar() + services_section() + about_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
+        f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
+        quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
+    page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
+         'Reliable in-home appliance repairs across Canberra. 30+ years experience repairing fridges, freezers, washing machines, dryers, dishwashers & ovens. Upfront quotes. Call 0401 756 670.',
+         body, 'index.html', [faq_schema(GENERAL_FAQS[:6])])
+
+def about():
+    body = page_hero('Local appliance repair experts, for over 30 years','Meet Bill and the team behind Fyshwick Appliances Repair: Canberra\'s mobile appliance repair specialists.',[('About Us',None)], IMG+'2025/08/appliances-repairs.jpg')
+    body += about_section().replace('<a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a>','')
+    body += f'''<section class="section alt"><div class="wrap grid-2">
+<div class="reveal"><span class="eyebrow">How we work</span><h2>Straightforward, honest service</h2>
+<p style="margin-top:16px">We started out with a simple idea that still guides us today: turn up when we say we will, tell people the truth about their appliance, and fix it properly. That approach has kept Canberra households calling us back for over three decades.</p>
+<p style="margin-top:14px">Because we\'re mobile, our vans are set up as workshops on wheels. We carry tools and commonly needed parts for all major brands so most jobs are diagnosed and repaired in a single visit, with no need to take your appliance anywhere.</p>
+<p style="margin-top:14px">If a repair doesn\'t make financial sense, we\'ll say so. We\'d rather give you honest advice than sell you a repair you don\'t need.</p></div>
+<div class="reveal"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Range of household appliances repaired by Fyshwick Appliances Repair" style="border-radius:22px;width:100%" loading="lazy"></div>
+</div></section>''' + why_section() + steps_section() + reviews_section() + cta_band()
+    page('about.html','About Us | 30+ Years of Appliance Repairs in Canberra | Fyshwick Appliances Repair',
+         'Meet Bill and the team at Fyshwick Appliances Repair: experienced, mobile appliance technicians serving Canberra homes and businesses for over 30 years.',
+         body,'about.html',[crumb_schema([('About Us','about.html')])])
+
+def services():
+    body = page_hero('Appliance repair services in Canberra','In-home repairs for all major household appliances and brands, with upfront quotes and a service warranty.',[('Our Services',None)], IMG+'2025/08/service-3.jpg')
+    body += f'<section class="section alt"><div class="wrap">{service_cards()}</div></section>'
+    body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div></div></section>'
+    body += steps_section() + cta_band()
+    page('services.html','Appliance Repair Services Canberra | Fridge, Washer, Dryer, Oven | Fyshwick Appliances Repair',
+         'Mobile repairs for fridges, freezers, washing machines, dryers, dishwashers and ovens across Canberra. All major brands. Upfront quotes. Call 0401 756 670.',
+         body,'services.html',[crumb_schema([('Our Services','services.html')])])
+
+def service_page(s):
+    probs = ''.join(f'<div class="problem reveal"><span class="ic">{ic("alert")}</span><div><b>{t}</b><span>{d}</span></div></div>' for t,d in s['problems'])
+    offered = ''.join(f'<li>{tick()}{o}</li>' for o in s['offered'])
+    faqs = s['faqs'] + [GENERAL_FAQS[0], GENERAL_FAQS[2]]
+    others = ''.join(f'<li><a href="{o["slug"]}.html">{o["name"]} <span>→</span></a></li>' for o in SERVICES if o['slug'] != s['slug'])
+    main = f'''<div class="svc-main">
+<div class="reveal"><div class="lead-img"><img src="{s["img"]}" alt="{s["short"]} repair in a Canberra home by Fyshwick Appliances Repair" loading="eager"></div>
+<h2 style="margin-top:36px">Expert {s["short"].lower()} repairs at your door</h2><p>{s["intro"]}</p></div>
+<div><h2 class="reveal">Common {s["short"].lower()} problems we fix</h2><div class="problems">{probs}</div></div>
+<div class="reveal"><h2>{s["short"]} repair services</h2><ul class="svc-list">{offered}</ul></div>
+<div class="reveal"><h2>Brands we service</h2><p style="margin-bottom:18px">We repair all major {s["short"].lower()} brands sold in Australia, including:</p><div class="brands">{"".join(f"<span>{b}</span>" for b in BRANDS[:10])}</div></div>
+<div class="reveal"><h2>Why Canberra chooses us</h2><ul class="checks"><li>{tick()}30+ years of repair experience</li><li>{tick()}We come to you, Canberra-wide</li><li>{tick()}Upfront quotes, no hidden fees</li><li>{tick()}Service warranty on repairs</li><li>{tick()}Same &amp; next-day bookings (when available)</li><li>{tick()}Parts carried for faster fixes</li></ul></div>
+</div>'''
+    side = f'''<aside class="side-card"><h3>Need a {s["short"].lower()} repair?</h3><p>Talk to an experienced technician now. We\'ll give you an honest assessment and an upfront quote.</p><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" href="#quote">Request a Quote</a><p style="margin:18px 0 0;font-size:.85rem">{HOURS}</p><ul class="other-svcs">{others}</ul></aside>'''
+    body = page_hero(s['h1'], s['blurb'], [('Our Services','services.html'),(s['name'],None)], s['img'])
+    body += f'<section class="section"><div class="wrap svc-layout">{main}{side}</div></section>'
+    body += f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Reviews</span><h2>Trusted by Canberra households</h2></div>{reviews_block()}</div></section>'
+    body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>{s["short"]} repair questions</h2></div>{faq_html(faqs)}</div></section>'
+    body += quote_section(s['name'])
+    svc_schema = {"@context":"https://schema.org","@type":"Service","serviceType":s['name'],"name":s['h1'],"description":s['intro'],
+                  "provider":{"@type":"LocalBusiness","name":"Fyshwick Appliances Repair","telephone":"+61401756670","url":BASE_URL},
+                  "areaServed":{"@type":"City","name":"Canberra"}}
+    page(s['slug']+'.html', f'{s["name"]} Canberra | Mobile {s["short"]} Repair | Fyshwick Appliances Repair',
+         f'{s["short"]} repairs at your home across Canberra. {s["problems"][0][0]}, {s["problems"][1][0].lower()} and more. 30+ years experience, all major brands, upfront quotes. Call {PHONE}.',
+         body,'services.html',[svc_schema, faq_schema(faqs), crumb_schema([('Our Services','services.html'),(s['name'],s['slug']+'.html')])], s['img'])
+
+def areas():
+    cards = ''.join(f'<div class="district reveal"><h3>{n}</h3><p>{d}</p><div class="tags">{"".join(f"<span>{x}</span>" for x in subs)}</div></div>' for n,d,subs in DISTRICTS)
+    body = page_hero('Appliance repairs in every corner of Canberra','We\'re a fully mobile service. Wherever you are in the ACT, our technicians come to you.',[('Service Areas',None)])
+    body += f'<section class="section alt"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Where we work</span><h2>Canberra districts we cover</h2><p>Don\'t see your suburb? We almost certainly still cover it. Call {PHONE} to check.</p></div><div class="districts">{cards}</div></div></section>'
+    body += f'''<section class="section"><div class="wrap grid-2"><div class="reveal"><span class="eyebrow">Mobile service</span><h2>Why mobile repairs make sense</h2><p style="margin-top:16px">Large appliances are heavy, awkward and often plumbed in. Rather than you organising a trailer, we bring the tools and parts to your home, diagnose the fault where the appliance lives and fix it on the spot whenever possible.</p><ul class="checks" style="grid-template-columns:1fr"><li>{tick()}No need to disconnect or transport your appliance</li><li>{tick()}Most repairs completed in one visit</li><li>{tick()}Ideal for tenants, landlords and property managers</li></ul><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call {PHONE}</a></div><div class="map-card reveal"><iframe title="Map of Canberra" loading="lazy" src="https://maps.google.com/maps?q=Canberra%20ACT&z=10&output=embed"></iframe></div></div></section>'''
+    body += cta_band()
+    page('service-areas.html','Service Areas | Appliance Repairs Across Canberra Suburbs | Fyshwick Appliances Repair',
+         'Mobile appliance repairs across all Canberra districts: Inner South, Inner North, Belconnen, Gungahlin, Woden, Weston Creek, Tuggeranong & Molonglo.',
+         body,'service-areas.html',[crumb_schema([('Service Areas','service-areas.html')])])
+
+def reviews():
+    body = page_hero('What our customers say','Canberra households have trusted us with their appliances for over 30 years. Here\'s what some of them have to say.',[('Reviews',None)])
+    body += f'<section class="section alt"><div class="wrap">{reviews_block()}</div></section>' + cta_band('Ready to join our happy customers?')
+    page('reviews.html','Customer Reviews | Fyshwick Appliances Repair Canberra',
+         'Read reviews from Canberra customers of Fyshwick Appliances Repair: reliable, honest, in-home appliance repairs.',
+         body,'reviews.html',[crumb_schema([('Reviews','reviews.html')])])
+
+def faqs():
+    body = page_hero('Frequently asked questions','Everything you need to know about booking an appliance repair with us.',[('FAQs',None)])
+    body += f'<section class="section alt"><div class="wrap">{faq_html(GENERAL_FAQS)}</div></section>' + cta_band('Still have a question?','Give us a call. We\'re happy to help.')
+    page('faqs.html','FAQs | Appliance Repair Costs, Warranty & Booking | Fyshwick Appliances Repair',
+         'Answers to common questions about appliance repair costs, availability, warranty, brands serviced, areas covered and booking with Fyshwick Appliances Repair in Canberra.',
+         body,'faqs.html',[faq_schema(GENERAL_FAQS), crumb_schema([('FAQs','faqs.html')])])
+
+def contact():
+    body = page_hero('Contact us','Call for the fastest response, or request a quote online. We\'ll get back to you within one business day.',[('Contact',None)], ctas=False)
+    body += quote_section() + areas_section()
+    page('contact.html','Contact Us | Request an Appliance Repair Quote | Fyshwick Appliances Repair',
+         'Contact Fyshwick Appliances Repair on 0401 756 670 or request a quote online for mobile appliance repairs anywhere in Canberra.',
+         body,'contact.html',[crumb_schema([('Contact','contact.html')])])
+
+def notfound():
+    body = page_hero('Page not found','Sorry, we couldn\'t find that page. Try one of our services below or give us a call.',[('404',None)])
+    body += f'<section class="section alt"><div class="wrap">{service_cards()}</div></section>'
+    page('404.html','Page not found | Fyshwick Appliances Repair', 'Page not found.', body)
+
+def extras():
+    pages = ['index.html','about.html','services.html'] + [s['slug']+'.html' for s in SERVICES] + ['service-areas.html','reviews.html','faqs.html','contact.html']
+    urls = ''.join(f'<url><loc>{BASE_URL}{"" if p=="index.html" else p}</loc></url>' for p in pages)
+    open(os.path.join(OUT,'sitemap.xml'),'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n')
+    open(os.path.join(OUT,'.nojekyll'),'w').write('')
+
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    home(); about(); services()
+    for s in SERVICES: service_page(s)
+    areas(); reviews(); faqs(); contact(); notfound(); extras()
+    print('built', sorted(os.listdir(OUT)))
