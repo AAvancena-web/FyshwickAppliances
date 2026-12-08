@@ -400,7 +400,7 @@ img.rv-av{object-fit:cover;display:block;background:var(--line)}
 .rv-link svg{width:14px;height:14px}
 /* service tiles */
 .svc-tiles-sec{padding:96px 0 0;background:#fff}
-.svc-tiles-sec .sec-head{margin-bottom:48px}
+.svc-tiles-sec .sec-head{margin-bottom:48px;max-width:none}
 .svc-tiles-page{padding:0}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr)}
 .tile{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--navy);isolation:isolate}
