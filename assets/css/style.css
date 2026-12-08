@@ -3,7 +3,7 @@
   --char:#263442;--white:#fff;--muted:#5d6b79;--line:#e3e8ee;
   --radius:14px;--radius-lg:22px;--shadow:0 10px 30px -12px rgba(20,45,70,.25);
   --head:'Manrope',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
-  --wrap:1200px;
+  --wrap:1320px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -345,11 +345,18 @@ html,body{overflow-x:clip}
   .head-phone .txt{display:block}
 }
 @media (max-width:640px){.head-phone .txt{display:none}}
-.header .wrap{max-width:1380px}
 .logo-text{white-space:nowrap}
 /* hero: full-bleed photo + quote form */
 .hero-bg{opacity:1;background-position:center 30%}
-.hero::after{background:linear-gradient(90deg,rgba(20,45,70,.92) 0%,rgba(20,45,70,.7) 42%,rgba(20,45,70,.45) 100%)}
+.hero::after{background:linear-gradient(90deg,rgba(20,45,70,.92) 0%,rgba(20,45,70,.8) 40%,rgba(20,45,70,.35) 60%,rgba(20,45,70,.45) 100%)}
+@media (min-width:981px){.hero-bg{left:-10%;right:auto;width:115%}}
+.nav a{padding:10px 10px}
+.logo-img{height:54px;width:auto;display:block}
+.footer .logo-img{height:56px}
+@media (max-width:640px){.logo-img{height:44px}}
+.header .wrap{gap:16px}
+.head-cta{gap:12px}
+@media (max-width:1320px){.nav a{padding:10px 7px;font-size:.92rem}.logo-text{font-size:1rem}}
 .hero .wrap{grid-template-columns:1.1fr .9fr;padding-top:84px;padding-bottom:112px}
 .hero-card{border-top:5px solid var(--orange)}
 .hero-card .form{gap:12px}
