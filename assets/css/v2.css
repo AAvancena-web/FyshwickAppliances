@@ -800,3 +800,6 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
   .rv{opacity:1;transform:none}
   .v-hero h1 .w>span{transform:none}
 }
+
+/* service areas: align with other full-width sections */
+.ar-grid{max-width:none}
