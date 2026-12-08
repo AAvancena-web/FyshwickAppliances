@@ -35,5 +35,15 @@
       map.title='Map of '+btn.getAttribute('data-q')+', Canberra';
     });
   });
+  // homepage-style "Book A Repair" form (inner-page banners) -> email
+  document.querySelectorAll('form.v-q').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();if(!f.reportValidity())return;
+      var d=new FormData(f),lines=[];
+      ['name','phone','suburb','appliance','message'].forEach(function(k){var v=d.get(k);if(v)lines.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+v);});
+      window.location.href='mailto:bill@fyshwickappliancesrepair.com.au?subject='+encodeURIComponent('Repair quote request - '+(d.get('appliance')||'Appliance')+' - '+(d.get('suburb')||'Canberra'))+'&body='+encodeURIComponent(lines.join('\n')+'\n\n(Photos can be attached to this email or texted to 0401 756 670.)');
+      var ok=f.querySelector('.ok');if(ok)ok.style.display='block';
+    });
+  });
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
