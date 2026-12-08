@@ -504,12 +504,20 @@ def home_v2():
              ('We come to you', 'Pick a time that suits. Same-day and next-day visits are often available across Canberra.'),
              ('Fixed, tested, warrantied', 'We repair and test your appliance on-site, clean up after ourselves and back the work with a service warranty.')]
     steps_html = ''.join(f'<div class="stp" data-n="{i + 1}"><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(steps))
+    why = [('wrench', 'Professional Technicians', 'Our experienced, certified technicians deliver expert repairs with attention to detail.'),
+           ('award', 'Competitive Services', 'High-quality repairs at fair prices, with no hidden fees and no surprises.'),
+           ('clock', 'Fast Turnaround', 'We aim to complete most repairs on the spot, minimising downtime for your appliances.'),
+           ('home', 'Trustworthy', 'We show up on time, communicate clearly, and treat your home with respect.'),
+           ('shield', 'Warranty on Repairs', 'All work is backed by a service warranty for your peace of mind.'),
+           ('tag', 'Flexible Pricing', 'We offer transparent, flexible pricing options to suit your needs and budget.')]
+    why_items = [f'<button class="wy-item" type="button" aria-expanded="false"><i>{ic(k)}</i><span><b>{t}</b><small>{d}</small></span></button>' for k, t, d in why]
+    why_l, why_r = ''.join(why_items[:3]), ''.join(why_items[3:])
     logos = [('fisher-paykel', 'Fisher & Paykel'), ('westinghouse', 'Westinghouse'), ('electrolux', 'Electrolux'), ('samsung', 'Samsung'), ('bosch', 'Bosch'), ('lg', 'LG'), ('miele', 'Miele'), ('siemens', 'Siemens'), ('asko', 'Asko'), ('whirlpool', 'Whirlpool'), ('panasonic', 'Panasonic'), ('technika', 'Technika')]
     logo_set = ''.join(f'<span class="bl bl-{k}" role="img" aria-label="{n}"></span>' for k, n in logos)
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <header class="v-nav px"><a class="logo" href="home-v2.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="about.html#why-us">Why Us?</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+<ul class="v-links"><li><a href="home-v2.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="index.html#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
@@ -556,14 +564,14 @@ def home_v2():
 <div class="st rv"><b><span>1,958</span><em>+</em></b><span>Dryers fixed</span></div>
 </div></section>
 
-<section class="v-problems px" id="problems">
-<span class="kick rv">Problems we fix</span>
-<h2 class="mid rv">Whatever it's doing,<br>we've seen it before.</h2>
-<p class="lead rv">Tap a problem to see how we sort it out.</p>
-<div class="pb-stage">
-<div class="pb-col l">{"".join(pills_l)}</div>
-<div class="pb-device rv"><div class="pb-screen">{"".join(cards)}</div></div>
-<div class="pb-col r">{"".join(pills_r)}</div>
+<section class="v-why px" id="why-us">
+<span class="kick rv">Why choose us</span>
+<h2 class="mid rv">Great reasons<br>to hire us.</h2>
+<p class="lead rv">Tap a reason to see what it means for you.</p>
+<div class="wy-stage">
+<div class="wy-col l">{why_l}</div>
+<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/08/man_shape_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully equipped service vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
+<div class="wy-col r">{why_r}</div>
 </div></section>
 
 <section class="v-hs" id="services"><div class="hs-sticky">
