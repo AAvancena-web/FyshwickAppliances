@@ -686,6 +686,11 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
 .tt-tip{left:auto;right:72px;transform:translateX(6px)}
 @media (min-width:901px){.cf-bottom{padding-left:0;padding-right:84px}}
 @media (max-width:900px){.to-top{left:auto;right:14px}}
+/* contact: full width (aligned with header) + banner-style form */
+.v-ct .ct-grid{max-width:none;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr)!important;gap:clamp(24px,4vw,64px)}
+.v-ct .ct-info{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.v-ct .ct-hf{margin:0;max-width:none;justify-self:stretch}
+@media (max-width:800px){.v-ct .ct-grid{grid-template-columns:1fr!important}}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
