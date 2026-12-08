@@ -22,10 +22,10 @@ p{color:var(--muted)}
 .section.dark h2,.section.dark h3{color:#fff}
 .section.dark p{color:#b5c3d1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 .8rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--orange)}
+
 .sec-head{max-width:680px;margin-bottom:52px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-head.center .eyebrow::before{display:none}
+
 .sec-head p{margin-top:14px;font-size:1.08rem}
 .skip{position:absolute;left:-999px;top:0;background:var(--orange);color:#fff;padding:10px 16px;z-index:999}
 .skip:focus{left:10px;top:10px}
