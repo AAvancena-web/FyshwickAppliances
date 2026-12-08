@@ -417,6 +417,24 @@ img.rv-av{object-fit:cover;display:block;background:var(--line)}
 .tile:hover .tile-reveal,.tile:focus-visible .tile-reveal{grid-template-rows:1fr;opacity:1}
 .tile-reveal p{color:#e6edf3;font-size:1rem;line-height:1.6;margin-top:18px}
 .tile-more{display:inline-block;margin-top:22px;padding:11px 6px;border-top:1px solid rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.8);font:600 .82rem var(--head);letter-spacing:.22em;text-transform:uppercase;color:#fff}
+/* service tiles v2: mosaic (matches home-v2) */
+.mo-t{position:relative;aspect-ratio:4/3.4;overflow:hidden;color:#fff;text-decoration:none;background:var(--navy)}
+.mo-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.mo-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,54,.05) 25%,rgba(14,34,54,.92) 100%);transition:background .4s}
+.mo-t:hover::after,.mo-t:focus-visible::after{background:linear-gradient(180deg,rgba(14,34,54,.35) 0%,rgba(14,34,54,.95) 100%)}
+.mo-t:hover img,.mo-t:focus-visible img{transform:scale(1.07)}
+.mo-o{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;gap:10px;text-align:left}
+.mo-ic{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}
+.mo-ic svg{width:24px;height:24px}
+.mo-o h3{color:#fff;font:800 clamp(1.4rem,2vw,2rem)/1.15 var(--head);letter-spacing:-.02em;margin:0}
+.mo-o p{color:#d5dee7;margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s;line-height:1.55}
+.mo-t:hover .mo-o p,.mo-t:focus-visible .mo-o p{max-height:120px;opacity:1}
+.mo-go{display:inline-flex;align-items:center;gap:8px;font:700 .95rem var(--head);color:var(--orange);transition:gap .25s}
+.mo-go svg{width:16px;height:16px}
+.mo-t:hover .mo-go{gap:13px}
+.mo-t+.mo-t{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+@media (hover:none){.mo-o p{max-height:none;opacity:1}}
+@media (max-width:640px){.mo-o p{max-height:none;opacity:1}}
 @media (hover:none){.tile-reveal{grid-template-rows:1fr;opacity:1}.tile::after{background:rgba(14,34,54,.62)}}
 @media (max-width:980px){.tiles{grid-template-columns:1fr 1fr}.svc-tiles-sec{padding-top:76px}}
 @media (max-width:640px){.tiles{grid-template-columns:1fr}.tile{aspect-ratio:16/11}.svc-tiles-sec{padding-top:64px}}
