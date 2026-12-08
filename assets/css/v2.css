@@ -728,6 +728,8 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
 .v-ct .ct-f input{background:var(--cream);border-color:var(--line)}
 .v-ct .ct-f .hf-foot{color:var(--muted)}.v-ct .ct-f .hf-foot a{color:var(--navy)}
 @media (max-width:900px){.ct-card{grid-template-columns:1fr}}
+.v-ct .ct-f .hf-grid .hf-app span{animation-name:tile-hi-l}
+@keyframes tile-hi-l{0%,6%{background:var(--cream);border-color:var(--line)}9%,15%{background:rgba(242,140,40,.18);border-color:var(--orange)}24%,100%{background:var(--cream);border-color:var(--line)}}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
