@@ -121,7 +121,7 @@ GENERAL_FAQS = [
  ('Do you work for landlords and property managers?', ['Yes. We regularly help landlords, tenants and property managers. We can liaise directly with tenants for access and send the invoice to the owner or agency.']),
 ]
 
-NAV = [('index.html','Home'),('about.html','About'),('services.html','Services'),('index.html#why-us','Why Us?'),('index.html#gallery','Gallery'),('https://fyshwickappliancesrepair.com.au/blog/','Blog'),('contact.html','Contact')]
+NAV = [('index.html','Home'),('about.html','About'),('services.html','Services'),('faqs.html','FAQ'),('index.html#gallery','Gallery'),('https://fyshwickappliancesrepair.com.au/blog/','Blog'),('contact.html','Contact')]
 
 def header(active):
     items = []
@@ -142,7 +142,7 @@ def header(active):
 
 def footer():
     svcs = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
-    return f'''<footer class="footer"><div class="wrap"><div class="foot-cbar"><a class="fcb" href="{TEL}"><span class="ic">{ic("phone")}</span><span><small>Call us</small><b>{PHONE}</b></span></a><a class="fcb" href="mailto:{EMAIL}"><span class="ic">{ic("mail")}</span><span><small>Email</small><b>{EMAIL}</b></span></a><div class="fcb"><span class="ic">{ic("clock")}</span><span><small>Hours</small><b>{HOURS}</b></span></div><div class="fcb"><span class="ic">{ic("pin")}</span><span><small>Service area</small><b>All Canberra districts, ACT</b></span></div></div><div class="foot-grid">
+    return f'''<footer class="footer"><div class="wrap"><div class="foot-grid">
 <div><a class="logo" href="index.html"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <p>Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p>
 </div>
@@ -165,7 +165,7 @@ def business_schema():
     }
 
 def page(fname, title, desc, body, active=None, extra_schema=None, og_img=None):
-    body = title_case_headings(body + (v2_contact() if 'class="page-hero"' in body else '')); schemas = [business_schema()] + (extra_schema or [])
+    body = title_case_headings(body + (v2_contact() if 'ph-v2' in body else '')); schemas = [business_schema()] + (extra_schema or [])
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     canon = BASE_URL + ('' if fname == 'index.html' else fname)
     og = og_img or IMG+'2025/08/washing-machine-repairs-mobile.webp'
@@ -473,11 +473,37 @@ def v2_contact():
 </div>
 </section>'''
 
+HX_BG = '''<div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div>
+<svg class="hx-i hx-fridge" viewBox="0 0 124 214"><g fill="none" stroke="#142D46" stroke-opacity=".11" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="120" height="210" rx="14"/><path d="M2 80h120M20 28v30M20 106v40"/></g></svg>
+<svg class="hx-i hx-wrench" viewBox="0 0 100 100"><g fill="none" stroke="#F28C28" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(50 50) rotate(-35) translate(-48 -48) scale(4)" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></g></svg>
+<svg class="hx-i hx-gears" viewBox="0 0 130 110"><g fill="none" stroke="#F28C28" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(48 58)" d="M32.0 0.0 L39.5 6.3 L38.0 12.4 L28.5 14.5 L25.9 18.8 L28.3 28.3 L23.5 32.4 L14.5 28.5 L9.9 30.4 L6.3 39.5 L0.0 40.0 L-5.0 31.6 L-9.9 30.4 L-18.2 35.6 L-23.5 32.4 L-22.6 22.6 L-25.9 18.8 L-35.6 18.2 L-38.0 12.4 L-31.6 5.0 L-32.0 0.0 L-39.5 -6.3 L-38.0 -12.4 L-28.5 -14.5 L-25.9 -18.8 L-28.3 -28.3 L-23.5 -32.4 L-14.5 -28.5 L-9.9 -30.4 L-6.3 -39.5 L-0.0 -40.0 L5.0 -31.6 L9.9 -30.4 L18.2 -35.6 L23.5 -32.4 L22.6 -22.6 L25.9 -18.8 L35.6 -18.2 L38.0 -12.4 L31.6 -5.0Z"/><circle cx="48" cy="58" r="12"/><path transform="translate(100 26)" d="M17.0 0.0 L21.6 4.3 L20.3 8.4 L14.1 9.4 L12.0 12.0 L12.2 18.3 L8.4 20.3 L3.3 16.7 L0.0 17.0 L-4.3 21.6 L-8.4 20.3 L-9.4 14.1 L-12.0 12.0 L-18.3 12.2 L-20.3 8.4 L-16.7 3.3 L-17.0 0.0 L-21.6 -4.3 L-20.3 -8.4 L-14.1 -9.4 L-12.0 -12.0 L-12.2 -18.3 L-8.4 -20.3 L-3.3 -16.7 L-0.0 -17.0 L4.3 -21.6 L8.4 -20.3 L9.4 -14.1 L12.0 -12.0 L18.3 -12.2 L20.3 -8.4 L16.7 -3.3Z" stroke-opacity=".25"/><circle cx="100" cy="26" r="6" stroke-opacity=".25"/></g></svg>
+<svg class="hx-i hx-washer" viewBox="0 0 194 224"><g fill="none" stroke="#142D46" stroke-opacity=".11" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="190" height="220" rx="18"/><path d="M2 48h190"/><circle cx="30" cy="25" r="7"/><circle cx="54" cy="25" r="7"/><rect x="122" y="17" width="50" height="16" rx="6"/><circle cx="97" cy="137" r="62"/><circle cx="97" cy="137" r="44"/><path d="M70 122c12-10 30-10 42 2"/></g></svg>
+<svg class="hx-i hx-oven" viewBox="0 0 204 194"><g fill="none" stroke="#142D46" stroke-opacity=".11" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="200" height="190" rx="16"/><path d="M2 46h200"/><circle cx="32" cy="24" r="7"/><circle cx="60" cy="24" r="7"/><circle cx="88" cy="24" r="7"/><rect x="30" y="72" width="144" height="92" rx="10"/><path d="M62 92h80"/></g></svg>
+<svg class="hx-i hx-tools" viewBox="0 0 420 120"><g fill="none" stroke="#142D46" stroke-opacity=".11" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(10 70) rotate(-10)"><path d="M0 0h86l14 10v12l-14 10H0z"/><path d="M100 16h120"/><path d="M220 16l18-6v12z"/></g><path d="M250 40c40-30 80 40 120 10" stroke-dasharray="2 10"/><g transform="translate(386 40)"><rect x="-14" y="-6" width="28" height="30" rx="6"/><path d="M-6-6v-14M6-6v-14"/></g></g></svg>
+</div>'''
+
+def split_title(t):
+    """Two-tone banner title like the homepage: first part navy, last part orange."""
+    import re
+    t = t.strip()
+    if ',' in t:
+        a, b = t.rsplit(',', 1); a += ','
+    else:
+        m = list(re.finditer(r'\s(across|in|for)\s', t, re.I))
+        if m:
+            a, b = t[:m[-1].start()], t[m[-1].start() + 1:]
+        else:
+            w = t.split(' ')
+            k = max(1, len(w) - 2) if len(w) > 2 else 1
+            a, b = ' '.join(w[:k]), ' '.join(w[k:])
+    b = b.strip()
+    return f'<span class="l1">{title_case(a)}</span><br><em>{b[:1].upper() + title_case(b)[1:]}</em>'
+
 def page_hero(h1, p, crumbs, bg=None, ctas=True, reviews=True):
     bg = bg or HERO_IMG; cr = '<ol class="crumbs"><li><a href="index.html">Home</a></li>' + ''.join(f'<li>{c}</li>' if not href else f'<li><a href="{href}">{c}</a></li>' for c, href in crumbs) + '</ol>'
     bgd = f'<div class="bg" style="background-image:url(\'{bg}\')"></div>' if bg else ''
-    ct = f'<div class="hero-ctas"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-white" href="#hero-quote">Request a Quote {ic("arrow")}</a></div>' if ctas else ''
-    return f'<section class="page-hero">{bgd}<div class="wrap{" ph-grid" if ctas else ""}"><div class="ph-copy">{cr}<h1>{h1}</h1><p>{p}</p>{ct}{brands_strip() if ctas else ""}</div>{v2_form() if ctas else ""}</div></section>' + (rq_section() if reviews else '')
+    ct = f'<div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="{"#hero-quote" if ctas else "#quote"}">Book A Repair {ic("arrow")}</a></div>'
+    return f'<section class="v-hero px ph-v2{"" if ctas else " no-form"}">{HX_BG}<div class="hx-l">{cr}<span class="tag"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span><h1>{split_title(h1)}</h1><p class="lead">{p}</p>{ct}{brands_strip()}</div>{v2_form() if ctas else ""}</section>' + (rq_section() if reviews else '')
 
 def crumb_schema(trail):
     items = [{"@type":"ListItem","position":1,"name":"Home","item":BASE_URL}]
@@ -575,8 +601,8 @@ def faqs():
          body,'faqs.html',[faq_schema(GENERAL_FAQS), crumb_schema([('FAQs','faqs.html')])])
 
 def contact():
-    body = page_hero('Contact us','Call for the fastest response, or request a quote online. We\'ll get back to you within one business day.',[('Contact',None)], ctas=False)
-    body += areas_section()
+    body = page_hero('Contact us','Call for the fastest response, or request a quote online. We\'ll get back to you within one business day.',[('Contact',None)], ctas=False); body = v2_contact()
+    
     page('contact.html','Contact Us | Request an Appliance Repair Quote | Fyshwick Appliances Repair',
          'Contact Fyshwick Appliances Repair on 0401 756 670 or request a quote online for mobile appliance repairs anywhere in Canberra.',
          body,'contact.html',[crumb_schema([('Contact','contact.html')])])
@@ -642,7 +668,7 @@ def home_v2():
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="#why-us">Why Us?</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+<ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
