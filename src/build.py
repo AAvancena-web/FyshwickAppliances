@@ -60,7 +60,7 @@ SERVICES = [
   problems=[('Freezer not freezing','Food softening or ice cream not setting.'),('Excess frost or ice','Defrost faults causing ice to build up on walls and vents.'),('Running constantly','The motor never switching off, often a thermostat or airflow fault.'),('Water pooling','Blocked drain lines or defrost issues causing leaks.'),('Door won\'t seal','Damaged gaskets or hinges letting warm air in.'),('Unusual noises','Clicking, buzzing or grinding from fans or the compressor.')],
   offered=['Thermostat and sensor replacement','Defrost heater and timer repairs','Fan motor replacement','Door seal and hinge repairs','Drain line clearing','Electrical diagnostics'],
   faqs=[('How long will my food stay frozen if the freezer stops?','A full freezer that stays closed will usually hold for around a day; a half-full one for less. Keep the door shut and call us as early as you can.'),('Do you repair chest freezers?','Yes. We repair chest freezers, upright freezers and the freezer section of combination fridges.')]),
- dict(slug='washing-machine-repairs', name='Washing Machine Repairs', short='Washing machine', icon='washer', img=IMG+'2025/08/washing-machine-repairs-mobile.webp',
+ dict(slug='washing-machine-repairs', name='Washing Machine Repairs', short='Washing machine', icon='washer', img=IMG+'2026/03/Washing-Machine-Repairs-3.jpg',
   blurb='Not spinning, draining or starting? We repair front and top loaders at your home and get your laundry moving again.',
   h1='Washing Machine Repairs Across Canberra',
   intro='Front loader or top loader, a broken washing machine quickly turns into a pile of laundry. We come to you, diagnose the fault and carry common parts so most repairs are done in a single visit.',
