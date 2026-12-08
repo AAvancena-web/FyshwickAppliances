@@ -483,6 +483,7 @@ main h2,main h3,.v-form h3,.wy-item b{text-transform:capitalize}
 .v-hs .hs-bar{display:none}
 .v-hs .sv-card{box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
 .v-hs .sv-card:hover{box-shadow:0 30px 60px -26px rgba(0,0,0,.7)}
+.wy-van figcaption{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;justify-content:center;text-align:center}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
