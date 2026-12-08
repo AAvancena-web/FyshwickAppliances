@@ -229,6 +229,12 @@ def about_section():
 <div class="signoff"><span class="av">B</span><div><b>Bill</b><small>Owner &amp; lead technician, Fyshwick Appliances Repair</small></div><a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a></div>
 </div></div></section>'''
 
+STATS = [('30', '+', 'Years of repair experience'), ('8,000', '+', 'Happy Canberra customers'), ('6', '', 'Appliance types repaired')]
+
+def stats_section():
+    cards = ''.join(f'<div class="stat reveal"><b>{n}<em>{s}</em></b><span>{l}</span></div>' for n, s, l in STATS)
+    return f'<section class="section stats-sec"><div class="wrap"><div class="stats">{cards}</div></div></section>'
+
 def why_section():
     items = [('award','30+ years experience','Three decades of fixing appliances means we\'ve seen most faults before, and know how to fix them right the first time.'),
              ('home','Convenient in-home service','We come to you anywhere in Canberra, with tools and common parts on board, so most repairs are finished in one visit.'),
@@ -261,8 +267,15 @@ def reviews_block(cta=True):
     c = f'<div class="reviews-cta reveal"><span class="g-logo">{g} See what Canberra customers say about us on Google</span><a class="btn btn-navy" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></div>' if cta else ''
     return f'<div class="grid-3">{cards}</div>{c}'
 
+GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+
 def reviews_section():
-    return f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Customer reviews</span><h2>What our customers say</h2></div>{reviews_block()}</div></section>'
+    cols = ['var(--orange)', 'var(--navy)', '#3a7d5c']
+    cards = ''.join(f'''<article class="rv-card reveal"><header><span class="rv-av" style="background:{cols[i % 3]}">{n[0]}</span><div><b>{n}</b><small>{ic("pin")}{s}, ACT</small></div></header><blockquote>{html.escape(t)}</blockquote></article>''' for i, (n, s, t) in enumerate(REVIEWS))
+    cards += f'''<article class="rv-card rv-cta reveal"><span class="rv-g">{GLOGO}</span><b>More reviews on Google</b><p>Read what other Canberra customers say, or leave a review of your own.</p><a class="btn btn-primary" href="{GOOGLE}" target="_blank" rel="noopener">Read our Google reviews {ic("arrow")}</a></article>'''
+    return f'''<section class="rv-show"><div class="rv-bg" style="background-image:url('{IMG}2025/08/service-3.jpg')" aria-hidden="true"></div><div class="wrap">
+<div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick client</span><h2>Trusted by thousands of Canberra homeowners, tenants &amp; landlords</h2></div>
+<div class="rv-stage">{cards}</div></div></section>'''
 
 def areas_section():
     sub = []
@@ -342,7 +355,7 @@ def home():
 <ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
 {hero_form()}
 </div></section>'''
-    body = hero + trustbar() + services_section() + about_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
+    body = hero + trustbar() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + reviews_section() + areas_section() + \
         f'<section class="section alt"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">FAQs</span><h2>Common questions</h2></div>{faq_html(GENERAL_FAQS[:6])}<p style="text-align:center;margin-top:26px"><a class="more" href="faqs.html">See all FAQs {ic("arrow")}</a></p></div></section>' + \
         quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
     page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
@@ -358,7 +371,7 @@ def about():
 <p style="margin-top:14px">Because we\'re mobile, our vans are set up as workshops on wheels. We carry tools and commonly needed parts for all major brands so most jobs are diagnosed and repaired in a single visit, with no need to take your appliance anywhere.</p>
 <p style="margin-top:14px">If a repair doesn\'t make financial sense, we\'ll say so. We\'d rather give you honest advice than sell you a repair you don\'t need.</p></div>
 <div class="reveal"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Range of household appliances repaired by Fyshwick Appliances Repair" style="border-radius:22px;width:100%" loading="lazy"></div>
-</div></section>''' + why_section() + steps_section() + reviews_section() + cta_band()
+</div></section>''' + stats_section() + why_section() + steps_section() + reviews_section() + cta_band()
     page('about.html','About Us | 30+ Years of Appliance Repairs in Canberra | Fyshwick Appliances Repair',
          'Meet Bill and the team at Fyshwick Appliances Repair: experienced, mobile appliance technicians serving Canberra homes and businesses for over 30 years.',
          body,'about.html',[crumb_schema([('About Us','about.html')])])
