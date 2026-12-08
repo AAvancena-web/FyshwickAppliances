@@ -166,5 +166,69 @@
     wyPick(0);
     if (!reduce) wyT = setInterval(function(){ wyPick((wyi + 1) % wy.length); }, 3400);
   }
+  // how it works: light up each card as the hammer strikes it (synced to the CSS animation)
+  var hwC = $$('.hw-c'), hwT = $('.hw-tool');
+  if (hwC.length && hwT && hwT.getAnimations){
+    setInterval(function(){
+      if (window.innerWidth <= 900){ hwC.forEach(function(c){ c.classList.add('on'); }); return; }
+      var a = hwT.getAnimations()[0]; if (!a) return;
+      var p = ((a.currentTime || 0) % 8000) / 8000;
+      hwC.forEach(function(c, i){ c.classList.toggle('on', p >= i * .25 + .04 && p < .96); });
+    }, 120);
+  }
+  // service areas map (Leaflet)
+  var mapEl = $('#ar-map'), geo = window.FY_GEO || {}, pins = {}, map = null, activePin = null;
+  function initMap(){
+    if (map || !mapEl || !window.L) return;
+    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([-35.30, 149.10], 11);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>' }).addTo(map);
+    var bounds = [];
+    Object.keys(geo).forEach(function(name){
+      var ll = geo[name]; bounds.push(ll);
+      var hq = name === 'Fyshwick';
+      var icon = L.divIcon({ className: '', html: hq ? '<div class="mp-hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>' : '<div class="mp-pin"></div>',
+        iconSize: hq ? [40, 40] : [16, 16], iconAnchor: hq ? [20, 20] : [8, 8] });
+      var m = L.marker(ll, { icon: icon, title: name, zIndexOffset: hq ? 1000 : 0 }).addTo(map);
+      m.bindPopup('<b>' + name + (hq ? ' · our base' : '') + '</b>' + (hq ? 'Where our vans start every day.' : 'Yes, we come to ' + name + '.') + '<br><a href="tel:+61401756670">Call 0401 756 670</a>');
+      m.on('click', function(){ setActive(name); });
+      pins[name.toLowerCase()] = m;
+    });
+    map.fitBounds(bounds, { padding: [30, 30] });
+  }
+  function setActive(name){
+    if (activePin && activePin._icon) { var d = activePin._icon.querySelector('.mp-pin'); if (d) d.classList.remove('on'); }
+    activePin = pins[name.toLowerCase()];
+    if (activePin && activePin._icon) { var e = activePin._icon.querySelector('.mp-pin'); if (e) e.classList.add('on'); }
+  }
+  window.fyFlyTo = function(name){
+    initMap(); var m = pins[(name || '').trim().toLowerCase()]; if (!m || !map) return;
+    map.flyTo(m.getLatLng(), 13, { duration: 1.1 }); setActive(m.options.title);
+    setTimeout(function(){ m.openPopup(); }, 1150);
+  };
+  if (mapEl){
+    var tryInit = function(){ if (window.L) initMap(); else setTimeout(tryInit, 200); };
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es, ob){ if (es[0].isIntersecting){ tryInit(); ob.disconnect(); } }, { rootMargin: '400px' }).observe(mapEl);
+    } else tryInit();
+  }
+  if (inp){
+    $('.ar-check').addEventListener('submit', function(){ window.fyFlyTo(inp.value); });
+    inp.addEventListener('change', function(){ window.fyFlyTo(inp.value); });
+    $$('.ar-row button').forEach(function(b){ b.addEventListener('click', function(){ window.fyFlyTo(b.textContent); if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  }
+
+  // back to top
+  var tt = $('.to-top'), ttP = $('.tt-prog');
+  if (tt){
+    var ttUpd = function(){
+      var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+      tt.classList.toggle('show', y > 600);
+      if (ttP) ttP.style.strokeDashoffset = 182.2 * (1 - (h > 0 ? Math.min(y / h, 1) : 0));
+      if (y < 40) tt.classList.remove('go');
+    };
+    window.addEventListener('scroll', ttUpd, { passive: true }); ttUpd();
+    tt.addEventListener('click', function(){ tt.classList.add('go'); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  }
   var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
