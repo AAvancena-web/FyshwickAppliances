@@ -570,7 +570,7 @@ def home_v2():
 <p class="lead rv">Here's what you can expect every time we come to your door.</p>
 <div class="wy-stage">
 <div class="wy-col l">{why_l}</div>
-<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/08/man_shape_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully equipped service vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
+<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully equipped service vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
 <div class="wy-col r">{why_r}</div>
 </div></section>
 
