@@ -210,7 +210,7 @@ def service_cards(exclude=None):
     tiles = []
     for s in SERVICES:
         if s['slug'] == exclude: continue
-        tiles.append(f'''<a class="tile" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy"><div class="tile-in"><h3>{s["name"]}</h3><div class="tile-reveal"><div><p>{s["blurb"]}</p><span class="tile-more">Learn more</span></div></div></div></a>''')
+        tiles.append(f'''<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair in Canberra" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn more {ic("arrow")}</span></div></a>''')
     return '<div class="tiles">' + ''.join(tiles) + '</div>'
 
 def services_section():
