@@ -229,7 +229,7 @@ def about_section():
 <div class="signoff"><span class="av">B</span><div><b>Bill</b><small>Owner &amp; lead technician, Fyshwick Appliances Repair</small></div><a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a></div>
 </div></div></section>'''
 
-STATS = [('30', '+', 'Years of repair experience'), ('8,000', '+', 'Happy Canberra customers'), ('6', '', 'Appliance types repaired')]
+STATS = [('1,250', '+', 'Completed projects'), ('8,000', '+', 'Happy clients'), ('3', '+', 'Expert team'), ('1,958', '+', 'Dryers fixed')]
 
 def stats_section():
     cards = ''.join(f'<div class="stat reveal"><b>{n}<em>{s}</em></b><span>{l}</span></div>' for n, s, l in STATS)
@@ -275,13 +275,20 @@ def reviews_block(cta=True):
 
 GREVIEWS = [('Anne', 'Local Guide', 5, 'Amazing service. Our dryer, which has been out of commission for a month, was repaired within 2 hours of my filling out the short form on the website. Brilliant service, would contact again, and would highly recommend.')]
 
+AVATARS = {'Anne': 'https://lh3.googleusercontent.com/a-/ALV-UjWZ7_-77jXhDyboMqx10oQ4NO_NkOEn408SBirIDJx2gGL5jLof=w72-h72-p-rp-mo-ba12-br100'}
+
+def avatar(n, cls, bg):
+    if n in AVATARS:
+        return f'<img class="{cls}" src="{AVATARS[n]}" alt="" width="72" height="72" loading="lazy" referrerpolicy="no-referrer">'
+    return f'<span class="{cls}" style="background:{bg}" aria-hidden="true">{n[0]}</span>'
+
 GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 
 def reviews_section():
     cols = ['var(--orange)', 'var(--navy)', '#3a7d5c']
     cards = ''.join(f'''<article class="rv-card reveal"><header><span class="rv-av" style="background:{cols[i % 3]}">{n[0]}</span><div><b>{n}</b><small>{ic("pin")}{s}, ACT</small></div></header><blockquote>{html.escape(t)}</blockquote></article>''' for i, (n, s, t) in enumerate(REVIEWS))
     for n, meta, stars, t in GREVIEWS:
-        g = f'''<article class="rv-card rv-google reveal"><header><span class="rv-av" style="background:#4f6fa8">{n[0]}</span><div><b>{n}</b><small class="rv-src">{GLOGO}Google review · {meta}</small></div></header><div class="rv-stars" role="img" aria-label="{stars} out of 5 stars">{ic("star") * stars}</div><blockquote>{html.escape(t)}</blockquote><a class="rv-link" href="{GOOGLE}" target="_blank" rel="noopener">View on Google {ic("arrow")}</a></article>'''
+        g = f'''<article class="rv-card rv-google reveal"><header>{avatar(n, "rv-av", "#4f6fa8")}<div><b>{n}</b><small class="rv-src">{GLOGO}Google review · {meta}</small></div></header><div class="rv-stars" role="img" aria-label="{stars} out of 5 stars">{ic("star") * stars}</div><blockquote>{html.escape(t)}</blockquote><a class="rv-link" href="{GOOGLE}" target="_blank" rel="noopener">View on Google {ic("arrow")}</a></article>'''
         cards = cards.replace('</article>', '</article>' + g, 1)
     return f'''<section class="rv-show"><div class="rv-bg" style="background-image:url('{IMG}2025/08/service-3.jpg')" aria-hidden="true"></div><div class="wrap">
 <div class="rv-head reveal"><span class="rv-kicker">Become a Fyshwick client</span><h2>Trusted by thousands of Canberra homeowners, tenants &amp; landlords</h2></div>
@@ -484,7 +491,13 @@ def home_v2():
     for n, meta, st, t in GREVIEWS:
         allrev.insert(1, (n, f'Google review · {meta}', st, t, True))
     cols = ['var(--orange)', '#4f6fa8', 'var(--navy)', '#3a7d5c']
-    slides = ''.join(f'<article class="rv-slide"><div><h3>{n}</h3><small>{m}</small><div class="stars" role="img" aria-label="{st} out of 5 stars">{ic("star") * st}</div><blockquote>{html.escape(t)}</blockquote>{f"<span class=src>{GLOGO} Posted on Google</span>" if g else ""}</div><div class="rv-av" style="background:{cols[i % 4]}" aria-hidden="true">{n[0]}</div></article>' for i, (n, m, st, t, g) in enumerate(allrev))
+    def rq():
+        out = []
+        for i, (n, m, st, t, g) in enumerate(allrev):
+            gmark = f'<span class="rq-g" title="Google review">{GLOGO}</span>' if g else ''
+            out.append(f'<article class="rq"><div class="rq-stars" role="img" aria-label="5 out of 5 stars">{ic("star") * 5}</div><blockquote>&ldquo;{html.escape(t)}&rdquo;</blockquote><footer>{avatar(n, "rq-av", cols[i % 4])}<span><b>{n}</b><small>{m}</small></span>{gmark}</footer></article>')
+        return ''.join(out)
+    slides = f'<div class="rq-set">{rq()}</div><div class="rq-set" aria-hidden="true">{rq()}</div>'
     opts = ''.join(f'<option>{s["name"]}</option>' for s in SERVICES) + '<option>Other appliance</option>'
     steps = [('Tell us what\'s wrong', 'Call or send a quick quote request with the appliance, brand and what it\'s doing. Photos help.'),
              ('Get an honest quote', 'We diagnose the fault and give you a clear, upfront price before any work starts. No hidden fees.'),
@@ -500,16 +513,23 @@ def home_v2():
 <div><span class="tag rv"><b>30+ YEARS</b> Mobile appliance repairs · Canberra</span>
 <h1>{words("Broken appliance?")}<br><em>{words("We fix it at your place.")}</em></h1>
 <p class="lead rv">Fridges, washing machines, dryers, dishwashers and ovens repaired in your home by technicians with over 30 years of experience.</p>
-<div class="acts rv"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn g mag" href="#quote">Request a quote {ic("arrow")}</a></div>
+<div class="acts rv"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn g mag" href="#hero-quote">Request a quote {ic("arrow")}</a></div>
 <ul class="ticks rv"><li>{ic("check")} All major brands</li><li>{ic("check")} Upfront quotes</li><li>{ic("check")} Service warranty</li></ul></div>
-<div class="v-art" aria-hidden="true">
-<div class="v-blob" data-depth="-14"><img src="{hero_img}" alt=""></div>
-<div data-depth="26"><span class="chip c1"><i>{ic("washer")}</i>Washer won't spin</span></div>
-<div data-depth="-22"><span class="chip c2"><span class="dot"></span>&nbsp;Technician on the way</span></div>
-<div data-depth="34"><span class="chip c3"><i>{ic("fridge")}</i>Fridge not cooling</span></div>
-<div data-depth="-30"><span class="chip c4"><i>{ic("shield")}</i>Fixed &amp; warrantied</span></div>
-</div>
-<div class="v-scroll" aria-hidden="true">Scroll<span></span></div>
+<div class="v-form v-hform rv" id="hero-quote"><h2>Get a free quote</h2><p>Tell us what's wrong. We'll get back to you within one business day.</p>
+<form class="v-q" novalidate>
+<div><label for="hq-name">Your name</label><input id="hq-name" name="name" autocomplete="name" required></div>
+<div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
+<div><label for="hq-app">Appliance</label><select id="hq-app" name="appliance" required><option value="">Select</option>{opts}</select></div>
+<div class="full"><label for="hq-msg">What's the problem?</label><textarea id="hq-msg" name="message" placeholder="e.g. Fridge not cooling"></textarea></div>
+<div class="full"><button class="pill-btn o" type="submit">Get my quote {ic("arrow")}</button></div>
+<p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
+</form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
+</section>
+
+<section class="v-rev" id="reviews">
+<div class="rv-head2 px"><span class="kick rv">Customer reviews</span><h2 class="mid rv">Stories from<br>Canberra homes.</h2></div>
+<div class="rq-marquee"><div class="rq-track">{slides}</div></div>
 </section>
 
 <section class="v-problems px" id="problems">
@@ -524,9 +544,10 @@ def home_v2():
 
 <section class="v-stats px"><div class="ghost" aria-hidden="true">Canberra · since day one · Canberra</div>
 <div class="st-grid">
-<div class="st rv"><b><span data-count="30">30</span><em>+</em></b><span>Years repairing Canberra appliances</span></div>
-<div class="st rv"><b><span data-count="8000">8,000</span><em>+</em></b><span>Happy customers across the ACT</span></div>
-<div class="st rv"><b><span data-count="6">6</span></b><span>Appliance types, all major brands</span></div>
+<div class="st rv"><b><span data-count="1250">1,250</span><em>+</em></b><span>Completed projects</span></div>
+<div class="st rv"><b><span data-count="8000">8,000</span><em>+</em></b><span>Happy clients</span></div>
+<div class="st rv"><b><span data-count="3">3</span><em>+</em></b><span>Expert team</span></div>
+<div class="st rv"><b><span data-count="1958">1,958</span><em>+</em></b><span>Dryers fixed</span></div>
 </div></section>
 
 <section class="v-hs" id="services"><div class="hs-sticky">
@@ -544,11 +565,6 @@ def home_v2():
 <form class="ar-check rv" role="search"><label for="ar-in" class="sr" style="position:absolute;left:-9999px">Your suburb</label><input id="ar-in" list="ar-list" placeholder="Type your suburb, e.g. Belconnen" autocomplete="address-level2"><datalist id="ar-list">{"".join(f"<option value='{x}'>" for x in suburbs)}</datalist><button class="pill-btn n" type="submit">Check</button></form>
 <div class="ar-out" role="status" aria-live="polite"></div></div>
 <div class="ar-rows"><div class="ar-row">{row(suburbs[:half])}</div><div class="ar-row rev">{row(suburbs[half:])}</div></div>
-</section>
-
-<section class="v-rev" id="reviews">
-<div class="rv-top px"><div><span class="kick">Customer reviews</span><h2 class="mid">Stories from<br>Canberra homes.</h2></div><div class="rv-arrows"><button class="rv-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 19l-7-7 7-7"/></svg></button><button class="rv-next" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div></div>
-<div class="rv-vp"><div class="rv-trk">{slides}</div></div><div class="rv-dots"></div>
 </section>
 
 <section class="v-cta px" id="quote">
