@@ -241,7 +241,7 @@ def why_section():
              ('home','Convenient in-home service','We come to you anywhere in Canberra, with tools and common parts on board, so most repairs are finished in one visit.'),
              ('tag','Honest, upfront quotes','You\'ll know the cost before we start. No hidden fees, no surprises, and no pressure to go ahead.'),
              ('shield','Reliable workmanship','Quality parts, careful work and a service warranty on our repairs, so your appliance keeps running.')]
-    cards = ''.join(f'<div class="why reveal" style="transition-delay:{k * 90}ms"><span class="why-n" aria-hidden="true">0{k + 1}</span><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for k,(i,t,d) in enumerate(items))
+    cards = ''.join(f'<div class="why reveal" style="transition-delay:{k * 90}ms"><span class="ic">{ic(i)}</span><h3>{t}</h3><p>{d}</p></div>' for k,(i,t,d) in enumerate(items))
     return f'''<section class="section dark why-sec" id="why-us"><div class="wrap">
 <div class="sec-head center reveal"><span class="eyebrow">Why Choose Us</span><h2>The Repairer You Can Confidently Invite Into Your Home</h2></div>
 <div class="grid-4">{cards}</div></div></section>'''
@@ -398,7 +398,7 @@ def home():
 <ul class="hero-ticks"><li>{tick()}30+ Years Experience</li><li>{tick()}Mobile Service</li><li>{tick()}Same &amp; next-day bookings*</li></ul></div>
 {hero_form()}
 </div></section>'''
-    body = hero + rq_section() + trustbar() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + areas_section() + \
+    body = hero + trustbar() + rq_section() + services_section() + about_section() + stats_section() + why_section() + steps_section() + gallery_section() + areas_section() + \
         fq_section(GENERAL_FAQS[:6]) + \
         quote_section() + '<p class="wrap" style="font-size:.8rem;color:var(--muted);padding-bottom:30px">*Subject to availability.</p>'
     page('index.html','Appliance Repairs Canberra | Mobile Repair Specialists | Fyshwick Appliances Repair',
