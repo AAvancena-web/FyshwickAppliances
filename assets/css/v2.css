@@ -806,3 +806,10 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
 
 /* hero intro + brands label in black */
 .v-hero .lead,.v-hero .hb small{color:#111}
+
+/* paragraph colours: black on light backgrounds, white on blue */
+main p,main .lead{color:#111 !important}
+.v-hero .v-hform p,.v-hs p,.gal-sec p,.ct-l p,.mo-t p{color:#fff !important}
+/* footer: white text and links */
+.cf,.cf p,.cf a,.cf span,.cf li,.cf small,.cf-about{color:#fff}
+.cf a:hover{color:var(--orange)}
