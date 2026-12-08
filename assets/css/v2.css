@@ -691,6 +691,14 @@ main h2,main .lead,.hw-head,.hs-lead,.gal-sec .sec-head,.hs-head,.hs-head>div{ma
 .v-ct .ct-info{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .v-ct .ct-hf{margin:0;max-width:none;justify-self:stretch}
 @media (max-width:800px){.v-ct .ct-grid{grid-template-columns:1fr!important}}
+/* suburb pills: brand blue */
+.ar-row button{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important;box-shadow:0 10px 22px -16px rgba(14,34,54,.8)}
+.ar-row button:hover{background:var(--orange)!important;border-color:var(--orange)!important}
+/* gallery on navy to separate it from FAQ */
+.gal-sec{background:var(--navy)!important}
+.gal-sec .sec-head h2{color:#fff}
+.gal-sec .sec-head p{color:#b5c3d1}
+.gal-sec .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 /* footer */
 .v-foot{background:var(--navy2);color:#9fb0c1;padding-top:80px;padding-bottom:40px}
 .vf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.08)}
