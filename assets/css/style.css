@@ -611,3 +611,10 @@ img.rq-av{object-fit:cover;display:block;background:var(--line)}
   .trust-item b{font-size:.92rem}
   .trust-item span{font-size:.8rem}
 }
+
+/* service areas: normal-size map, fewer suburbs (spread across districts) so both columns stay even */
+.map-card{height:auto;min-height:0;aspect-ratio:4/3;align-self:center}
+.areas li:nth-child(4n){display:none}
+@media (max-width:1680px){.areas li:nth-child(4n+3){display:none}}
+@media (max-width:1280px){.areas li{display:none}.areas li:nth-child(1),.areas li:nth-child(9),.areas li:nth-child(13),.areas li:nth-child(21){display:flex}}
+.about-copy .checks{margin-bottom:0}
