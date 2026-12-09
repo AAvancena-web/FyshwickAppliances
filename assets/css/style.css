@@ -1169,3 +1169,8 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
 .nav>li>a[aria-current=page],.nav>li>a[aria-current=page]:hover{background:var(--navy);color:var(--orange)}
 /* services page cards: centered text */
 .svc-tiles-page .mo-o{text-align:center;align-items:center}
+/* service sections: full-width titles, white lead on navy, tighter gap before Why section */
+.sv-sec h2,.sv-sec .lead{max-width:none}
+.sv-sec.dark .lead{color:#fff !important}
+.sv-sec:has(+ .v-why){padding-bottom:clamp(36px,4vw,56px)}
+.sv-sec + .v-why{padding-top:clamp(28px,3vw,44px)}
