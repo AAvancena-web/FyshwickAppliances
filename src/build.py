@@ -391,7 +391,7 @@ def v2_form():
 <div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
 <div><label for="hq-msg">What's it doing?</label><input id="hq-msg" name="message" placeholder="e.g. Not cooling"></div>
-<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book My Repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
 </div>'''
@@ -472,7 +472,7 @@ def v2_contact():
 <div><label for="cq-phone">Phone</label><input id="cq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="cq-sub">Suburb</label><input id="cq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
 <div><label for="cq-msg">What's it doing?</label><input id="cq-msg" name="message" placeholder="e.g. Not cooling"></div>
-<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book My Repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div></div>
 </div>
@@ -632,14 +632,14 @@ def home_v2():
     # problem picker: two problems per service
     pills_l, pills_r, cards = [], [], []
     for k, s in enumerate(SERVICES):
-        cards.append(f'<div class="pb-card" data-card="{s["slug"]}"><div class="im"><img src="{s["img"]}" alt="{s["short"]} repair in a Canberra home" loading="lazy"></div><div class="tx"><small></small><h3>{s["name"]}</h3><p class="pd"></p><a href="{s["slug"]}.html">How we fix it {ic("arrow")}</a></div></div>')
+        cards.append(f'<div class="pb-card" data-card="{s["slug"]}"><div class="im"><img src="{s["img"]}" alt="{s["short"]} repair in a Canberra home" loading="lazy"></div><div class="tx"><small></small><h3>{s["name"]}</h3><p class="pd"></p><a href="{s["slug"]}.html">How We Fix It {ic("arrow")}</a></div></div>')
         for j, (t, d) in enumerate(s['problems'][:2]):
             pill = f'<button class="pb-pill" type="button" data-card="{s["slug"]}" data-title="{html.escape(t)}" data-desc="{html.escape(d)}" aria-pressed="false"><i>{ic(s["icon"])}</i>{html.escape(t)}</button>'
             (pills_l if k < 3 else pills_r).append(pill)
     suburbs = sorted({x for d in DISTRICTS for x in d[2]} | {'Canberra'})
     half = len(suburbs) // 2
     row = lambda xs: ''.join(f'<button type="button">{x}</button>' for x in xs) * 2
-    hs_cards = ''.join(f'<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn more {ic("arrow")}</span></div></a>' for s in SERVICES)
+    hs_cards = ''.join(f'<a class="mo-t" href="{s["slug"]}.html"><img src="{s["img"]}" alt="{s["short"]} repair by Fyshwick Appliances Repair" loading="lazy"><div class="mo-o"><span class="mo-ic">{ic(s["icon"])}</span><h3>{s["name"]}</h3><p>{s["blurb"]}</p><span class="mo-go">Learn More {ic("arrow")}</span></div></a>' for s in SERVICES)
     allrev = [(n, f'{s}, ACT', 0, t, False) for n, s, t in REVIEWS]
     for n, meta, st, t in GREVIEWS:
         allrev.insert(1, (n, f'Google review · {meta}', st, t, True))
@@ -701,7 +701,7 @@ def home_v2():
 <div><label for="hq-phone">Phone</label><input id="hq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="hq-sub">Suburb</label><input id="hq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
 <div><label for="hq-msg">What's it doing?</label><input id="hq-msg" name="message" placeholder="e.g. Not cooling"></div>
-<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book My Repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div>
 </div>
@@ -751,7 +751,7 @@ def home_v2():
 
 <section class="v-faq px" id="faq">
 <div class="fq-l rv"><span class="kick">FAQs</span><h2 class="mid">Questions before you book.</h2><p class="lead">Short answers to what Canberra homeowners usually ask first. Anything else, just give us a call.</p>
-<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="pill-btn o" href="{TEL}">Call us {ic("arrow")}</a></div></div>
+<div class="fq-cta"><span class="fq-av">{ic("wrench")}</span><b>Still wondering about something?</b><a class="pill-btn o" href="{TEL}">Call Us {ic("arrow")}</a></div></div>
 <div class="fq-r">{fq_items}</div>
 </section>
 
@@ -769,7 +769,7 @@ def home_v2():
 <div><label for="cq-phone">Phone</label><input id="cq-phone" name="phone" type="tel" autocomplete="tel" required></div>
 <div><label for="cq-sub">Suburb</label><input id="cq-sub" name="suburb" autocomplete="address-level2" placeholder="e.g. Kingston" required></div>
 <div><label for="cq-msg">What's it doing?</label><input id="cq-msg" name="message" placeholder="e.g. Not cooling"></div>
-<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book my repair</button></div>
+<div class="full"><button class="pill-btn o" type="submit">{ic("wrench")} Book My Repair</button></div>
 <p class="ok full" role="status">Thanks! Your email app should open with your details ready to send.</p>
 </form><p class="hf-foot">{ic("phone")} Prefer to talk? <a href="{TEL}">{PHONE}</a></p></div></div>
 </div>
@@ -788,7 +788,7 @@ def home_v2():
 </div>
 <div class="cf-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="tt-prog" cx="32" cy="32" r="29"/></svg><span class="tt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="tt-tip">Back to top</span></button>
-<div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call now</a><a class="pill-btn n" href="#quote">Get a quote</a></div>
+<div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call Now</a><a class="pill-btn n" href="#quote">Get a Quote</a></div>
 <script>window.FY_SUBURBS={json.dumps(suburbs)};window.FY_GEO={json.dumps(GEO)};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="assets/js/v2.js?v={ASSET_V}"></script>'''
