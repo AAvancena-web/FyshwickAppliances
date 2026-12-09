@@ -113,10 +113,10 @@
     v = (v || '').trim();
     if (!v){ out.className = 'ar-out'; out.innerHTML = ''; return; }
     var hit = subs.indexOf(v.toLowerCase()) > -1;
-    out.className = 'ar-out' + (hit ? ' ok' : '');
+    out.className = 'ar-out' + (hit ? ' ok' : ' no');
     out.innerHTML = hit
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Yes, we come to ' + v.replace(/[<>&]/g, '') + '. Call 0401 756 670 to book.'
-      : 'We cover all of Canberra. Call <a href="tel:+61401756670" style="color:var(--orange-d);margin-left:6px">0401 756 670</a>&nbsp;to confirm.';
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg> Sorry, we don\'t currently service ' + v.replace(/[<>&]/g, '') + '. We cover suburbs across Canberra and the ACT. Not sure? Call <a href="tel:+61401756670" style="color:var(--orange-d)">0401 756 670</a>.';
   }
   if (inp){
     inp.addEventListener('input', function(){ if (subs.indexOf(inp.value.trim().toLowerCase()) > -1) check(inp.value); else if (!inp.value) check(''); });
