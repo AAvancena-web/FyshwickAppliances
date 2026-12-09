@@ -156,7 +156,7 @@ def footer():
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
-<script src="assets/js/main.js?v={ASSET_V}"></script><script src="assets/js/v2.js?v={ASSET_V}"></script>'''
+<button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="tt-prog" cx="32" cy="32" r="29"/></svg><span class="tt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="tt-tip">Back to top</span></button><script src="assets/js/main.js?v={ASSET_V}"></script><script src="assets/js/v2.js?v={ASSET_V}"></script>'''
 
 def business_schema():
     return {
@@ -672,9 +672,9 @@ def home_v2():
     logo_set = ''.join(f'<span class="bl bl-{k}" role="img" aria-label="{n}"></span>' for k, n in logos)
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
-<header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<div class="topbar v-top px"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div><header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
-<div class="v-nav-cta"><a class="pill-btn o mag" href="{TEL}">{ic("phone")} {PHONE}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
+<div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#quote">Request a Quote</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
 <div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div>
