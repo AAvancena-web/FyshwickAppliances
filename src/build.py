@@ -568,11 +568,11 @@ def service_sections(s):
 <p style="margin-top:16px">{s["intro"]}</p></div>
 <figure class="hww-media rv"><img src="{s["img"]}" alt="{sh} repair in a Canberra home by Fyshwick Appliances Repair" loading="lazy"><figcaption>{ic("van")} We Come to You, Canberra-Wide</figcaption></figure>
 <div class="acts hww-acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div></div></section>'''
-    problems = f'''<section class="sv-sec px"><span class="kick rv">Common problems</span><h2 class="mid rv">Common {sh} Problems<br><em>We Fix</em></h2>
+    problems = f'''<section class="sv-sec px"><span class="kick rv">Common problems</span><h2 class="mid rv">Common {sh} Problems <em>We Fix</em></h2><p class="lead rv">If your {sh.lower()} is playing up, chances are we have fixed the same fault many times before. These are the issues Canberra households call us about most.</p>
 <div class="sv-grid">{probs}</div>{sv_acts()}</section>'''
-    services = f'''<section class="sv-sec dark px"><span class="kick rv">What we do</span><h2 class="mid rv">{sh} Repair<br><em>Services</em></h2>
+    services = f'''<section class="sv-sec dark px"><span class="kick rv">What we do</span><h2 class="mid rv">{sh} Repair <em>Services</em></h2><p class="lead rv">Our technicians carry the tools and common parts to handle most {sh.lower()} repairs on the spot, usually in a single visit.</p>
 <ul class="sv-list">{offered}</ul>{sv_acts()}</section>'''
-    brands = f'''<section class="sv-sec px"><span class="kick rv">Brands</span><h2 class="mid rv">We Repair All Major<br><em>{sh} Brands</em></h2>
+    brands = f'''<section class="sv-sec px"><span class="kick rv">Brands</span><h2 class="mid rv">We Repair All Major <em>{sh} Brands</em></h2>
 <p class="lead rv">We service every major {sh.lower()} brand sold in Australia, including:</p><div class="svc-logos rv">{brands_strip()}</div>{sv_acts()}</section>'''
     why = v2_why()
     why = why[:why.rfind('</section>')] + sv_acts() + '</section>'
