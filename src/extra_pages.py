@@ -98,14 +98,14 @@ def _card(p):
     return f'<a class="bl-card rv" href="blog-{p["slug"]}.html"><span class="bl-img"><img src="{p["img"]}" alt="{html.escape(p["title"])}" loading="lazy"></span><span class="bl-b"><small>{ic("clock")} {_date(p["date"])}</small><b>{html.escape(p["title"])}</b><span class="bl-ex">{html.escape(p["excerpt"])}…</span><span class="bl-go">Read More {ic("arrow")}</span></span></a>'
 
 def blog_pages():
-    body = page_hero('Appliance repair tips, from the experts', 'Advice, maintenance tips and news from Canberra\'s mobile appliance repair team.', [('Blog', None)])
+    body = page_hero('Appliance repair tips, from the experts', 'Advice, maintenance tips and news from Canberra\'s mobile appliance repair team.', [('Blog', None)], reviews=False)
     body += f'<section class="sv-sec bl-sec px"><span class="kick rv">Latest articles</span><h2 class="mid rv">Tips &amp; Advice <em>From Our Technicians</em></h2><p class="lead rv">Practical guides to keep your appliances running, and what to do when they stop.</p><div class="bl-grid">{"".join(_card(p) for p in BLOG_POSTS)}</div>{_sec_acts()}</section>'
     page('blog.html', 'Blog | Appliance Repair Tips & Advice | Fyshwick Appliances Repair',
          'Appliance repair tips, maintenance guides and advice from Fyshwick Appliances Repair, Canberra\'s mobile appliance repair specialists.',
          body, 'blog.html', [crumb_schema([('Blog', 'blog.html')])])
     for p in BLOG_POSTS:
         others = [o for o in BLOG_POSTS if o['slug'] != p['slug']][:3]
-        body = page_hero(p['title'], f'{p["excerpt"]}…', [('Blog', 'blog.html'), (p['title'], None)])
+        body = page_hero(p['title'], f'{p["excerpt"]}…', [('Blog', 'blog.html'), (p['title'], None)], reviews=False)
         body += f"""<section class="bp-sec px"><article class="bp-art rv"><div class="bp-meta"><span>{ic("clock")} {_date(p["date"])}</span><span>{ic("wrench")} Fyshwick Appliances Repair</span></div>
 <figure class="bp-img"><img src="{p["img"]}" alt="{html.escape(p["title"])}" loading="lazy"></figure><div class="bp-body">{p["body"]}</div>
 <div class="bp-cta"><div><b>Need an appliance repaired?</b><span>Our mobile technicians come to you, anywhere in Canberra.</span></div><div class="acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div></div>
