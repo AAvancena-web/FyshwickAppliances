@@ -137,7 +137,7 @@ def header(active):
 <header class="header"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
-<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="contact.html#quote">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="{"#quote" if active == "contact.html" else "#hero-quote"}">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 </div></header>'''
 
 def footer():
