@@ -1071,3 +1071,43 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 
 /* white buttons: navy hover so they stay visible on the orange banner */
 .btn-white:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* top bar: white text */
+.topbar,.topbar span,.topbar a{color:#fff}
+.topbar a:hover{color:var(--orange)}
+
+/* back to top (same as homepage) */
+/* back to top: gear + progress ring */
+.to-top{position:fixed;left:22px;bottom:22px;z-index:60;width:62px;height:62px;border:0;border-radius:50%;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(14,34,54,.7);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s,background .3s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--orange)}
+.tt-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tt-ring circle{fill:none;stroke:rgba(255,255,255,.15);stroke-width:3}
+.tt-ring .tt-prog{stroke:var(--orange);stroke-linecap:round;stroke-dasharray:182.2;stroke-dashoffset:182.2;transition:stroke-dashoffset .15s linear}
+.to-top:hover .tt-prog{stroke:#fff}
+.tt-gear{position:absolute;inset:11px;color:rgba(255,255,255,.28);animation:ttSpin 9s linear infinite}
+.tt-gear svg{width:100%;height:100%}
+.to-top:hover .tt-gear{color:rgba(255,255,255,.45);animation-duration:1.4s}
+.tt-arrow{position:relative;width:20px;height:20px;animation:ttBob 1.8s ease-in-out infinite}
+.tt-arrow svg{width:20px;height:20px}
+.to-top.go .tt-gear{animation:ttSpin .5s linear infinite}
+.to-top.go .tt-arrow{animation:ttLaunch .6s ease-in forwards}
+.tt-tip{position:absolute;left:72px;white-space:nowrap;background:var(--navy);color:#fff;font:700 .8rem var(--head);padding:7px 12px;border-radius:999px;opacity:0;transform:translateX(-6px);transition:.25s;pointer-events:none}
+.to-top:hover .tt-tip{opacity:1;transform:none}
+@keyframes ttSpin{to{transform:rotate(360deg)}}
+@keyframes ttBob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+@keyframes ttLaunch{40%{transform:translateY(4px)}100%{transform:translateY(-40px);opacity:0}}
+@media (max-width:900px){.to-top{bottom:88px;left:14px;width:52px;height:52px}.tt-tip{display:none}}
+@media (prefers-reduced-motion:reduce){.tt-gear,.tt-arrow{animation:none}}
+.to-top{left:auto;right:22px}
+.tt-tip{left:auto;right:72px;transform:translateX(6px)}
+@media (max-width:900px){.to-top{left:auto;right:14px}}
+
+/* consistency with homepage: header, menu and section titles */
+.header .wrap{height:84px}
+.header .logo-img{height:50px}
+.nav>li>a{font:600 1.08rem/1 var(--head);padding:10px 15px;color:var(--navy)}
+.sub a{font-size:1.08rem}
+.head-cta .btn{padding:15px 26px;font-size:1rem}
+main .section h2,.rq-sec h2,.fq-sec h2,.cta-band h2,main .mid{font-size:clamp(2rem,4.4vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+main .svc-main h2{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
