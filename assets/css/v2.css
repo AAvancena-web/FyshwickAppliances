@@ -918,3 +918,7 @@ main p,main .lead{color:#111 !important}
   .svc-logos .hb-set+.hb-set{display:none}
 }
 @media (max-width:900px){.ar-legend{display:flex!important;flex-direction:column;align-items:center!important}}
+/* SVG logo: crisp at any size, no filter needed */
+.header .logo img,.v-nav .logo img{filter:none}
+@media (max-width:900px){.ar-out,.ar-l .ar-out{display:block;text-align:center;line-height:1.5}.ar-out svg{display:inline-block;vertical-align:-6px;margin-right:6px}}
+.ar-out a{white-space:nowrap}
