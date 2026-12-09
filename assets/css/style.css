@@ -1135,3 +1135,33 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
 @media (max-height:820px) and (min-width:901px){.v-hero.ph-v2{padding-top:134px;padding-bottom:34px}}
 @media (max-width:900px){.v-hero.ph-v2{min-height:auto;padding-top:150px}.nav-wrap{inset:72px 0 0 0 !important}body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header,.header{backdrop-filter:none!important}.header.solid,.nav-open .header{background:#F4F2EE}}
 @media (max-width:640px){.topbar .hide-sm{display:none}.topbar .wrap{justify-content:center}}
+/* service pages: homepage-style sections + CTAs */
+.sv-sec{--pad:clamp(20px,4vw,64px);padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px);text-align:center;background:#fff}
+.sv-sec.px{padding-left:var(--pad);padding-right:var(--pad)}
+.sv-sec .kick{display:inline-block;font:700 .82rem/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);margin-bottom:18px}
+.sv-sec h2 em{font-style:normal;color:var(--orange)}
+.sv-sec .lead{max-width:none;margin:18px auto 0;font-size:1.08rem}
+.sv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px;text-align:left}
+.sv-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:26px;padding:24px;box-shadow:0 14px 30px -20px rgba(20,45,70,.5);border:1px solid #efece6}
+.sv-card i{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff}
+.sv-card i svg{width:24px;height:24px}
+.sv-card b{display:block;font:800 1.12rem/1.25 var(--head);color:var(--navy);margin-bottom:6px}
+.sv-card small{display:block;font-size:1rem;line-height:1.55;color:#111}
+.sv-sec.dark{background:var(--navy)}
+.sv-sec.dark h2{color:#fff}
+.sv-sec.dark .kick{color:var(--orange)}
+.sv-list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:48px 0 0;padding:0;text-align:left}
+.sv-list li{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;font:700 1.02rem/1.35 var(--head)}
+.sv-list li i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff}
+.sv-list li i svg{width:18px;height:18px}
+.sv-acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
+.sv-acts .pill-btn,.v-why .sv-acts .pill-btn{text-decoration:none}
+.sv-sec .svc-logos .hb{margin-top:40px}
+@media (max-width:1000px){.sv-grid,.sv-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sv-grid,.sv-list{grid-template-columns:1fr}}
+.sv-sec.dark .pill-btn.n{background:#fff;color:var(--navy)}
+.sv-sec.dark .pill-btn.n:hover{background:var(--orange);color:#fff}
+/* menu: homepage pill hover + active page pill (orange text on light blue) */
+.nav>li>a{border-radius:999px;transition:background .2s,color .2s}
+.nav>li>a:hover{background:rgba(20,45,70,.07);color:var(--navy)}
+.nav>li>a[aria-current=page],.nav>li>a[aria-current=page]:hover{background:rgba(20,45,70,.07);color:var(--orange)}
