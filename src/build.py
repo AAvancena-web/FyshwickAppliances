@@ -135,7 +135,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></div>
 <header class="header"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="assets/img/logo.svg" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
 <div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="{"#quote" if active == "contact.html" else "#hero-quote"}">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}{ic("x")}</button></div>
 </div></header>'''
@@ -143,7 +143,7 @@ def header(active):
 def footer():
     svcs = ''.join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)
     return f'''<footer class="footer"><div class="wrap"><div class="foot-grid">
-<div><a class="logo" href="index.html"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
+<div><a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo.svg" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <p>Fast, reliable and honest mobile appliance repairs across Canberra, backed by over 30 years of experience. We come to your door fully equipped to fix your appliance on-site.</p>
 </div>
 <div><h4>Services</h4><ul>{svcs}</ul></div>
@@ -650,7 +650,7 @@ def extras():
 def home_v2():
     """Interactive homepage, published at /home-v2 (home-v2.html)."""
     hero_img = 'assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif'
-    logo = IMG + '2024/07/logo-v1-removebg-preview.png'
+    logo = 'assets/img/logo.svg'
     words = lambda t: ' '.join(f'<span class="w"><span style="transition-delay:{i * 70}ms">{w}</span></span>' for i, w in enumerate(t.split()))
     # problem picker: two problems per service
     pills_l, pills_r, cards = [], [], []
