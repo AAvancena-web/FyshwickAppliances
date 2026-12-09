@@ -121,7 +121,7 @@ GENERAL_FAQS = [
  ('Do you work for landlords and property managers?', ['Yes. We regularly help landlords, tenants and property managers. We can liaise directly with tenants for access and send the invoice to the owner or agency.']),
 ]
 
-NAV = [('index.html','Home'),('about.html','About'),('services.html','Services'),('faqs.html','FAQ'),('index.html#gallery','Gallery'),('https://fyshwickappliancesrepair.com.au/blog/','Blog'),('contact.html','Contact')]
+NAV = [('index.html','Home'),('about.html','About'),('services.html','Services'),('faqs.html','FAQ'),('gallery.html','Gallery'),('blog.html','Blog'),('contact.html','Contact')]
 
 def header(active):
     items = []
@@ -696,7 +696,7 @@ def home_v2():
     brands_html = f'<div class="hb-set">{logo_set}</div><div class="hb-set" aria-hidden="true">{logo_set}</div>'
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <div class="topbar v-top px"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div><header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
-<ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
+<ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
 <div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#hero-quote">Book A Repair {ic("arrow")}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
@@ -845,5 +845,5 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     home(); home_v2(); about(); services()
     for s in SERVICES: service_page(s)
-    areas(); reviews(); faqs(); contact(); notfound(); extras(); open(os.path.join(OUT, 'home-v2.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="{BASE_URL}"><title>Fyshwick Appliances Repair</title></head><body><a href="index.html">Go to the homepage</a></body></html>')
+    areas(); reviews(); faqs(); contact(); notfound(); extras(); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_pages.py'), encoding='utf-8').read()); open(os.path.join(OUT, 'home-v2.html'), 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><link rel="canonical" href="{BASE_URL}"><title>Fyshwick Appliances Repair</title></head><body><a href="index.html">Go to the homepage</a></body></html>')
     print('built', sorted(os.listdir(OUT)))
