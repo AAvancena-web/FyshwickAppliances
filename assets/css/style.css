@@ -1308,3 +1308,15 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
   .nav-wrap .nav .has-sub>a{display:flex;align-items:center;gap:6px}
   .nav-wrap .nav .has-sub>a::after{display:inline-block!important;content:"";width:7px;height:7px;margin-left:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
 }
+/* mobile: centred reviews and service-area heading; service pages show all brand logos (static) */
+@media (max-width:900px){
+  .rq{text-align:center}
+  .rq-stars,.rq footer{justify-content:center}
+  .rq-g{margin-left:6px}
+  .ar-l h2{text-align:center!important}
+  .svc-logos .hb-vp{-webkit-mask-image:none;mask-image:none;overflow:visible}
+  .svc-logos .hb-track{animation:none!important;width:auto!important;display:block}
+  .svc-logos .hb-set{flex-wrap:wrap;justify-content:center;gap:26px 34px;padding-right:0}
+  .svc-logos .hb-set+.hb-set{display:none}
+}
+@media (max-width:900px){.ar-legend{display:flex!important;flex-direction:column;align-items:center!important}}
