@@ -836,3 +836,6 @@ main p,main .lead{color:#111 !important}
 @media (max-width:1200px){.head-phone .txt{display:none}}
 @media (max-width:900px){.v-hero{padding-top:150px}}
 @media (max-width:640px){.v-top .hide-sm{display:none}.v-top{justify-content:center}}
+
+/* menu: active page pill (Home) */
+.v-links>li:first-child>a{background:rgba(20,45,70,.07);color:var(--orange)}
