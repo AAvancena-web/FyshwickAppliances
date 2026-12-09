@@ -1047,3 +1047,20 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 @media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.foot-grid{grid-template-columns:1fr}}
 .footer .wrap{max-width:none;padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+
+/* About: "How we work" in the homepage design */
+.v-hww{--pad:clamp(20px,4vw,64px);background:#F4F2EE;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
+.v-hww.px{padding-left:var(--pad);padding-right:var(--pad)}
+.hww-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"copy media" "acts media";column-gap:clamp(30px,5vw,90px);align-items:center}
+.hww-copy{grid-area:copy;align-self:end}
+.hww-acts{grid-area:acts;align-self:start;display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hww-media{grid-area:media;position:relative;margin:0;border-radius:32px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(20,45,70,.55)}
+.hww-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hww-media figcaption{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 16px;border-radius:999px;background:rgba(20,45,70,.86);color:#fff;font:700 .85rem var(--head)}
+.hww-media figcaption svg{width:18px;height:18px;color:var(--orange)}
+.v-hww .kick{display:inline-block;font:700 .82rem/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--orange-d);margin-bottom:18px}
+.v-hww h2.mid{font-family:var(--head);font-size:clamp(2rem,4.4vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--navy);margin-bottom:10px}
+.v-hww h2 em{font-style:normal;color:var(--orange)}
+.v-hww p{font-size:1.08rem}
+.v-hww .pill-btn{text-decoration:none}
+@media (max-width:900px){.hww-grid{grid-template-columns:1fr;grid-template-areas:"copy" "media" "acts"}.hww-media{margin-top:30px}}
