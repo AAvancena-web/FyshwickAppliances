@@ -35,5 +35,5 @@
       map.title='Map of '+btn.getAttribute('data-q')+', Canberra';
     });
   });
-  var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+  var hd=document.querySelector('.header');if(hd){var hs=function(){hd.classList.toggle('solid',window.scrollY>30);};window.addEventListener('scroll',hs,{passive:true});hs();} var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
 })();
