@@ -1320,3 +1320,11 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
   .svc-logos .hb-set+.hb-set{display:none}
 }
 @media (max-width:900px){.ar-legend{display:flex!important;flex-direction:column;align-items:center!important}}
+/* mobile: centred blog cards and articles */
+@media (max-width:900px){
+  .bl-b{text-align:center;align-items:center}
+  .bl-b small{justify-content:center}
+  .bp-meta{justify-content:center}
+  .bp-body p,.bp-body h2,.bp-body h3,.bp-back{text-align:center}
+  .bp-back a{justify-content:center}
+}
