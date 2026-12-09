@@ -227,7 +227,7 @@ def about_section():
 <p style="margin-top:18px">Fyshwick Appliances Repair is led by Bill, who has been fixing household appliances for more than 30 years. Together with our small team of experienced technicians, we look after homes, rentals and businesses right across Canberra.</p>
 <p>We\'re a mobile service, so there\'s no lugging a washing machine to a workshop. We arrive fully equipped, explain the fault in plain language, give you an honest quote and get the job done properly.</p>
 <ul class="checks"><li>{tick()}Experienced, professional technicians</li><li>{tick()}Honest advice: repair or replace</li><li>{tick()}Respect for your home</li><li>{tick()}Work backed by a service warranty</li></ul>
-<a class="btn btn-outline" style="margin-top:28px" href="about.html">Our Story {ic("arrow")}</a>
+<a class="btn btn-navy" style="margin-top:28px" href="about.html">Our Story {ic("arrow")}</a>
 </div></div></section>'''
 
 STATS = [('1,250', '+', 'Completed projects'), ('8,000', '+', 'Happy clients'), ('3', '+', 'Expert team'), ('1,958', '+', 'Dryers fixed')]
@@ -375,7 +375,7 @@ def quote_section(preselect=None, sid='quote'):
 </div></div></section>'''
 
 def cta_band(text='Need an appliance repaired today?', sub='Same-day and next-day bookings are often available across Canberra.'):
-    return f'<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>{text}</h2><p>{sub}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" style="border-color:#fff" href="contact.html#quote">Request a Quote</a></div></div></div></section>'
+    return f'<section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal"><div><h2>{text}</h2><p>{sub}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-navy" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-white" href="#quote">Request a Quote {ic("arrow")}</a></div></div></div></section>'
 
 HERO_IMG = 'assets/img/uOUoaDU29DbxGO_lNDZZSe5CHzKwHBsIkRQpsD5ua2x8GqMYUSlGMY889BoUh432BZ7d2ydlYmmFlBTncFsBqBYvKPtmR6OjinNtBRiJaJeoHtKzwVSltOeXH-4wA9HCgY192qM5wDeyiwuymtBPGzhwjN7tWUkspaz5JFSDZZBX8TCn8GSq4xupJjwC1FDV.jfif'
 
@@ -535,13 +535,13 @@ def home():
 def about():
     body = page_hero('Local appliance repair experts, for over 30 years','Meet Bill and the team behind Fyshwick Appliances Repair: Canberra\'s mobile appliance repair specialists.',[('About Us',None)], IMG+'2025/08/appliances-repairs.jpg')
     body += about_section().replace('<a class="btn btn-outline" style="margin-left:auto" href="about.html">Our story</a>','')
-    body += f'''<section class="section alt"><div class="wrap grid-2">
-<div class="reveal"><span class="eyebrow">How we work</span><h2>Straightforward, honest service</h2>
+    body += f'''<section class="v-hww px"><div class="hww-grid">
+<div class="hww-copy rv"><span class="kick">How we work</span><h2 class="mid">Straightforward,<br><em>Honest Service</em></h2>
 <p style="margin-top:16px">We started out with a simple idea that still guides us today: turn up when we say we will, tell people the truth about their appliance, and fix it properly. That approach has kept Canberra households calling us back for over three decades.</p>
 <p style="margin-top:14px">Because we\'re mobile, our vans are set up as workshops on wheels. We carry tools and commonly needed parts for all major brands so most jobs are diagnosed and repaired in a single visit, with no need to take your appliance anywhere.</p>
 <p style="margin-top:14px">If a repair doesn\'t make financial sense, we\'ll say so. We\'d rather give you honest advice than sell you a repair you don\'t need.</p></div>
-<div class="reveal"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Range of household appliances repaired by Fyshwick Appliances Repair" style="border-radius:22px;width:100%" loading="lazy"></div>
-</div></section>''' + v2_stats() + v2_why() + v2_steps() + cta_band()
+<figure class="hww-media rv"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Workshops on Wheels</figcaption></figure>
+<div class="acts hww-acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div></div></section>''' + v2_stats() + v2_why() + v2_steps() + cta_band()
     page('about.html','About Us | 30+ Years of Appliance Repairs in Canberra | Fyshwick Appliances Repair',
          'Meet Bill and the team at Fyshwick Appliances Repair: experienced, mobile appliance technicians serving Canberra homes and businesses for over 30 years.',
          body,'about.html',[crumb_schema([('About Us','about.html')])])
