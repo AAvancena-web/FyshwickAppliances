@@ -1123,3 +1123,15 @@ main .svc-main h2{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;lin
 .cta-band>div:last-child{flex-shrink:0}
 main .section .cta-band h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1}
 @media (max-width:900px){.cta-band{flex-wrap:wrap}.cta-band>div{flex:1 1 100%}}
+/* header + banner: same layout as the homepage (bar over the banner, full-height banner) */
+.header{border-bottom:0;box-shadow:none}
+.topbar .wrap{max-width:none;width:100%;padding:9px clamp(20px,4vw,64px)}
+.header .wrap{max-width:none;padding:0 clamp(20px,4vw,64px);height:84px;transition:height .3s}
+body:has(.v-hero.ph-v2) .topbar{position:absolute;top:0;left:0;right:0;z-index:89;height:40px;display:flex;align-items:center}
+body:has(.v-hero.ph-v2) .header{position:fixed;top:40px;left:0;right:0;z-index:90;background:transparent;backdrop-filter:none;transition:background .3s,box-shadow .3s,top .3s}
+body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{top:0;background:rgba(244,242,238,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 #e4e1da}
+.header.solid .wrap,.nav-open .header .wrap{height:72px}
+.v-hero.ph-v2{min-height:100svh;padding-top:144px;padding-bottom:48px}
+@media (max-height:820px) and (min-width:901px){.v-hero.ph-v2{padding-top:134px;padding-bottom:34px}}
+@media (max-width:900px){.v-hero.ph-v2{min-height:auto;padding-top:150px}.nav-wrap{inset:72px 0 0 0 !important}body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header,.header{backdrop-filter:none!important}.header.solid,.nav-open .header{background:#F4F2EE}}
+@media (max-width:640px){.topbar .hide-sm{display:none}.topbar .wrap{justify-content:center}}
