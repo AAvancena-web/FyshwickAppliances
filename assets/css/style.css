@@ -1068,3 +1068,6 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 /* How we work photo: show at its native size/shape so it stays sharp (source is 600x347) */
 .hww-media{width:100%;max-width:600px;justify-self:center}
 .hww-media img{aspect-ratio:600/347}
+
+/* white buttons: navy hover so they stay visible on the orange banner */
+.btn-white:hover{background:var(--navy);border-color:var(--navy);color:#fff}
