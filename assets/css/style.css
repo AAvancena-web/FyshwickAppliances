@@ -1111,3 +1111,15 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 .head-cta .btn{padding:15px 26px;font-size:1rem}
 main .section h2,.rq-sec h2,.fq-sec h2,.cta-band h2,main .mid{font-size:clamp(2rem,4.4vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
 main .svc-main h2{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
+
+/* menu bar: same light grey as homepage */
+.header{background:rgba(244,242,238,.96)}
+/* services: brands title full width + logo slider */
+.brands-sec .sec-head{max-width:none}
+.svc-logos .hb{max-width:none;margin-top:44px}
+.svc-logos .hb small{display:none}
+/* CTA band: text left, buttons right (original layout) */
+.cta-band{flex-wrap:nowrap}
+.cta-band>div:last-child{flex-shrink:0}
+main .section .cta-band h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1}
+@media (max-width:900px){.cta-band{flex-wrap:wrap}.cta-band>div{flex:1 1 100%}}
