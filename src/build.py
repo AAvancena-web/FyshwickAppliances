@@ -560,7 +560,7 @@ def sv_acts():
 
 def service_sections(s):
     """Service page main content in the homepage (v2) design, with CTAs after each section."""
-    sh = s['short']
+    sh = s['short'].title()
     probs = ''.join(f'<div class="sv-card rv"><i>{ic("alert")}</i><span><b>{t}</b><small>{d}</small></span></div>' for t, d in s['problems'])
     offered = ''.join(f'<li class="rv"><i>{ic("check")}</i>{o}</li>' for o in s['offered'])
     intro = f'''<section class="v-hww px"><div class="hww-grid">
