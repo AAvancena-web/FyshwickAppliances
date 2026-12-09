@@ -27,7 +27,7 @@ def ic(name):
      'home':'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
      'wrench':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
      'alert':'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
-     'menu':'<path d="M3 6h18M3 12h18M3 18h18"/>',
+     'menu':'<path d="M3 6h18M3 12h18M3 18h18"/>', 'x':'<path d="M18 6 6 18M6 6l12 12"/>',
      'quote':'<path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 3-1 5-4 5zM14 21c3 0 7-1 7-8V5h-7v7h4c0 3-1 5-4 5z"/>',
      'fridge':'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/>',
      'freezer':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 4l4 3 4-3M12 14v3"/>',
@@ -137,7 +137,7 @@ def header(active):
 <header class="header"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
-<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="{"#quote" if active == "contact.html" else "#hero-quote"}">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="{"#quote" if active == "contact.html" else "#hero-quote"}">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}{ic("x")}</button></div>
 </div></header>'''
 
 def footer():
@@ -155,7 +155,7 @@ def footer():
 <li>{ic("pin")}<span>Mobile service across all Canberra districts, ACT</span></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
-<div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
+<a class="fab-call" href="{TEL}">{ic("phone")} Call Now</a>
 <button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="tt-prog" cx="32" cy="32" r="29"/></svg><span class="tt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="tt-tip">Back to top</span></button><script src="assets/js/main.js?v={ASSET_V}"></script><script src="assets/js/v2.js?v={ASSET_V}"></script>'''
 
 def business_schema():
@@ -697,7 +697,7 @@ def home_v2():
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <div class="topbar v-top px"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div><header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
-<div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#hero-quote">Book A Repair {ic("arrow")}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
+<div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#hero-quote">Book A Repair {ic("arrow")}</a><button class="v-burger" aria-label="Menu">{ic("menu")}{ic("x")}</button></div></header>
 <main>
 <section class="v-hero px">
 <div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div>
@@ -811,7 +811,7 @@ def home_v2():
 </div>
 <div class="cf-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle class="tt-prog" cx="32" cy="32" r="29"/></svg><span class="tt-gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span><span class="tt-tip">Back to top</span></button>
-<div class="v-call"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call Now</a><a class="pill-btn n" href="#quote">Get a Quote</a></div>
+<a class="fab-call" href="{TEL}">{ic("phone")} Call Now</a>
 <script>window.FY_SUBURBS={json.dumps(suburbs)};window.FY_GEO={json.dumps(GEO)};</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="assets/js/v2.js?v={ASSET_V}"></script>'''
