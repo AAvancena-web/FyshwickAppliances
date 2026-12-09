@@ -1328,3 +1328,7 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
   .bp-body p,.bp-body h2,.bp-body h3,.bp-back{text-align:center}
   .bp-back a{justify-content:center}
 }
+/* SVG logo: crisp at any size, no filter needed */
+.header .logo img,.v-nav .logo img{filter:none}
+@media (max-width:900px){.ar-out,.ar-l .ar-out{display:block;text-align:center;line-height:1.5}.ar-out svg{display:inline-block;vertical-align:-6px;margin-right:6px}}
+.ar-out a{white-space:nowrap}
