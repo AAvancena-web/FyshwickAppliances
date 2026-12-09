@@ -842,3 +842,6 @@ main p,main .lead{color:#111 !important}
 
 /* active menu item: blue pill, orange text */
 .v-links>li:first-child>a{background:var(--navy);color:var(--orange)}
+
+/* active menu item: blue background, white text */
+.v-links>li:first-child>a{background:var(--navy);color:#fff}
