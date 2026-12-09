@@ -839,3 +839,6 @@ main p,main .lead{color:#111 !important}
 
 /* menu: active page pill (Home) */
 .v-links>li:first-child>a{background:rgba(20,45,70,.07);color:var(--orange)}
+
+/* active menu item: blue pill, orange text */
+.v-links>li:first-child>a{background:var(--navy);color:var(--orange)}
