@@ -816,3 +816,23 @@ main p,main .lead{color:#111 !important}
 
 /* How it works: white paragraph when the card turns navy */
 .hw-c.on .hw-b p{color:#fff !important}
+
+/* top bar (same as inner pages) + menu CTAs */
+.v-top{position:absolute;top:0;left:0;right:0;z-index:91;height:40px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--navy);color:#fff;font:400 .86rem var(--body)}
+.v-top span{display:inline-flex;gap:6px;align-items:center;color:#fff}
+.v-top a{color:#fff;text-decoration:none}
+.v-top a:hover{color:var(--orange)}
+.v-top svg{width:14px;height:14px;color:var(--orange)}
+.v-nav{top:40px;transition:background .3s,box-shadow .3s,height .3s,top .3s}
+.v-nav.solid,.v-nav.open{top:0}
+.v-hero{padding-top:144px}
+@media (max-height:820px) and (min-width:901px){.v-hero{padding-top:134px}}
+.v-nav-cta{gap:14px}
+.head-phone{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.05rem/1.1 var(--head);color:var(--navy);white-space:nowrap}
+.head-phone small{display:block;font:500 .72rem var(--body);color:var(--muted)}
+.head-phone .ic{width:40px;height:40px;border-radius:50%;background:rgba(242,140,40,.13);display:grid;place-items:center;color:var(--orange)}
+.head-phone .ic svg{width:18px;height:18px}
+@media (max-width:1320px){.head-phone small{display:none}}
+@media (max-width:1200px){.head-phone .txt{display:none}}
+@media (max-width:900px){.v-hero{padding-top:150px}}
+@media (max-width:640px){.v-top .hide-sm{display:none}.v-top{justify-content:center}}
