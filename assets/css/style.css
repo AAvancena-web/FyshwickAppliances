@@ -1064,3 +1064,7 @@ a.fcb:hover{background:rgba(242,140,40,.12);border-color:rgba(242,140,40,.5)}
 .v-hww p{font-size:1.08rem}
 .v-hww .pill-btn{text-decoration:none}
 @media (max-width:900px){.hww-grid{grid-template-columns:1fr;grid-template-areas:"copy" "media" "acts"}.hww-media{margin-top:30px}}
+
+/* How we work photo: show at its native size/shape so it stays sharp (source is 600x347) */
+.hww-media{width:100%;max-width:600px;justify-self:center}
+.hww-media img{aspect-ratio:600/347}
