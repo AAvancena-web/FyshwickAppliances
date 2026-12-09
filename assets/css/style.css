@@ -1165,3 +1165,7 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
 .nav>li>a{border-radius:999px;transition:background .2s,color .2s}
 .nav>li>a:hover{background:rgba(20,45,70,.07);color:var(--navy)}
 .nav>li>a[aria-current=page],.nav>li>a[aria-current=page]:hover{background:rgba(20,45,70,.07);color:var(--orange)}
+/* active menu item: blue pill, orange text */
+.nav>li>a[aria-current=page],.nav>li>a[aria-current=page]:hover{background:var(--navy);color:var(--orange)}
+/* services page cards: centered text */
+.svc-tiles-page .mo-o{text-align:center;align-items:center}
