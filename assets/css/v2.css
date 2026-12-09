@@ -886,3 +886,23 @@ main p,main .lead{color:#111 !important}
 /* header logo: stronger, crisper colours (same design and palette) */
 .header .logo img,.v-nav .logo img{height:58px;width:auto;filter:saturate(2) contrast(1.45) brightness(.82) drop-shadow(.5px 0 0 rgba(214,96,30,.5)) drop-shadow(-.5px 0 0 rgba(214,96,30,.3))}
 @media (max-width:640px){.header .logo img,.v-nav .logo img{height:48px}}
+/* reviews: static, 4 in one row */
+.rq-marquee{-webkit-mask-image:none;mask-image:none;overflow:visible;padding:0 clamp(20px,4vw,64px)}
+.rq-track{animation:none!important;width:auto!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.rq-set{display:contents}
+.rq-set+.rq-set{display:none}
+.rq{width:auto!important;padding:28px 26px 22px}
+@media (max-width:1100px){.rq-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rq-track{grid-template-columns:1fr}}
+/* no 30+ badge on the Why Choose Us photo */
+.wy-badge{display:none!important}
+@media (max-width:900px){
+  .hx-l .tag{display:none}
+  .hw-n{display:none!important}
+  .fq-cta{display:none!important}
+  .footer,.cf{text-align:center}
+  .footer .logo,.cf .logo{display:inline-block;margin-left:auto;margin-right:auto}
+  .foot-contact li,.cf-contact li,.foot-contact li a,.cf-contact li a{justify-content:center}
+  .foot-bottom,.cf-bottom{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+  .cf-about{margin-left:auto;margin-right:auto}
+}
