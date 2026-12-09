@@ -148,6 +148,11 @@ def footer():
 </div>
 <div><h4>Services</h4><ul>{svcs}</ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="reviews.html">Customer Reviews</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Get in touch</h4><ul class="foot-contact">
+<li>{ic("phone")}<a href="{TEL}">{PHONE}</a></li>
+<li>{ic("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li>{ic("clock")}<span>{HOURS}</span></li>
+<li>{ic("pin")}<span>Mobile service across all Canberra districts, ACT</span></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© <span id="yr">2026</span> Fyshwick Appliances Repair. All rights reserved.</span><span>Inner South · Inner North · Belconnen · Gungahlin · Woden · Weston Creek · Tuggeranong · Molonglo</span></div></div></footer>
 <div class="callbar"><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call Now</a><a class="btn btn-navy" href="contact.html#quote">Get a Quote</a></div>
