@@ -137,7 +137,7 @@ def header(active):
 <header class="header"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair home"><img class="logo-img" src="{IMG}2024/07/logo-v1-removebg-preview.png" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <nav class="nav-wrap" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav>
-<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="contact.html#quote">Request a Quote</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="head-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="btn btn-primary" href="contact.html#quote">Book A Repair {ic("arrow")}</a><button class="burger" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 </div></header>'''
 
 def footer():
@@ -222,7 +222,7 @@ def services_section():
 
 def about_section():
     return f'''<section class="section" id="about"><div class="wrap grid-2">
-<div class="about-media reveal"><span class="am-dots" aria-hidden="true"></span><div class="main"><img src="{IMG}2025/08/service-1.jpg" alt="Fyshwick Appliances Repair technician repairing a dishwasher in a Canberra home" loading="lazy"></div><figure class="am-inset"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Vans</figcaption></figure><div class="years"><b>30+</b><span>years repairing<br>Canberra appliances</span></div></div>
+<div class="about-media reveal"><span class="am-dots" aria-hidden="true"></span><div class="main"><img src="{IMG}2025/08/service-1.jpg" alt="Fyshwick Appliances Repair technician repairing a dishwasher in a Canberra home" loading="lazy"></div><figure class="am-inset"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Vans</figcaption></figure><div class="years"><b>30+</b><span>Years Repairing<br>Canberra Appliances</span></div></div>
 <div class="about-copy reveal"><span class="eyebrow">About Us</span><h2>A Local Repair Business Canberra Has Trusted for Decades</h2>
 <p style="margin-top:18px">Fyshwick Appliances Repair is led by Bill, who has been fixing household appliances for more than 30 years. Together with our small team of experienced technicians, we look after homes, rentals and businesses right across Canberra.</p>
 <p>We\'re a mobile service, so there\'s no lugging a washing machine to a workshop. We arrive fully equipped, explain the fault in plain language, give you an honest quote and get the job done properly.</p>
@@ -440,7 +440,7 @@ def v2_why():
 <p class="lead rv">Here's what you can expect every time we come to your door.</p>
 <div class="wy-stage">
 <div class="wy-col l">{why_l}</div>
-<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Service Vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
+<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Service Vans</figcaption></figure><span class="wy-badge"><b>30+</b>Years Experience</span></div>
 <div class="wy-col r">{why_r}</div>
 </div></section>'''
 
@@ -549,7 +549,7 @@ def about():
 def services():
     body = page_hero('Appliance repair services in Canberra','In-home repairs for all major household appliances and brands, with upfront quotes and a service warranty.',[('Our Services',None)], IMG+'2025/08/service-3.jpg')
     body += f'<section class="svc-tiles-sec svc-tiles-page">{service_cards()}</section>'
-    body += f'<section class="section"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div></div></section>'
+    body += f'<section class="section brands-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div><div class="svc-logos">{brands_strip()}</div></div></section>'
     body += v2_steps() + cta_band()
     page('services.html','Appliance Repair Services Canberra | Fridge, Washer, Dryer, Oven | Fyshwick Appliances Repair',
          'Mobile repairs for fridges, freezers, washing machines, dryers, dishwashers and ovens across Canberra. All major brands. Upfront quotes. Call 0401 756 670.',
@@ -674,7 +674,7 @@ def home_v2():
     body = f'''<div class="v-progress" aria-hidden="true"></div>
 <div class="topbar v-top px"><span>{ic("pin")} Mobile service Canberra-wide, ACT</span><span class="hide-sm">{ic("clock")} {HOURS} &nbsp;·&nbsp; <a href="mailto:{EMAIL}">{EMAIL}</a></span></div><header class="v-nav px"><a class="logo" href="index.html" aria-label="Fyshwick Appliances Repair"><img src="{logo}" alt="Fyshwick Appliances Repair" width="204" height="57"></a>
 <ul class="v-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li class="dd"><a href="services.html">Services</a><ul class="v-sub">{"".join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in SERVICES)}</ul></li><li><a href="faqs.html">FAQ</a></li><li><a href="#gallery">Gallery</a></li><li><a href="https://fyshwickappliancesrepair.com.au/blog/">Blog</a></li><li><a href="contact.html">Contact</a></li></ul>
-<div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#quote">Request a Quote</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
+<div class="v-nav-cta"><a class="head-phone" href="{TEL}"><span class="ic">{ic("phone")}</span><span class="txt"><small>Call us today</small>{PHONE}</span></a><a class="pill-btn o mag" href="#hero-quote">Book A Repair {ic("arrow")}</a><button class="v-burger" aria-label="Menu">{ic("menu")}</button></div></header>
 <main>
 <section class="v-hero px">
 <div class="hx-bg" aria-hidden="true"><div class="hx-grid"></div>
@@ -726,7 +726,7 @@ def home_v2():
 <p class="lead rv">Here's what you can expect every time we come to your door.</p>
 <div class="wy-stage">
 <div class="wy-col l">{why_l}</div>
-<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Service Vans</figcaption></figure><span class="wy-badge"><b>30+</b>years experience</span></div>
+<div class="wy-mid rv"><span class="wy-ring" aria-hidden="true"></span><img class="wy-man" src="{IMG}2024/07/why_2.png" alt="Fyshwick Appliances Repair technician in uniform" loading="lazy"><figure class="wy-van"><img src="{IMG}2025/08/appliances-repairs.jpg" alt="Fyshwick Appliances Repair branded service van" loading="lazy"><figcaption>{ic("van")} Fully Equipped Service Vans</figcaption></figure><span class="wy-badge"><b>30+</b>Years Experience</span></div>
 <div class="wy-col r">{why_r}</div>
 </div></section>
 
