@@ -1274,3 +1274,6 @@ body:has(.v-hero.ph-v2) .header.solid,body:has(.v-hero.ph-v2).nav-open .header{t
 @media (max-width:900px){.ar-legend{align-items:center;text-align:center}}
 @media (max-width:900px){.v-nav.open{z-index:99}.v-nav.open .v-links a{padding:14px 18px}.nav-open .header,.header.solid{background:#F4F2EE!important}}
 @media (max-width:900px){.v-nav.open{background:#F4F2EE;height:72px;box-shadow:0 1px 0 #e4e1da}}
+/* header logo: stronger, crisper colours (same design and palette) */
+.header .logo img,.v-nav .logo img{height:58px;width:auto;filter:saturate(2) contrast(1.45) brightness(.82) drop-shadow(.5px 0 0 rgba(214,96,30,.5)) drop-shadow(-.5px 0 0 rgba(214,96,30,.3))}
+@media (max-width:640px){.header .logo img,.v-nav .logo img{height:48px}}
