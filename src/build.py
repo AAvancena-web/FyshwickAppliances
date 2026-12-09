@@ -549,11 +549,34 @@ def about():
 def services():
     body = page_hero('Appliance repair services in Canberra','In-home repairs for all major household appliances and brands, with upfront quotes and a service warranty.',[('Our Services',None)], IMG+'2025/08/service-3.jpg')
     body += f'<section class="svc-tiles-sec svc-tiles-page">{service_cards()}</section>'
-    body += f'<section class="section brands-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="brands reveal" style="justify-content:center">{"".join(f"<span>{b}</span>" for b in BRANDS)}</div><div class="svc-logos">{brands_strip()}</div></div></section>'
+    body += f'<section class="section brands-sec"><div class="wrap"><div class="sec-head center reveal"><span class="eyebrow">Brands</span><h2>We repair all major brands</h2><p>Including, but not limited to:</p></div><div class="svc-logos">{brands_strip()}</div></div></section>'
     body += v2_steps() + cta_band()
     page('services.html','Appliance Repair Services Canberra | Fridge, Washer, Dryer, Oven | Fyshwick Appliances Repair',
          'Mobile repairs for fridges, freezers, washing machines, dryers, dishwashers and ovens across Canberra. All major brands. Upfront quotes. Call 0401 756 670.',
          body,'services.html',[crumb_schema([('Our Services','services.html')])])
+
+def sv_acts():
+    return f'<div class="sv-acts rv"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div>'
+
+def service_sections(s):
+    """Service page main content in the homepage (v2) design, with CTAs after each section."""
+    sh = s['short']
+    probs = ''.join(f'<div class="sv-card rv"><i>{ic("alert")}</i><span><b>{t}</b><small>{d}</small></span></div>' for t, d in s['problems'])
+    offered = ''.join(f'<li class="rv"><i>{ic("check")}</i>{o}</li>' for o in s['offered'])
+    intro = f'''<section class="v-hww px"><div class="hww-grid">
+<div class="hww-copy rv"><span class="kick">{sh} repairs</span><h2 class="mid">Expert {sh} Repairs<br><em>At Your Door</em></h2>
+<p style="margin-top:16px">{s["intro"]}</p></div>
+<figure class="hww-media rv"><img src="{s["img"]}" alt="{sh} repair in a Canberra home by Fyshwick Appliances Repair" loading="lazy"><figcaption>{ic("van")} We Come to You, Canberra-Wide</figcaption></figure>
+<div class="acts hww-acts"><a class="pill-btn o" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="pill-btn n" href="#hero-quote">Book A Repair {ic("arrow")}</a></div></div></section>'''
+    problems = f'''<section class="sv-sec px"><span class="kick rv">Common problems</span><h2 class="mid rv">Common {sh} Problems<br><em>We Fix</em></h2>
+<div class="sv-grid">{probs}</div>{sv_acts()}</section>'''
+    services = f'''<section class="sv-sec dark px"><span class="kick rv">What we do</span><h2 class="mid rv">{sh} Repair<br><em>Services</em></h2>
+<ul class="sv-list">{offered}</ul>{sv_acts()}</section>'''
+    brands = f'''<section class="sv-sec px"><span class="kick rv">Brands</span><h2 class="mid rv">We Repair All Major<br><em>{sh} Brands</em></h2>
+<p class="lead rv">We service every major {sh.lower()} brand sold in Australia, including:</p><div class="svc-logos rv">{brands_strip()}</div>{sv_acts()}</section>'''
+    why = v2_why()
+    why = why[:why.rfind('</section>')] + sv_acts() + '</section>'
+    return intro + problems + services + brands + why
 
 def service_page(s):
     probs = ''.join(f'<div class="problem reveal"><span class="ic">{ic("alert")}</span><div><b>{t}</b><span>{d}</span></div></div>' for t,d in s['problems'])
@@ -570,7 +593,7 @@ def service_page(s):
 </div>'''
     side = f'''<aside class="side-card"><h3>Need a {s["short"].lower()} repair?</h3><p>Talk to an experienced technician now. We\'ll give you an honest assessment and an upfront quote.</p><a class="btn btn-primary" href="{TEL}">{ic("phone")} Call {PHONE}</a><a class="btn btn-ghost" href="#quote">Request a Quote</a><p style="margin:18px 0 0;font-size:.85rem">{HOURS}</p><ul class="other-svcs">{others}</ul></aside>'''
     body = page_hero(s['h1'], s['blurb'], [('Our Services','services.html'),(s['name'],None)], s['img'])
-    body += f'<section class="section"><div class="wrap svc-layout">{main}{side}</div></section>'
+    body += service_sections(s)
     
     body += fq_section(faqs)
     
